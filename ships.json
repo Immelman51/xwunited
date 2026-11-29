@@ -2592,7 +2592,9 @@
                 "shields": 2,
                 "chassis": [56],
                 "actions": [
-                    
+                    [0,"Fo W"],               
+                    [0,"Ev W"],               
+                    [0,"Sl W"]
                 ],
                 "maneuvers": [
                     [ 0, 0, 0, 0, 0, 0, 0, 0],

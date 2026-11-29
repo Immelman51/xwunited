@@ -612,20 +612,20 @@
     "effect1_FRA":"<img class='chargeforceimg' src='img/chargestat.png'><div>(Turbo-Propulseurs) : Après avoir exécuté une action <img class='inline-img' src='img/Sl W.png'>, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> ou exposer une carte de dégat pour retirer un marqueur de désarmement.</div>",
     "effect2_FRA": "",
     "effect3_FRA": "",
-    "effect1_ENG":"<img class='chargeforceimg' src='img/chargestat.png'><div>(Turbo Thrusters) : After you execute a <img class='inline-img' src='img/Sl W.png'> action, you can spend 1 <img class='inline-img' src='img/charge.png'> or expose a damage card to remove a disable token.</div>",
+    "effect1_ENG":"<img class='chargeforceimg' src='img/chargestat.png'><div>(Turbo Thrusters) : After you execute a <img class='inline-img' src='img/Sl W.png'> action, you can spend 1 <img class='inline-img' src='img/charge.png'> or expose a damage card to remove a disarm token.</div>",
     "effect2_ENG": "",
     "effect3_ENG": "" 
 },
 {
-    "name": "Folding Wings",
+    "name": "Folding Wing",
     "id":56,
     "nbrOfEffects": 2,
-    "effect1_FRA":"(Ailes Repliantes) Avant votre activation, vous pouvez changer de configuration : ",
-    "effect2_FRA": "<img class='inline-img' src='img/chargestatRed.png'><div>(*Ailes Pliées) Vous pouvez attaquer uniquement dans votre <img class='inline-img' src='img/bulls.png'>.<br>Lorsque vous défendez, lancez 1 dé de défense en plus.</div>",
-    "effect3_FRA": "<img class='inline-img' src='img/chargestat.png'><div>(**Ailes Dépliées) Après avoir exécuté une action <img class='inline-img' src='img/Sl W.png'>, vous pouvez retourner votre <img class='inline-img' src='img/charge.png'> ou exposer une carte de dégat pour retirer un marqueur de désarmement.</div>" ,
-    "effect1_ENG":"(Folding Wings) : ",
-    "effect2_ENG": "<img class='inline-img' src='img/chargestatRed.png'><div>(*Folded Wings) You can only attack in your <img class='inline-img' src='img/bulls.png'>.<br>When you defend, roll 1 additional defense die.</div>",
-    "effect3_ENG": "<img class='inline-img' src='img/chargestat.png'><div>(**Unfolded Wings) After you perform a <img class='inline-img' src='img/Sl W.png'> action, you may flip your <img class='inline-img' src='img/charge.png'> or expose a damage card to remove a disarm token.</div>"
+    "effect1_FRA":"(AilesRepliante) Avant votre activation, vous pouvez changer de configuration : ",
+    "effect2_FRA": "<img class='inline-img' src='img/chargestatRed.png'><div>(*Aile Pliée) Vous pouvez attaquer uniquement dans votre <img class='inline-img' src='img/bulls.png'>.<br>Lorsque vous défendez, lancez 1 dé de défense en plus.</div>",
+    "effect3_FRA": "<img class='inline-img' src='img/chargestat.png'><div>(**Aile Dépliée) Après avoir exécuté une action <img class='inline-img' src='img/Sl W.png'>, vous pouvez retourner votre <img class='inline-img' src='img/charge.png'> pour retirer un marqueur de désarmement.</div>" ,
+    "effect1_ENG":"(Folding Wing) : ",
+    "effect2_ENG": "<img class='inline-img' src='img/chargestatRed.png'><div>(*Folded Wing) You can only attack in your <img class='inline-img' src='img/bulls.png'>.<br>When you defend, roll 1 additional defense die.</div>",
+    "effect3_ENG": "<img class='inline-img' src='img/chargestat.png'><div>(**Unfolded Wing) After you perform a <img class='inline-img' src='img/Sl W.png'> action, you may flip your <img class='inline-img' src='img/charge.png'> to remove a disarm token.</div>"
 },
 {
     "name":"Night Buzzard",
