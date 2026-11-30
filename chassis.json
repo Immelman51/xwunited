@@ -68,11 +68,11 @@
         "id": 6,
         "nbrOfEffects": 2,
         "effect1_FRA": "(S-Foils Stabilisés) Pendant la phase système, vous pouvez changer de configuration:",
-        "effect2_FRA": "<div>A - (Dépliés) Après avoir effectué une attaque principale, vous pouvez dépenser votre verrouillage sur le défenseur pour effectuer une attaque spéciale bonus contre ce vaisseau.</div>",
-        "effect3_FRA": "<div>B - (Repliés) Lorsque vous attaquez, si la cible n'est pas dans votre <img class='inline-img' src='img/bulls.png'>, lancez 1 dé de moins. Ajoute <img class='inline-img' src='img/Ev W.png'> , <img class='inline-img' src='img/Br W.png'><img class='inline-img' src='img/fleche.png'><img class='inline-img' src='img/Ev W.png'>Rouge</div>",
+        "effect2_FRA": "<div>A - (Dépliés) Après avoir effectué une attaque spéciale, vous pouvez dépenser votre verrouillage sur le défenseur pour effectuer une attaque principale bonus contre ce vaisseau.</div>",
+        "effect3_FRA": "<div>B - (Repliés) Lorsque vous recevez un marqueur de stress, recevez 1 jeton évasion.</div>",
         "effect1_ENG": "(Stabilized S-Foils) : During System Phase, you may change your configuration : ",
-        "effect2_ENG": "<div>A - (Opened) After you perform a primary attack, you may spend your lock on the defender to perform a bonus special attack against that ship.</div>",
-        "effect3_ENG": "<div>B - (Closed) When you attack, if the target is not in your <img class='inline-img' src='img/bulls.png'>, roll 1 fewer die. Add <img class='inline-img' src='img/Ev W.png'> , <img class='inline-img' src='img/Br W.png'><img class='inline-img' src='img/fleche.png'>Red<img class='inline-img' src='img/Ev W.png'></div>"
+        "effect2_ENG": "<div>A - (Opened) After you perform a special attack, you may spend your lock on the defender to perform a bonus primary attack against that ship.</div>",
+        "effect3_ENG": "<div>B - (Closed) When you reveive a stress token, receive 1 evade token.</div>"
     },
     {
         "name": "Advanced Targetting Computer",
