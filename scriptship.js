@@ -577,8 +577,9 @@ function checkPilotModifier() { //va checker s'il existe des fonctions dans modi
                     break;
                 case "remove" :
                     also_Occupies(pilot_list[y]['modifier_func'][m][1]); //, pilot_list[y]['modifier_func'][m][2]);
-                    
-
+                    break;
+                case "also_Occupies" :
+                    also_Occupies(pilot_list[y]['modifier_func'][m][1]); //, pilot_list[y]['modifier_func'][m][2]);
                     break;
                 case "change_chassis" : //on va ajouter une fonction qui permet de changer le chassis du pilote
                     change_chassis(pilot_list[y]['modifier_func'][m][1],pilot_list[y]['modifier_func'][m][2]);
