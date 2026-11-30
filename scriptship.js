@@ -1557,7 +1557,7 @@ function displayDescriptionUpgrade(event){ //permet d'afficher l'effet de l'amé
             for (k=0;k<upgradesSelected_Objects[y][x]["charge"][0];k++){
                 switch (upgradesSelected_Objects[y][x]["charge"][1]) {
                     case 'yellow':
-                        description_upg_pil_Field.innerHTML += description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestat.png">';
+                        description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestat.png">';
                         break;
                     case 'red':
                         description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestatRed.png">';

@@ -344,8 +344,8 @@
             "add_Data": [0],
             "force": 0,
             "charge": [1,"red","0"],
-            "effect_FRA": "<img class='inline-img' src='img/chargestatRed.png'> Action : récupérez 1 <img class='inline-img' src='img/charge.png'>.<br>Action : dépensez 1 <img class='inline-img' src='img/charge.png'> pour récupérer 1 bouclier.",
-            "effect_ENG": "<img class='inline-img' src='img/chargestatRed.png'> Action : recover  1 <img class='inline-img' src='img/charge.png'>.<br>Action : spend 1 <img class='inline-img' src='img/charge.png'> to recover 1 shield.",
+            "effect_FRA": "Action : récupérez 1 <img class='inline-img' src='img/charge.png'>.<br>Action : dépensez 1 <img class='inline-img' src='img/charge.png'> pour récupérer 1 bouclier.",
+            "effect_ENG": "Action : recover  1 <img class='inline-img' src='img/charge.png'>.<br>Action : spend 1 <img class='inline-img' src='img/charge.png'> to recover 1 shield.",
             "faction": ""
         },
 {
@@ -1179,8 +1179,8 @@
             "force": 0,
             "charge": [1,"yellow","0"],
             "points": 5,
-            "effect_FRA": " Lorsque vous devriez recevoir une carte de dégat face cachée, vous pouvez dépenser 1<img class='inline-img' src='img/charge.png'> pour la défausser à la place.",
-            "effect_ENG": "img class='inline-img' src='img/chargestat.png'> When you would receive a facedown damage card, you may spend 1<img class='inline-img' src='img/charge.png'> instead.",
+            "effect_FRA": "Lorsque vous devriez recevoir une carte de dégat face cachée, vous pouvez dépenser 1<img class='inline-img' src='img/charge.png'> pour la défausser à la place.",
+            "effect_ENG": "When you would receive a facedown damage card, you may spend 1<img class='inline-img' src='img/charge.png'> instead.",
             "faction": ""
           
         },
@@ -1327,8 +1327,8 @@
             "force": 0,
             "charge": [2,"yellow","+"],
             "points": 7,
-            "effect_FRA": "  <img class='inline-img' src='img/chargeplus.png'>Augmentez les portées de l’action brouillage de 1. Lorsque vous défendez, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour dégrader 1 dé d’attaque.",
-            "effect_ENG": "img class='inline-img' src='img/chargestat.png'>  <img class='inline-img' src='img/chargeplus.png'> Increase the range of the jam action by 1. While you defend, you may spend 1<img class='inline-img' src='img/charge.png'> to downgrade 1 attack die.",
+            "effect_FRA": "Augmentez les portées de l’action brouillage de 1. Lorsque vous défendez, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour dégrader 1 dé d’attaque.",
+            "effect_ENG": "Increase the range of the jam action by 1. While you defend, you may spend 1<img class='inline-img' src='img/charge.png'> to downgrade 1 attack die.",
             "faction": ""
         },
 {
@@ -1480,8 +1480,8 @@
             "charge": [3,"yellow","-"],
             "points": 3,
             "max_per_squad": 1,
-            "effect_FRA": "   <img class='inline-img' src='img/chargeminus.png'> Mise en place : vous commencez en réserve. Vous pouvez dépenser entre 0 et 2 <img class='inline-img' src='img/charge.png'>.<br>Au début de la phase de planification, s’il n’y a plus de <img class='inline-img' src='img/charge.png'> active, placez votre vaisseau intégralement à portée 1 d’un bord de l’aire de jeu.",
-            "effect_ENG": "img class='inline-img' src='img/chargestat.png'>   <img class='inline-img' src='img/chargeminus.png'> SETUP : you begin in reserve. You may spend between 0 or 2<img class='inline-img' src='img/charge.png'>.<br>At the start of planification phase, if there's no active <img class='inline-img' src='img/charge.png'>, place your ship within range 1 of a map edge.",
+            "effect_FRA": "Mise en place : vous commencez en réserve. Vous pouvez dépenser entre 0 et 2 <img class='inline-img' src='img/charge.png'>.<br>Au début de la phase de planification, s’il n’y a plus de <img class='inline-img' src='img/charge.png'> active, placez votre vaisseau intégralement à portée 1 d’un bord de l’aire de jeu.",
+            "effect_ENG": "SETUP : you begin in reserve. You may spend between 0 or 2<img class='inline-img' src='img/charge.png'>.<br>At the start of planification phase, if there's no active <img class='inline-img' src='img/charge.png'>, place your ship within range 1 of a map edge.",
             "faction": ""
         },
          {
