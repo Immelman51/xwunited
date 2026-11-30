@@ -108,7 +108,7 @@
                 ],
                 "nbrmaneuvers": 17,
                 "base": "large",
-                "slots": ["Crew", "Gunner", "Modification","Modification","Calculator"]
+                "slots": ["Crew", "Crew", "Gunner", "Modification","Modification","Calculator"]
             },
             {
             
@@ -241,7 +241,7 @@
                     [ 0, 0, 2, 0, 0]
                 ],
                 "base": "small",
-                "slots": ["Crew", "Turret", "Illicit"]
+                "slots": ["Crew", "Turret", "Modification"]
             },
             {
             
@@ -582,7 +582,7 @@
                     [ 0, 1, 1, 1, 0, 0, 3, 3 ],
                     [ 0, 0, 2, 0, 0, 3, 0, 0 ]
                 ],
-                "slots": ["Sensor", "Cannon", "Cannon"]
+                "slots": ["Sensor", "Cannon", "Cannon", "Payload"]
             },
             {
         

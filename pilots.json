@@ -325,11 +325,14 @@
                 "Title", 
                 "Talent-elite",
                 "Talent-piloting",
-                "Calculator"                
+                "Sensor",
+                "Illicit"                
                          
             ],
             "modifier_func": [
-            	["auto_equip","Title",147]
+            	["auto_equip","Title",147],
+                ["auto_equip","Sensor",75],
+                ["also_Occupies","Modification"]
                 
                     ]
         },
@@ -377,11 +380,16 @@
             "slots": [
                 "Title",
                 "Talent-shooting",
-                "Calculator"               
+                "Sensor",
+                "Illicit"               
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",147]
+            	["auto_equip","Title",147],
+                ["auto_equip","Sensor",75],
+                ["also_Occupies","Modification"]
+
+
 
                     ]
         },
@@ -406,11 +414,15 @@
             "slots": [
                 "Title",
                 "Talent-piloting",
-                "Calculator"
+                "Sensor",
+                "Illicit"
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",147]
+            	["auto_equip","Title",147],
+                ["auto_equip","Sensor",75],
+                ["also_Occupies","Modification"]
+
 
                     ]
         },
@@ -2174,13 +2186,13 @@
                 "Title",
                 "Talent-leadership",
                 "Talent-shooting",
-                "Gunner",
-                "Cannon",
+                "Weapon",
                 "Illicit"
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",139]
+            	["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]
                 
                     ]
         },
@@ -2577,8 +2589,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",144],
-                ["auto_equip", "Droid",237],
-                ["remove","Modification"]
+                ["auto_equip", "Droid",237]
                     ]
         },
         {
@@ -2608,8 +2619,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",144],
-                ["auto_equip", "Droid",237],
-                ["remove","Modification"]
+                ["auto_equip", "Droid",237]
                     ]
         },
         {
@@ -2640,8 +2650,7 @@
             ],
             "modifier_func": [
                 ["auto_equip","Title",144],
-                ["auto_equip", "Droid",237],
-                ["remove","Modification"]
+                ["auto_equip", "Droid",237]
                     ]
         },
         {
@@ -2672,8 +2681,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",144],
-                ["auto_equip", "Droid",237],
-                ["remove","Modification"]
+                ["auto_equip", "Droid",237]
                     ]
         },
         {
@@ -2982,7 +2990,8 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",138],
-                ["remove","Illicit"]
+                ["also_Occupies","Modification"]
+                
                     ]
         },
 {
@@ -3057,7 +3066,8 @@
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",137]
+            	["auto_equip","Title",137],
+                ["also_Occupies","Illicit"]
                     ]
         },
 {
@@ -3124,13 +3134,13 @@
                 "Title",
                 "Talent-elite",
                 "Talent-shooting",
-                "Gunner",
-                "Cannon",
+                "Weapon",
                 "Illicit"
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",139]
+            	["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]
                     ]
         },
          {
@@ -3154,13 +3164,13 @@
                 "Title",
                 "Talent-elite",
                 "Force-Base",
-                "Gunner",
-                "Cannon",
+                "Weapon",
                 "Illicit"
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",139]
+            	["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]
                
                     ]
         },
@@ -9362,11 +9372,14 @@
             "slots": [
                 "Title", 
                 "Talent-shooting",
-                "Calculator"       
+                "Sensor",
+                "Illicit"       
            ],
            "modifier_func": [
-            	["auto_equip","Title",147]
-          
+            	["auto_equip","Title",147],
+                ["auto_equip","Sensor",75],
+                ["also_Occupies","Modification"]
+         
                 
                     ]
            
@@ -10877,14 +10890,18 @@
               "points": 11,
               "ability_FRA": "<div class='text'>Pendant la phase d’engagement, après qu’un autre vaisseau à portée 0–3 a été détruit, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour effectuer une action, même si vous êtes stressé.",
               "ability_ENG": "<div class='text'>During the Engagement Phase, after another ship at range 0-3 is destroyed, you may spend 1 charge to perform an action, even while stressed.",
+              "title": ["Xanadu Blood"],
               "slots": [     
               "Title",
               "Talent-elite",
-              "Talent-shooting"
+              "Talent-shooting",
+              "Payload",
+              "Crew"
                       
           ],
           "modifier_func": [
-                ["auto_equip","Title",137]                       
+                ["auto_equip","Title",137],
+                ["also_Occupies","Illicit"]                       
             ]  
           },
           {
@@ -10977,12 +10994,12 @@
             "Talent-elite",
             "Talent-piloting",
             "Talent-shooting",
-            "Gunner",
-            "Cannon",
+            "Weapon",
             "Illicit"
         ],
         "modifier_func": [
-                ["auto_equip","Title",139]                       
+                ["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]                       
             ]  
         },
         {
@@ -11006,12 +11023,12 @@
             "Title",
             "Talent-shooting",
             "Talent-shooting",
-            "Gunner",
-            "Cannon",
+            "Weapon",
             "Illicit"
         ],
         "modifier_func": [
-                ["auto_equip","Title",139]                       
+                ["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]                       
             ]  
         },
         {
@@ -11035,12 +11052,12 @@
             "Title",
             "Talent-piloting",
             "Talent-shooting",
-            "Gunner",
-            "Cannon",
+            "Weapon",
             "Illicit"
         ],
         "modifier_func": [
-                ["auto_equip","Title",139]                       
+                ["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]                       
             ]  
         },
         {
@@ -11064,12 +11081,12 @@
             "Title",
             "Talent-elite",
             "Force-Base",
-            "Gunner",
-            "Cannon",
+            "Weapon",
             "Illicit"                   
         ],
         "modifier_func": [
-                ["auto_equip","Title",139]                       
+                ["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]                       
             ]  
         },
         {

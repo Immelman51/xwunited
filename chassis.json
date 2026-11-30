@@ -35,11 +35,11 @@
         "id": 3,
         "nbrOfEffects": 2,
         "effect1_FRA": "(Servomoteurs S-Foils) Avant votre activation, vous pouvez changer de configuration :",
-        "effect2_FRA": "<img class='chargeforceimg' src='img/chargestatRed.png'> (Déplié)",
-        "effect3_FRA": "<img class='chargeforceimg' src='img/chargestat.png'> <div>(Réplié) Tant que vous effectuez une attaque principale, lancez 1 dé en moins. Ajoute  : <img class='inline-img' src='img/Br W.png'/> <br> <img class='inline-img' src='img/Fo W.png'/> <img class='inline-img' src='img/fleche.png'/> Red <img class='inline-img' src='img/Br W.png'/></div>",
+        "effect2_FRA": "<div>A - (Déplié)</div>",
+        "effect3_FRA": "<div>B - (Réplié) Tant que vous effectuez une attaque principale, lancez 1 dé en moins. Ajoute  : <img class='inline-img' src='img/Br W.png'/> <br> <img class='inline-img' src='img/Fo W.png'/> <img class='inline-img' src='img/fleche.png'/> Red <img class='inline-img' src='img/Br W.png'/></div>",
         "effect1_ENG": "(Servomotor S-Foils) :",
-        "effect2_ENG": "<img class='chargeforceimg' src='img/chargestatRed.png'> (Open) ",
-        "effect3_ENG": "<img class='chargeforceimg' src='img/chargestat.png'> <div>(Closed) While you perform a primary attack, roll 1 fewer die. Add <img class='inline-img' src='img/Br W.png'/> , <img class='inline-img' src='img/Fo W.png'/><img class='inline-img' src='img/fleche.png'/>Red<img class='inline-img' src='img/Br W.png'/></div>"
+        "effect2_ENG": "<div>A - (Open)</div>",
+        "effect3_ENG": "<div>B - (Closed) While you perform a primary attack, roll 1 fewer die. Add <img class='inline-img' src='img/Br W.png'/> , <img class='inline-img' src='img/Fo W.png'/><img class='inline-img' src='img/fleche.png'/>Red<img class='inline-img' src='img/Br W.png'/></div>"
     },
     {
         "name": "Pivot Wing",
@@ -67,12 +67,12 @@
         "name": "Stabilized S-Foils",
         "id": 6,
         "nbrOfEffects": 2,
-        "effect1_FRA": "(S-Foils Stabilisés) Avant votre activation, vous pouvez changer de configuration:",
-        "effect2_FRA": "<img class='inline-img' src='img/chargestat.png'>(Dépliés) Après avoir effectué une attaque principale, vous pouvez dépenser votre verrouillage sur le défenseur pour effectuer une attaque spéciale bonus contre ce vaisseau.",
-        "effect3_FRA": "<img class='inline-img' src='img/chargestatRed.png'><div>(Repliés) Lorsque vous attaquez, si la cible n'est pas dans votre <img class='inline-img' src='img/bulls.png'>, lancez 1 dé de moins. Ajoute <img class='inline-img' src='img/Ev W.png'> , <img class='inline-img' src='img/Br W.png'><img class='inline-img' src='img/fleche.png'><img class='inline-img' src='img/Ev W.png'>Rouge</div>",
-        "effect1_ENG": "(Stabilized S-Foils) :",
-        "effect2_ENG": "<img class='inline-img' src='img/chargestat.png'>(Opened) After you perform a primary attack, you may spend your lock on the defender to perform a bonus special attack against that ship.",
-        "effect3_ENG": "<img class='inline-img' src='img/chargestatRed.png'><div>(Closed) When you attack, if the target is not in your <img class='inline-img' src='img/bulls.png'>, roll 1 fewer die. Add <img class='inline-img' src='img/Ev W.png'> , <img class='inline-img' src='img/Br W.png'><img class='inline-img' src='img/fleche.png'>Red<img class='inline-img' src='img/Ev W.png'></div>"
+        "effect1_FRA": "(S-Foils Stabilisés) Pendant la phase système, vous pouvez changer de configuration:",
+        "effect2_FRA": "<div>A - (Dépliés) Après avoir effectué une attaque principale, vous pouvez dépenser votre verrouillage sur le défenseur pour effectuer une attaque spéciale bonus contre ce vaisseau.</div>",
+        "effect3_FRA": "<div>B - (Repliés) Lorsque vous attaquez, si la cible n'est pas dans votre <img class='inline-img' src='img/bulls.png'>, lancez 1 dé de moins. Ajoute <img class='inline-img' src='img/Ev W.png'> , <img class='inline-img' src='img/Br W.png'><img class='inline-img' src='img/fleche.png'><img class='inline-img' src='img/Ev W.png'>Rouge</div>",
+        "effect1_ENG": "(Stabilized S-Foils) : During System Phase, you may change your configuration : ",
+        "effect2_ENG": "<div>A - (Opened) After you perform a primary attack, you may spend your lock on the defender to perform a bonus special attack against that ship.</div>",
+        "effect3_ENG": "<div>B - (Closed) When you attack, if the target is not in your <img class='inline-img' src='img/bulls.png'>, roll 1 fewer die. Add <img class='inline-img' src='img/Ev W.png'> , <img class='inline-img' src='img/Br W.png'><img class='inline-img' src='img/fleche.png'>Red<img class='inline-img' src='img/Ev W.png'></div>"
     },
     {
         "name": "Advanced Targetting Computer",
@@ -309,12 +309,12 @@
     "name":"Integrated S-Foils",
     "id":28,
     "nbrOfEffects": 2,
-    "effect1_FRA":"(S-Foils Intégrés) Avant votre activation, vous pouvez changer de configuration : ",
-    "effect2_FRA": "<img class='inline-img' src='img/chargestatRed.png'><div>(Repliés) Tant que vous effectuez une attaque principale, si le défenseur n’est pas dans votre <img class='inline-img' src='img/bulls.png'>, lancez 1 dé d’attaque en moins. Ajoute <img class='inline-img' src='img/Br W.png'> , <img class='inline-img' src='img/Fo W.png'> <img class='inline-img' src='img/fleche.png'> <img class='inline-img' src='img/Br W.png'>Rouge</div>",
-    "effect3_FRA": "<img class='inline-img' src='img/chargestat.png'>(Dépliés)" ,
-    "effect1_ENG":"(Integrated S-Foils) : ",
-    "effect2_ENG": "<img class='inline-img' src='img/chargestatRed.png'><div>(Closed) While you perform a primary attack, if the defender is not in your <img class='inline-img' src='img/bulls.png'>, roll 1 fewer attack die.Add <img class='inline-img' src='img/Br W.png'> , <img class='inline-img' src='img/Fo W.png'><img class='inline-img' src='img/fleche.png'>Red<img class='inline-img' src='img/Br W.png'></div>",
-    "effect3_ENG": "<img class='inline-img' src='img/chargestat.png'>(Opened)"
+    "effect1_FRA":"(S-Foils Intégrés) En Phase Système, vous pouvez changer de configuration :",
+    "effect2_FRA": "<div>A - (Repliés) Tant que vous effectuez une attaque principale, si le défenseur n’est pas dans votre <img class='inline-img' src='img/bulls.png'>, lancez 1 dé d’attaque en moins. Ajoute <img class='inline-img' src='img/Br W.png'> , <img class='inline-img' src='img/Fo W.png'> <img class='inline-img' src='img/fleche.png'> <img class='inline-img' src='img/Br W.png'>Rouge</div>",
+    "effect3_FRA": "<div>B - (Dépliés)</div>" ,
+    "effect1_ENG":"(Integrated S-Foils) : During System Phase, you may change your configuration :",
+    "effect2_ENG": "<div>A - (Closed) While you perform a primary attack, if the defender is not in your <img class='inline-img' src='img/bulls.png'>, roll 1 fewer attack die.Add <img class='inline-img' src='img/Br W.png'> , <img class='inline-img' src='img/Fo W.png'><img class='inline-img' src='img/fleche.png'>Red<img class='inline-img' src='img/Br W.png'></div>",
+    "effect3_ENG": "<div>B - (Opened)</div>"
 
 },
 {
@@ -377,11 +377,11 @@
     "id":34,
     "nbrOfEffects": 2,
     "effect1_FRA":"(Support d'Ancrage) : ",
-    "effect2_FRA": "<img class='inline-img' src='img/chargestatRed.png'><div>(Replié) Après un mouvement, si vous chevauchez un astéroïde/débris, ignorez ses effets et changez de configuration.</div>",
-    "effect3_FRA": "<img class='inline-img' src='img/chargestat.png'><div>(Déplié) Ignorez l'astéroïde/débris que vous chevauchez. Si vous révélez un virage, tournez de 90° dans la direction sélectionnée et ignorez la manoeuvre. Si vous révélez une manoeuvre <img class='inline-img' src='img/manSt2.png'>2, executez là puis changez de configuration. Si vous révélez toute autre manoeuvre, ne vous déplacez pas et ignorez la manoeuvre.</div>" ,
+    "effect2_FRA": "<div>A - (Replié) Après un mouvement, si vous chevauchez un astéroïde/débris, ignorez ses effets et changez de configuration.</div>",
+    "effect3_FRA": "<div>B - (Déplié) Ignorez l'astéroïde/débris que vous chevauchez. Si vous révélez un virage, tournez de 90° dans la direction sélectionnée et ignorez la manoeuvre. Si vous révélez une manoeuvre <img class='inline-img' src='img/manSt2.png'>2, executez là puis changez de configuration. Si vous révélez toute autre manoeuvre, ne vous déplacez pas et ignorez la manoeuvre.</div>" ,
     "effect1_ENG":"(Grappling Struts) : ",
-    "effect2_ENG": "<img class='inline-img' src='img/chargestatRed.png'><div>(Folded) After a move, if you overlap an asteroid/debris, ignore its effects and change configuration.</div>",
-    "effect3_ENG": "<img class='inline-img' src='img/chargestat.png'><div>(Unfolded) Ignore the asteroid/debris you overlap. If you reveal a turn, rotate 90° in the chosen direction and ignore the maneuver. If you reveal a <img class='inline-img' src='img/manSt2.png'>2 maneuver, execute it then change configuration. If you reveal any other maneuver, do not move and ignore the maneuver.</div>"
+    "effect2_ENG": "<div>A - (Folded) After a move, if you overlap an asteroid/debris, ignore its effects and change configuration.</div>",
+    "effect3_ENG": "<div>B - (Unfolded) Ignore the asteroid/debris you overlap. If you reveal a turn, rotate 90° in the chosen direction and ignore the maneuver. If you reveal a <img class='inline-img' src='img/manSt2.png'>2 maneuver, execute it then change configuration. If you reveal any other maneuver, do not move and ignore the maneuver.</div>"
 },
 {
     "name":"Pinpoint Tractor Array",
@@ -620,12 +620,12 @@
     "name": "Folding Wing",
     "id":56,
     "nbrOfEffects": 2,
-    "effect1_FRA":"(AilesRepliante) Avant votre activation, vous pouvez changer de configuration : ",
-    "effect2_FRA": "<img class='inline-img' src='img/chargestatRed.png'><div>(*Aile Pliée) Vous pouvez attaquer uniquement dans votre <img class='inline-img' src='img/bulls.png'>.<br>Lorsque vous défendez, lancez 1 dé de défense en plus.</div>",
-    "effect3_FRA": "<img class='inline-img' src='img/chargestat.png'><div>(**Aile Dépliée) Après avoir exécuté une action <img class='inline-img' src='img/Sl W.png'>, vous pouvez retourner votre <img class='inline-img' src='img/charge.png'> pour retirer un marqueur de désarmement.</div>" ,
-    "effect1_ENG":"(Folding Wing) : ",
-    "effect2_ENG": "<img class='inline-img' src='img/chargestatRed.png'><div>(*Folded Wing) You can only attack in your <img class='inline-img' src='img/bulls.png'>.<br>When you defend, roll 1 additional defense die.</div>",
-    "effect3_ENG": "<img class='inline-img' src='img/chargestat.png'><div>(**Unfolded Wing) After you perform a <img class='inline-img' src='img/Sl W.png'> action, you may flip your <img class='inline-img' src='img/charge.png'> to remove a disarm token.</div>"
+    "effect1_FRA":"(AilesRepliante) Pendant la phase système, vous pouvez changer de configuration : ",
+    "effect2_FRA": "<div>A - (Aile Pliée) Vous pouvez attaquer uniquement dans votre <img class='inline-img' src='img/bulls.png'>.<br>Lorsque vous défendez, lancez 1 dé de défense en plus.</div>",
+    "effect3_FRA": "<div>B - (Aile Dépliée) Après avoir exécuté une action <img class='inline-img' src='img/Sl W.png'>, vous pouvez retourner votre <img class='inline-img' src='img/charge.png'> pour retirer un marqueur de désarmement.</div>" ,
+    "effect1_ENG":"(Folding Wing) : During System Phase, you may change your configuration : ",
+    "effect2_ENG": "<div>A - (Folded Wing) You can only attack in your <img class='inline-img' src='img/bulls.png'>.<br>When you defend, roll 1 additional defense die.</div>",
+    "effect3_ENG": "<div>B - (Unfolded Wing) After you perform a <img class='inline-img' src='img/Sl W.png'> action, you may flip your <img class='inline-img' src='img/charge.png'> to remove a disarm token.</div>"
 },
 {
     "name":"Night Buzzard",

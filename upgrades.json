@@ -1125,7 +1125,7 @@
             "add_Data": [0],
             "force": 0,
             "charge": [1,"addBoWAction",""],
-            "points": 1,
+            "points": 2,
             "effect_FRA": "Nécessite que votre vaisseau dispose de l'action <img class='inline-img' src='img/Bo W.png'> rouge. Donne l'action <img class='inline-img' src='img/Bo W.png'> blanche",
             "effect_ENG": "You need the red <img class='inline-img' src='img/Bo W.png'> action to equip this card. You gain the white <img class='inline-img' src='img/Bo W.png'> action.",
             "faction": "",
@@ -2304,7 +2304,7 @@
         "name_ENG": "Smuggling Compartment",
         "id": 133,
         "max_per_squad": 1,
-        "available": true,
+        "available": false,
         "modify": true,
         "slot": "Modification",
         "add_Data": [0],
@@ -2313,11 +2313,12 @@
         "points": 1,
         "effect_FRA": "Ajoute un emplacement 'Illicit'",
         "effect_ENG": "Add an 'Illicit' slot",
-        "faction": ["Hutt_Cartel","First_Order_Specialists","Black_Sun","Pirates_and_Smugglers","Phoenix_Cell","Crime_Syndicates","Partisans"],
+        "faction": ["Hutt_Cartel","First_Order_Specialists","Black_Sun","Pirates_and_Smugglers","Phoenix_Cell","Crime_Syndicates","Partisans","Rebel_Alliance"],
         "modifier_func":[
             ["add_slots","Illicit"],
             ["may_remove_slots","Illicit"]
-        ]
+        ],
+        "restrictions": [1,"base", "Medium", "Large"]
     },
         {
             "name_FRA": "*Roublard",
@@ -2385,10 +2386,10 @@
             "charge": [0],
             "points": 0,
             "max_per_squad": 1,
-            "effect_ENG": "Add a <img class='inline-img' src='img/Payload.png'> and <img class='inline-img' src='img/Crew.png'> slot.",
+            "effect_ENG": "Add a <img class='inline-img' src='img/Payload.png'> and <img class='inline-img' src='img/Crew.png'> slot. Remove a <img class='inline-img' src='img/Illicit.png'> slot.",
             "faction": ["Agents_of_Chaos","Bounty_Hunters_Guild"],
             "ship": "Rogue-class Starfighter",
-            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Payload.png'> et <img class='inline-img' src='img/Crew.png'>."
+            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Payload.png'> et <img class='inline-img' src='img/Crew.png'>. Retire un emplacement <img class='inline-img' src='img/Illicit.png'>."
             
         },
         {
@@ -2403,10 +2404,10 @@
             "charge": [0],
             "points": 0,
             "max_per_squad": 1,
-            "effect_ENG": "Add a <img class='inline-img' src='img/Gunner.png'> and <img class='inline-img' src='img/Cannon.png'> slot. Remove a <img class='inline-img' src='img/Illicit.png'> slot.",
+            "effect_ENG": "You may have a Z-95 docked with you.",
             "faction": ["Bounty_Hunters_Guild"],
             "ship": "YV-666 Light Freighter",
-            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Gunner.png'>, <img class='inline-img' src='img/Cannon.png'>. Retire un emplacement <img class='inline-img' src='img/Illicit.png'>."
+            "effect_FRA": "Vous pouvez arrimer un Z-95."
 
         },
         {
@@ -2421,10 +2422,10 @@
             "charge": [0],
             "points": 0,
             "max_per_squad": 1,
-            "effect_ENG": "Add a <img class='inline-img' src='img/Gunner.png'>, <img class='inline-img' src='img/Cannon.png'>, <img class='inline-img' src='img/Illicit.png'> slot.",
+            "effect_ENG": "Upgrade the <img class='inline-img' src='img/Torpedo.png'> into a 'Weapon' slot. Add a <img class='inline-img' src='img/Illicit.png'> slot.",
             "faction": ["Bounty_Hunters_Guild","Agents_of_Chaos","Pirates_and_Smugglers"],
             "ship": "Firespray-class Patrol Craft",
-            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Gunner.png'>, <img class='inline-img' src='img/Cannon.png'>, <img class='inline-img' src='img/Illicit.png'>."
+            "effect_FRA": "Améliore l'emplacement <img class='inline-img' src='img/Torpedo.png'> en emplacement 'Weapon'. Ajoute un emplacement <img class='inline-img' src='img/Illicit.png'>."
         },
         {
             "name_FRA": "Andrasta",
@@ -2507,10 +2508,10 @@
             "charge": [0],
             "points": 0,
             "max_per_squad": 8,
-            "effect_ENG": "Add a <img class='inline-img' src='img/Calculator.png'> slot. Remove a <img class='inline-img' src='img/Modification.png'> slot.",
+            "effect_ENG": "Add a <img class='inline-img' src='img/Calculator.png'> slot.",
             "faction": ["Bounty_Hunters_Guild"],
             "ship": "Aggressor Assault Fighter",
-            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Calculator.png'> et retire un emplacement <img class='inline-img' src='img/Modification.png'>."
+            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Calculator.png'>."
         },
         {
             "name_FRA": "N1 de Din Djarin",
@@ -2559,10 +2560,10 @@
             "charge": [0],
             "points": 0,
             "max_per_squad": 1,
-            "effect_ENG": "Add a <img class='inline-img' src='img/Illicit.png'> and <img class='inline-img' src='img/Cannon.png'> slot. Remove a <img class='inline-img' src='img/Modification.png'> slot.",
+            "effect_ENG": "Add a <img class='inline-img' src='img/Sensor.png'> Sensor Jammer upgrade, and add a <img class='inline-img' src='img/Illicit.png'> slot. Remove a <img class='inline-img' src='img/Modification.png'> slot.",
             "faction": ["Rebel_Alliance","Pirates_and_Smugglers"],
             "ship": "HWK-290 Light Freighter",
-            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Illicit.png'> et <img class='inline-img' src='img/Cannon.png'>. Retire un emplacement <img class='inline-img' src='img/Modification.png'>."
+            "effect_FRA": "Ajoute une amélioration <img class='inline-img' src='img/Sensor.png'> Brouilleur de Senseurs, et ajoutez un emplacement <img class='inline-img' src='img/Illicit.png'>. Retire un emplacement <img class='inline-img' src='img/Modification.png'>."
         },
         {
             "name_FRA": "Simulateur de Trajectoire",
