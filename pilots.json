@@ -13235,8 +13235,8 @@
             "skill": 3,
             "charge": [1,"yellow","0"],
             "points": 7,
-            "ability_FRA": "<div class='text'>Pendant la phase système, vous pouvez dépenser ou récupérer votre charge.<br><img class='inline-img' src='img/charge.png'> active : Lorque vous prenez 1 dégat, recevez 1 jeton calcul.<br><img class='inline-img' src='img/charge.png'> inactive : Lorsque vous attaquez, vous pouvez dépenser 1 jeton calcul pour modifier un résultat vierge en <img class='inline-img' src='img/hit.png'>.</div>",
-            "ability_ENG": "<div class='text'>During System Phase, you may spend or recover your charge.<br><img class='inline-img' src='img/charge.png'> active : When you receive a damage, gain 1 calculate token.<br><img class='inline-img' src='img/charge.png'> inactive : While you attack, you may spend 1 calculate token to modify 1 blank result into a <img class='inline-img' src='img/hit.png'> result.</div>",
+            "ability_FRA": "<div class='text'>Pendant la phase système, vous pouvez dépenser ou récupérer votre charge.<br><img class='inline-img' src='img/charge.png'> active : Lorque vous prenez 1 dégat, recevez 1 jeton calcul.<br><img class='inline-img' src='img/charge.png'> inactive : Si vous êtes détruit, vous pouvez brouiller un vaisseau à portée 0-2.</div>",
+            "ability_ENG": "<div class='text'>During System Phase, you may spend or recover your charge.<br><img class='inline-img' src='img/charge.png'> active : When you receive a damage, gain 1 calculate token.<br><img class='inline-img' src='img/charge.png'> inactive : If you are destroyed, you may jam a ship at range 0-2.</div>",
             "slots": [
                 
             ]
