@@ -292,16 +292,16 @@ function buildUpgradeCell(uid, x, context) {
   for (let j = 0; j < nbrcharge; j++) {
     switch (upgrades[uid]['charge'][1]){
       case "yellow":
-        columnItems.push({ image: 'img/chargestat.png', width: cm(1.5) });
+        columnItems.push({ image: 'img/chargestat.png', width: cm(0.5) });
         break;
       case "red" : 
-        columnItems.push({ image: 'img/chargestatRed.png', width: cm(1.5) });
+        columnItems.push({ image: 'img/chargestatRed.png', width: cm(0.5) });
         break;
       case "" :
         break;
       default : 
         console.log(upgrades[uid]['charge'][1]);
-        columnItems.push({ image: 'img/'+upgrades[uid]['charge'][1]+'.png', width: cm(1.5) }); 
+        columnItems.push({ image: 'img/'+upgrades[uid]['charge'][1]+'.png', width: cm(1.5) });
         break;
     }  
   }
@@ -487,11 +487,11 @@ function buildPilotTable(x) {
   // -- Charges/force du pilote : maintenant placés APRES le nom du pilote / nom du vaisseau
   const pilotForceIcons = Array.from({ length: pilots[pid]['force'] }, () => ({
     image: 'img/forcestat.png',
-    width: cm(0.75),
+    width: cm(0.5),
   }));
   const pilotChargeIcons = Array.from({ length: pilots[pid]['charge'][0] }, () => ({
     image: 'img/chargestat.png',
-    width: cm(0.75),
+    width: cm(0.5),
   }));
   let pilotChargeEvolutionIcon = null;
   if (pilots[pid]['charge'][1] === '+') pilotChargeEvolutionIcon = { image: 'img/chargeplus.png', width: cm(0.3) };
@@ -532,7 +532,7 @@ function buildPilotTable(x) {
   const body = [];
 
   body.push([
-    { image: factionChemin, fit: [cm(0.9), cm(0.9)], alignment: 'center', verticalAlignment: 'center' },
+    { image: factionChemin, fit: [cm(0.75), cm(0.75)], alignment: 'center', verticalAlignment: 'center' },
     { text: String(pilots[pid]['skill']), alignment: 'center', verticalAlignment: 'center', style: 'pskill' },
     { ...nomEtVaisseau, colSpan: 15 },
     ...Array(14).fill({}),
@@ -594,7 +594,7 @@ function buildPilotTable(x) {
         ];
   body.push([{ ...statBlockBas, verticalAlignment: 'center' }, ...ligneMilieu5, { ...actionBlockBas, verticalAlignment: 'center' }]);
 
-  const heights = [cm(1), cm(1.5), cm(1.5)];
+  const heights = [cm(0,75), cm(1.5), cm(1.5)];
 
   if (emplacementsBas.length > 0) {
     body.push([
@@ -602,14 +602,14 @@ function buildPilotTable(x) {
         ...ligneLargeurFixe(
           [emplacementsBas[0] || emptyCell(), emplacementsBas[1] || emptyCell(), emplacementsBas[2] || emptyCell()],
           [6, 6, 7],
-          1.5
+          1
         ),
         colSpan: 18,
         verticalAlignment: 'center',
       },
       ...Array(17).fill({}),
     ]);
-    heights.push(cm(1.5));
+    heights.push(cm(1));
   }
 
   if (emplacementsBas.length > 3) {
@@ -618,14 +618,14 @@ function buildPilotTable(x) {
         ...ligneLargeurFixe(
           [emplacementsBas[3] || emptyCell(), emplacementsBas[4] || emptyCell(), emplacementsBas[5] || emptyCell()],
           [6, 6, 7],
-          1.5
+          1
         ),
         colSpan: 18,
         verticalAlignment: 'center',
       },
       ...Array(17).fill({}),
     ]);
-    heights.push(cm(1.5));
+    heights.push(cm(1));
   }
 
   return {
@@ -821,7 +821,7 @@ async function buildFullDocDefinitionFromApp() {
 
   return {
     pageSize: 'A4',
-    pageMargins: [cm(1), cm(1.35), cm(1), cm(1.35)],
+    pageMargins: [cm(1), cm(1), cm(1), cm(1)],
     content,
     styles: {
       leaderName: { fontSize: 16, bold: true },
