@@ -404,30 +404,43 @@ function estimerHauteurTexte(html, largeurCm, taillePt) {
 
 /**
  * Zone centrale du tableau pilote (16 colonnes entre les stats et les actions,
- * HAUTEUR_ZONE_CENTRALE() de haut au minimum).
+ * HAUTEUR_ZONE_CENTRALE() de haut au minimum), découpée en 2 BLOCS de même
+ * hauteur (la moitié de la zone chacun) :
+ *   - bloc du haut : la compétence du pilote
+ *   - bloc du bas ("lignes 7 à 9") : le chassis, ou à défaut les upgrades
  *
- * Le contenu est EMPILÉ de haut en bas, sans case vide intercalée, et chaque
- * texte prend sa hauteur naturelle (plus de hauteur fixe qui gonflait la
- * table quand le texte était plus long que prévu) :
- *   1. la compétence du pilote, si elle n'est pas vide
- *   2. le(s) texte(s) de chassis, s'il y en a
- *   3. dans la place restante (estimée) : autant de lignes de 3 upgrades que possible
- * Ce qui ne tient pas dans la zone centrale part dans les lignes du bas
- * (3 upgrades par ligne).
+ * Les blocs sont empilés depuis le haut, sans bloc vide intercalé :
+ *   1. la compétence, si elle n'est pas vide                (1 BLOC)
+ *   2. le(s) texte(s) de chassis, s'il y en a               (1 BLOC)
+ *   3. chaque BLOC resté libre reçoit des lignes de 3 upgrades
+ * Un texte trop long pour son BLOC l'agrandit (hauteur estimée), et la place
+ * libre est réduite d'autant. Les upgrades qui ne tiennent pas dans la zone
+ * centrale partent dans les lignes du bas (3 par ligne).
  */
 function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells) {
   const upgradesValides = upgradeCells.filter(Boolean);
+  const BLOC = HAUTEUR_ZONE_CENTRALE() / 2;
+  const MARGE_TEXTE = 0.05; // cm, au-dessus et en dessous de chaque texte
   const blocs = [];
   let hauteurUtilisee = 0;
-  const MARGE_TEXTE = 0.05; // cm, au-dessus et en dessous de chaque texte
+
+  /** Bloc de hauteur fixe BLOC (s'agrandit si le texte est plus long). */
+  const blocFixe = (contenu, hauteurTexteEstimee) => {
+    hauteurUtilisee += Math.max(BLOC, hauteurTexteEstimee + 2 * MARGE_TEXTE);
+    return celluleLargeurFixe(contenu, 16, BLOC);
+  };
 
   if (texteNonVide(abilityHtml)) {
-    blocs.push({
-      text: parseHtmlToPdfmakeText(abilityHtml),
-      style: 'abilityDescription',
-      margin: [cm(0.1), cm(MARGE_TEXTE), cm(0.1), cm(MARGE_TEXTE)], // évite que le texte touche les bordures
-    });
-    hauteurUtilisee += estimerHauteurTexte(abilityHtml, 15.8, 8) + 2 * MARGE_TEXTE;
+    blocs.push(
+      blocFixe(
+        {
+          text: parseHtmlToPdfmakeText(abilityHtml),
+          style: 'abilityDescription',
+          margin: [cm(0.1), cm(MARGE_TEXTE), cm(0.1), cm(MARGE_TEXTE)], // évite que le texte touche les bordures
+        },
+        estimerHauteurTexte(abilityHtml, 15.8, 8)
+      )
+    );
   }
 
   const chassisItem = (texte) => ({
@@ -437,24 +450,23 @@ function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells) {
     margin: [cm(0.1), cm(MARGE_TEXTE), cm(0.1), cm(MARGE_TEXTE)],
   });
   if (texteNonVide(chassisTexts.chs1)) {
-    blocs.push(chassisItem(chassisTexts.chs1));
-    hauteurUtilisee += estimerHauteurTexte(chassisTexts.chs1, 15.8, 8) + 2 * MARGE_TEXTE;
+    blocs.push(blocFixe(chassisItem(chassisTexts.chs1), estimerHauteurTexte(chassisTexts.chs1, 15.8, 8)));
   } else if (texteNonVide(chassisTexts.chs2) || texteNonVide(chassisTexts.chs3)) {
     blocs.push(
-      ligneLargeurFixe(
-        [
-          texteNonVide(chassisTexts.chs2) ? chassisItem(chassisTexts.chs2) : { text: '' },
-          texteNonVide(chassisTexts.chs3) ? chassisItem(chassisTexts.chs3) : { text: '' },
-        ],
-        [8, 8]
+      blocFixe(
+        ligneLargeurFixe(
+          [
+            texteNonVide(chassisTexts.chs2) ? chassisItem(chassisTexts.chs2) : { text: '' },
+            texteNonVide(chassisTexts.chs3) ? chassisItem(chassisTexts.chs3) : { text: '' },
+          ],
+          [8, 8]
+        ),
+        Math.max(
+          texteNonVide(chassisTexts.chs2) ? estimerHauteurTexte(chassisTexts.chs2, 7.8, 8) : 0,
+          texteNonVide(chassisTexts.chs3) ? estimerHauteurTexte(chassisTexts.chs3, 7.8, 8) : 0
+        )
       )
     );
-    hauteurUtilisee +=
-      Math.max(
-        texteNonVide(chassisTexts.chs2) ? estimerHauteurTexte(chassisTexts.chs2, 7.8, 8) : 0,
-        texteNonVide(chassisTexts.chs3) ? estimerHauteurTexte(chassisTexts.chs3, 7.8, 8) : 0
-      ) +
-      2 * MARGE_TEXTE;
   }
 
   // Place restante dans la zone centrale -> lignes d'upgrades
