@@ -282,10 +282,26 @@ function imageActionUpgrade(nom) {
   return { image: chemin, fit: [cm(MEP.LIGNE_UPGRADE), cm(MEP.LIGNE_UPGRADE)], width: cm(MEP.LIGNE_UPGRADE) };
 }
 
+/**
+ * Centrage vertical des éléments d'une case d'upgrade dans sa ligne. pdfmake
+ * 0.2.9 ne sait pas centrer verticalement des `columns` : on ajoute à chaque
+ * élément une marge haute de (hauteurLigne - hauteur) / 2.
+ * Toutes les icônes utilisées ici sont (quasi) carrées : hauteur = largeur.
+ */
+const HAUTEUR_LIGNE_TEXTE_UPGRADE = 7 * 1.17; // pt : fontSize de upgradeName x interligne de Roboto
+function centrerVerticalement(items) {
+  const hauteur = (it) => (it.image ? it.width : HAUTEUR_LIGNE_TEXTE_UPGRADE);
+  // Référence = hauteur d'une ligne d'upgrades (et pas seulement l'élément le
+  // plus haut de la case) : toutes les cases d'une ligne partagent le même
+  // milieu, qu'elles aient des icônes de charge ou non.
+  const hauteurMax = Math.max(cm(MEP.LIGNE_UPGRADE), ...items.map(hauteur));
+  return items.map((it) => ({ ...it, margin: [0, (hauteurMax - hauteur(it)) / 2, 0, 0] }));
+}
+
 function buildUpgradeCell(uid, x, context) {
   const columnItems = [
     { image: `img/${upgrades[uid]['slot']}.png`, width: cm(0.5) },
-    { text: upgrades[uid]['name_' + language], style: 'upgradeName', width: '*' },
+    { text: upgrades[uid]['name_' + language], style: 'upgradeName', width: 'auto' },
   ];
 
   let hideCell = false;
@@ -362,7 +378,11 @@ function buildUpgradeCell(uid, x, context) {
     columnItems.push({ image: 'img/forcestat.png', width: cm(MEP.ICONE_CHARGE_FORCE) });
   }
 
-  return hideCell ? null : { columns: columnItems, columnGap: 3, alignment: 'left' };
+  // Centrage horizontal : deux colonnes vides '*' de part et d'autre se
+  // partagent la place restante, le reste (icône, nom, charges) a sa largeur
+  // naturelle ('auto' ou fixe) -> le groupe se retrouve au milieu de la case.
+  const espaceur = () => ({ text: '', width: '*' });
+  return hideCell ? null : { columns: [espaceur(), ...centrerVerticalement(columnItems), espaceur()], columnGap: 3 };
 }
 
 // ---------------------------------------------------------------------
@@ -437,6 +457,7 @@ function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells) {
         {
           text: parseHtmlToPdfmakeText(abilityHtml),
           style: 'abilityDescription',
+          alignment: 'center',
           margin: [cm(0.1), cm(MARGE_TEXTE), cm(0.1), cm(MARGE_TEXTE)], // évite que le texte touche les bordures
         },
         estimerHauteurTexte(abilityHtml, 15.8, 8)
@@ -648,7 +669,7 @@ function buildPilotTable(x) {
   const body = [];
 
   body.push([
-    { image: factionChemin, fit: [cm(0.5), cm(0.5)], alignment: 'center', verticalAlignment: 'center' },
+    { image: factionChemin, fit: [cm(0.8), cm(0.8)], alignment: 'center', verticalAlignment: 'center' },
     { text: String(pilots[pid]['skill']), alignment: 'center', verticalAlignment: 'center', style: 'pskill' },
     { ...nomEtVaisseau, colSpan: 15 },
     ...Array(14).fill({}),
