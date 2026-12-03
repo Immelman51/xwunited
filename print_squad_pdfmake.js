@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------------
 // Budget : A4 = 29,7cm - 2 * 0,8cm de marges = 28,1cm utiles.
 // Table pilote "pleine" (compétence + chassis + 6 upgrades) :
-//   ENTETE + NB_CASES*CASE_STAT + 2*LIGNE_UPGRADE = 0,75 + 3 + 1,4 = 5,15cm
+//   ENTETE + NB_CASES*CASE_STAT + 2*LIGNE_UPGRADE = 0,75 + 3 + 1,6 = 5,35cm
 // (un peu plus si compétence + chassis dépassent 3cm de texte).
 // Page 1 : leader (3cm) + 4 pilotes (~21cm) + espaces ≈ 25-26cm < 28,1cm.
 const MEP = {
@@ -25,7 +25,8 @@ const MEP = {
   ENTETE: 0.75,             // ligne 1 pilote : faction / skill / nom / coût
   NB_CASES: 5,              // cases stats / actions par colonne (max 5 dans ships.json)
   CASE_STAT: 0.6,           // une case stat / action (les icônes d'action font 0,6cm)
-  LIGNE_UPGRADE: 0.7,       // une ligne de 3 upgrades
+  LIGNE_UPGRADE: 0.8,       // une ligne de 3 upgrades
+  ICONE_CHARGE_FORCE: 0.7,  // icônes de charge / force (upgrades et en-tête pilote)
 };
 /** Hauteur de la zone centrale (= hauteur des colonnes stats et actions). */
 const HAUTEUR_ZONE_CENTRALE = () => MEP.NB_CASES * MEP.CASE_STAT;
@@ -325,10 +326,10 @@ function buildUpgradeCell(uid, x, context) {
   for (let j = 0; j < nbrcharge; j++) {
     switch (upgrades[uid]['charge'][1]){
       case "yellow":
-        columnItems.push({ image: 'img/chargestat.png', width: cm(0.5) });
+        columnItems.push({ image: 'img/chargestat.png', width: cm(MEP.ICONE_CHARGE_FORCE) });
         break;
       case "red" :
-        columnItems.push({ image: 'img/chargestatRed.png', width: cm(0.5) });
+        columnItems.push({ image: 'img/chargestatRed.png', width: cm(MEP.ICONE_CHARGE_FORCE) });
         break;
       case "" :
         break;
@@ -358,7 +359,7 @@ function buildUpgradeCell(uid, x, context) {
 
   
   for (let j = 0; j < upgrades[uid]['force']; j++) {
-    columnItems.push({ image: 'img/forcestat.png', width: cm(0.5) }); // 1,5cm faisait gonfler la ligne d'upgrades
+    columnItems.push({ image: 'img/forcestat.png', width: cm(MEP.ICONE_CHARGE_FORCE) });
   }
 
   return hideCell ? null : { columns: columnItems, columnGap: 3, alignment: 'left' };
@@ -605,11 +606,11 @@ function buildPilotTable(x) {
   // -- Charges/force du pilote : maintenant placés APRES le nom du pilote / nom du vaisseau
   const pilotForceIcons = Array.from({ length: pilots[pid]['force'] }, () => ({
     image: 'img/forcestat.png',
-    width: cm(0.5),
+    width: cm(MEP.ICONE_CHARGE_FORCE),
   }));
   const pilotChargeIcons = Array.from({ length: pilots[pid]['charge'][0] }, () => ({
     image: 'img/chargestat.png',
-    width: cm(0.5),
+    width: cm(MEP.ICONE_CHARGE_FORCE),
   }));
   let pilotChargeEvolutionIcon = null;
   if (pilots[pid]['charge'][1] === '+') pilotChargeEvolutionIcon = { image: 'img/chargeplus.png', width: cm(0.3) };
