@@ -163,7 +163,7 @@
             "faction": "",
             "add_Data": [0],
             "force": 0,
-            "charge": [1,"+"]
+            "charge": [1,"yellow","+"]
         
         },
         {

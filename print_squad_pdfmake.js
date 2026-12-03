@@ -12,19 +12,23 @@
 // ---------------------------------------------------------------------
 // 0. RÉGLAGES DE MISE EN PAGE (hauteurs en cm)
 // ---------------------------------------------------------------------
-// Budget : A4 = 29,7cm - marges haut/bas. Avec les valeurs ci-dessous, une
-// table pilote "pleine" (cas le plus haut) fait ENTETE + 2*BLOC + 2*LIGNE_UPGRADE
-// = 5,75cm, ce qui permet leader + 4 pilotes en page 1 et 4 pilotes en page 2.
+// Budget : A4 = 29,7cm - 2 * 0,8cm de marges = 28,1cm utiles.
+// Table pilote "pleine" (compétence + chassis + 6 upgrades) :
+//   ENTETE + NB_CASES*CASE_STAT + 2*LIGNE_UPGRADE = 0,75 + 3 + 1,4 = 5,15cm
+// (un peu plus si compétence + chassis dépassent 3cm de texte).
+// Page 1 : leader (3cm) + 4 pilotes (~21cm) + espaces ≈ 25-26cm < 28,1cm.
 const MEP = {
   MARGE_PAGE_HAUT_BAS: 0.8, // marges haut et bas de la page
   MARGE_PAGE_COTES: 1,      // marges gauche et droite de la page
   ESPACE_TABLES: 0.3,       // espace vertical entre deux tables
   LEADER_LIGNE: 1.5,        // hauteur de chacune des 2 lignes du leader
   ENTETE: 0.75,             // ligne 1 pilote : faction / skill / nom / coût
-  BLOC: 1.5,                // un bloc de la zone centrale (compétence OU chassis) = 3 cases stats/actions
-  CASE_STAT: 0.5,           // une case stat / action (3 par BLOC)
-  LIGNE_UPGRADE: 1,         // une ligne de 3 upgrades
+  NB_CASES: 5,              // cases stats / actions par colonne (max 5 dans ships.json)
+  CASE_STAT: 0.6,           // une case stat / action (les icônes d'action font 0,6cm)
+  LIGNE_UPGRADE: 0.7,       // une ligne de 3 upgrades
 };
+/** Hauteur de la zone centrale (= hauteur des colonnes stats et actions). */
+const HAUTEUR_ZONE_CENTRALE = () => MEP.NB_CASES * MEP.CASE_STAT;
 
 // ---------------------------------------------------------------------
 // 1. LEADER — grille fixe 19 colonnes de 1cm, blocs de lignes de 0,5cm
@@ -265,6 +269,18 @@ function buildSingleStatCell(stat) {
 // ---------------------------------------------------------------------
 // 5. UNE AMÉLIORATION (upgrade) ÉQUIPÉE
 // ---------------------------------------------------------------------
+/**
+ * Image d'action affichée dans une case d'upgrade (img/add...Action.png,
+ * img/link...Action.png). Le chemin est ajouté à cheminsImagesUpgrades pour
+ * être préchargé en base64 (sinon l'image est retirée du PDF), et l'image est
+ * réduite à MEP.LIGNE_UPGRADE x MEP.LIGNE_UPGRADE pour ne pas agrandir la ligne.
+ */
+function imageActionUpgrade(nom) {
+  const chemin = `img/${nom}.png`;
+  if (!cheminsImagesUpgrades.includes(chemin)) cheminsImagesUpgrades.push(chemin);
+  return { image: chemin, fit: [cm(MEP.LIGNE_UPGRADE), cm(MEP.LIGNE_UPGRADE)], width: cm(MEP.LIGNE_UPGRADE) };
+}
+
 function buildUpgradeCell(uid, x, context) {
   const columnItems = [
     { image: `img/${upgrades[uid]['slot']}.png`, width: cm(0.5) },
@@ -317,13 +333,14 @@ function buildUpgradeCell(uid, x, context) {
       case "" :
         break;
       default :
-        console.log(upgrades[uid]['charge'][1]);
-        columnItems.push({ image: 'img/'+upgrades[uid]['charge'][1]+'.png', width: cm(1.5) });
+        // Image d'action ajoutée (img/add...Action.png) : enregistrée pour le
+        // préchargement, et à la hauteur d'une ligne d'upgrades.
+        columnItems.push(imageActionUpgrade(upgrades[uid]['charge'][1]));
         break;
     }
   }
 
-  switch (upgrades[uid]['charge'][1]) {
+  switch (upgrades[uid]['charge'][2]) {
     case '+':
       columnItems.push({ image: 'img/chargeplus.png', width: cm(0.3) });
       break;
@@ -331,16 +348,17 @@ function buildUpgradeCell(uid, x, context) {
       columnItems.push({ image: 'img/chargeminus.png', width: cm(0.3) });
       break;
     case '':
+    case '0':       // charges sans évolution
+    case undefined: // upgrade sans charge : [0]
       break;
     default:
-        console.log(upgrades[uid]['charge'][2]);
-       columnItems.push({ image: 'img/'+upgrades[uid]['charge'][2]+'.png', width: cm(1.5) });
+       columnItems.push(imageActionUpgrade(upgrades[uid]['charge'][2]));
        break;
   }
 
   
   for (let j = 0; j < upgrades[uid]['force']; j++) {
-    columnItems.push({ image: 'img/forcestat.png', width: cm(1.5) });
+    columnItems.push({ image: 'img/forcestat.png', width: cm(0.5) }); // 1,5cm faisait gonfler la ligne d'upgrades
   }
 
   return hideCell ? null : { columns: columnItems, columnGap: 3, alignment: 'left' };
@@ -365,42 +383,62 @@ function ligneUpgrades(cellules, largeursCm, hauteurCm) {
 }
 
 /**
+ * Estime la hauteur (cm) d'un texte HTML de police `taillePt` dans une largeur
+ * `largeurCm`. Approximation (largeur moyenne d'un caractère ≈ 0,5 x taille de
+ * police) : pdfmake ne donne pas la hauteur avant la mise en page, il faut
+ * pourtant savoir combien d'upgrades tiennent à côté du texte.
+ */
+function estimerHauteurTexte(html, largeurCm, taillePt) {
+  const PT_PAR_CM = 72 / 2.54;
+  const caracteresParLigne = Math.max(1, Math.floor((largeurCm * PT_PAR_CM) / (0.5 * taillePt)));
+  const paragraphes = String(html)
+    .replace(/<img[^>]*>/gi, 'XX') // une icône ≈ 2 caractères
+    .split(/<br\s*\/?>/i)
+    .map((p) => p.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/gi, ' ').trim());
+  const nbLignes = paragraphes.reduce(
+    (total, p) => total + Math.max(1, Math.ceil(p.length / caracteresParLigne)),
+    0
+  );
+  return (nbLignes * taillePt * 1.2) / PT_PAR_CM;
+}
+
+/**
  * Zone centrale du tableau pilote (16 colonnes entre les stats et les actions,
- * 2 * MEP.BLOC de haut).
+ * HAUTEUR_ZONE_CENTRALE() de haut au minimum).
  *
- * Le contenu est EMPILÉ de haut en bas, sans case vide intercalée :
- *   1. la compétence du pilote, si elle n'est pas vide   (1 BLOC)
- *   2. le(s) texte(s) de chassis, s'il y en a            (1 BLOC)
- *   3. dans la place restante : autant de lignes de 3 upgrades que possible
+ * Le contenu est EMPILÉ de haut en bas, sans case vide intercalée, et chaque
+ * texte prend sa hauteur naturelle (plus de hauteur fixe qui gonflait la
+ * table quand le texte était plus long que prévu) :
+ *   1. la compétence du pilote, si elle n'est pas vide
+ *   2. le(s) texte(s) de chassis, s'il y en a
+ *   3. dans la place restante (estimée) : autant de lignes de 3 upgrades que possible
  * Ce qui ne tient pas dans la zone centrale part dans les lignes du bas
- * (3 upgrades par ligne). Ainsi, une compétence vide ou un chassis absent
- * fait remonter tout le reste, et la table pilote raccourcit d'autant.
+ * (3 upgrades par ligne).
  */
 function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells) {
   const upgradesValides = upgradeCells.filter(Boolean);
   const blocs = [];
   let hauteurUtilisee = 0;
+  const MARGE_TEXTE = 0.05; // cm, au-dessus et en dessous de chaque texte
 
   if (texteNonVide(abilityHtml)) {
     blocs.push({
-      ...celluleLargeurFixe(
-        { text: parseHtmlToPdfmakeText(abilityHtml), style: 'abilityDescription' },
-        15.8,
-        MEP.BLOC
-      ),
-      margin: [cm(0.1), 0, cm(0.1), 0], // évite que le texte touche les bordures stats/actions
+      text: parseHtmlToPdfmakeText(abilityHtml),
+      style: 'abilityDescription',
+      margin: [cm(0.1), cm(MARGE_TEXTE), cm(0.1), cm(MARGE_TEXTE)], // évite que le texte touche les bordures
     });
-    hauteurUtilisee += MEP.BLOC;
+    hauteurUtilisee += estimerHauteurTexte(abilityHtml, 15.8, 8) + 2 * MARGE_TEXTE;
   }
 
   const chassisItem = (texte) => ({
     text: parseHtmlToPdfmakeText(texte),
     style: 'chassisText',
     alignment: 'center',
+    margin: [cm(0.1), cm(MARGE_TEXTE), cm(0.1), cm(MARGE_TEXTE)],
   });
   if (texteNonVide(chassisTexts.chs1)) {
-    blocs.push(celluleLargeurFixe(chassisItem(chassisTexts.chs1), 16, MEP.BLOC));
-    hauteurUtilisee += MEP.BLOC;
+    blocs.push(chassisItem(chassisTexts.chs1));
+    hauteurUtilisee += estimerHauteurTexte(chassisTexts.chs1, 15.8, 8) + 2 * MARGE_TEXTE;
   } else if (texteNonVide(chassisTexts.chs2) || texteNonVide(chassisTexts.chs3)) {
     blocs.push(
       ligneLargeurFixe(
@@ -408,16 +446,20 @@ function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells) {
           texteNonVide(chassisTexts.chs2) ? chassisItem(chassisTexts.chs2) : { text: '' },
           texteNonVide(chassisTexts.chs3) ? chassisItem(chassisTexts.chs3) : { text: '' },
         ],
-        [8, 8],
-        MEP.BLOC
+        [8, 8]
       )
     );
-    hauteurUtilisee += MEP.BLOC;
+    hauteurUtilisee +=
+      Math.max(
+        texteNonVide(chassisTexts.chs2) ? estimerHauteurTexte(chassisTexts.chs2, 7.8, 8) : 0,
+        texteNonVide(chassisTexts.chs3) ? estimerHauteurTexte(chassisTexts.chs3, 7.8, 8) : 0
+      ) +
+      2 * MARGE_TEXTE;
   }
 
   // Place restante dans la zone centrale -> lignes d'upgrades
-  const placeLibre = 2 * MEP.BLOC - hauteurUtilisee;
-  const nbLignesPossibles = Math.floor(placeLibre / MEP.LIGNE_UPGRADE + 1e-6);
+  const placeLibre = HAUTEUR_ZONE_CENTRALE() - hauteurUtilisee;
+  const nbLignesPossibles = Math.max(0, Math.floor(placeLibre / MEP.LIGNE_UPGRADE + 1e-6));
   const nbLignesHaut = Math.min(nbLignesPossibles, Math.ceil(upgradesValides.length / 3));
   for (let l = 0; l < nbLignesHaut; l++) {
     blocs.push(ligneUpgrades(upgradesValides.slice(l * 3, l * 3 + 3), [5.3, 5.3, 5.4], MEP.LIGNE_UPGRADE));
@@ -542,9 +584,9 @@ function buildPilotTable(x) {
   actionsArray = context.actionsArray;
   actionsArray = applyDroidOverride(actionsArray, context.droidEquipped);
   console.log(`[diagnostic] Pilote index ${x} (pid=${pid}) : actionsArray =`, JSON.stringify(actionsArray));
-  if (actionsArray.length > 6) {
+  if (actionsArray.length > MEP.NB_CASES) {
     console.warn(
-      `[buildPilotTable] pilote index ${x} : ${actionsArray.length} actions à afficher mais seulement 6 emplacements disponibles.`
+      `[buildPilotTable] pilote index ${x} : ${actionsArray.length} actions à afficher mais seulement ${MEP.NB_CASES} emplacements disponibles.`
     );
   }
 
@@ -601,15 +643,16 @@ function buildPilotTable(x) {
   ]);
 
   const sansBordure = { haut: false, bas: false, gauche: false, droite: false }; // bordures dessinées par LAYOUT_BORDURE_PILOTE
-  // Colonne stats (1cm) et colonne actions (2cm) : 6 cases empilées chacune.
+  // Colonne stats (1cm) et colonne actions (2cm) : MEP.NB_CASES cases empilées chacune.
+  const indicesCases = Array.from({ length: MEP.NB_CASES }, (_, i) => i);
   const statBlock = celluleEmpileeLargeurFixe(
-    [0, 1, 2, 3, 4, 5].map((i) => buildSingleStatCell(statsList[i])),
+    indicesCases.map((i) => buildSingleStatCell(statsList[i])),
     1,
     MEP.CASE_STAT,
     sansBordure
   );
   const actionBlock = celluleEmpileeLargeurFixe(
-    [0, 1, 2, 3, 4, 5].map((i) => buildSingleActionCell(actionsArray[i])),
+    indicesCases.map((i) => buildSingleActionCell(actionsArray[i])),
     2,
     MEP.CASE_STAT,
     sansBordure
@@ -622,7 +665,7 @@ function buildPilotTable(x) {
 
   body.push([statBlock, zoneCentrale, ...Array(15).fill({}), actionBlock]);
 
-  const heights = [cm(MEP.ENTETE), cm(2 * MEP.BLOC)];
+  const heights = [cm(MEP.ENTETE), cm(HAUTEUR_ZONE_CENTRALE())];
 
   for (let i = 0; i < upgradesBas.length; i += 3) {
     body.push([
