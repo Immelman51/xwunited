@@ -532,7 +532,7 @@ function buildPilotTable(x) {
   const body = [];
 
   body.push([
-    { image: factionChemin, fit: [cm(0.75), cm(0.75)], alignment: 'center', verticalAlignment: 'center' },
+    { image: factionChemin, fit: [cm(0.5), cm(0.5)], alignment: 'center', verticalAlignment: 'center' },
     { text: String(pilots[pid]['skill']), alignment: 'center', verticalAlignment: 'center', style: 'pskill' },
     { ...nomEtVaisseau, colSpan: 15 },
     ...Array(14).fill({}),
@@ -635,7 +635,7 @@ function buildPilotTable(x) {
       body,
     },
     layout: LAYOUT_BORDURE_PILOTE,
-    margin: [0, 0, 0, cm(1)],
+    margin: [0, 0, 0, cm(0.5)],
   };
 }
 
