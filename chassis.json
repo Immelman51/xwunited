@@ -377,11 +377,11 @@
     "id":34,
     "nbrOfEffects": 2,
     "effect1_FRA":"(Support d'Ancrage) : ",
-    "effect2_FRA": "<div>A - (Replié) Après un mouvement, si vous chevauchez un astéroïde/débris, ignorez ses effets et changez de configuration.</div>",
-    "effect3_FRA": "<div>B - (Déplié) Ignorez l'astéroïde/débris que vous chevauchez. Si vous révélez un virage, tournez de 90° dans la direction sélectionnée et ignorez la manoeuvre. Si vous révélez une manoeuvre <img class='inline-img' src='img/manSt2.png'>2, executez là puis changez de configuration. Si vous révélez toute autre manoeuvre, ne vous déplacez pas et ignorez la manoeuvre.</div>" ,
+    "effect2_FRA": "<div>A - (Replié) Si vous commencez votre phase d'activation chevauchant un astéroïde/débris, recevez un jeton stress.</div>",
+    "effect3_FRA": "<div>B - (Déplié) Sautez la phase Préparation. Ignorez les astéroïde/débris que vous chevauchez. Lorsque vous vous activez, vous pouvez retirer un jeton stress et vous pouvez aussi pivoter de 90°. Aucun mouvement ne peut vous déplacer.</div>" ,
     "effect1_ENG":"(Grappling Struts) : ",
-    "effect2_ENG": "<div>A - (Folded) After a move, if you overlap an asteroid/debris, ignore its effects and change configuration.</div>",
-    "effect3_ENG": "<div>B - (Unfolded) Ignore the asteroid/debris you overlap. If you reveal a turn, rotate 90° in the chosen direction and ignore the maneuver. If you reveal a <img class='inline-img' src='img/manSt2.png'>2 maneuver, execute it then change configuration. If you reveal any other maneuver, do not move and ignore the maneuver.</div>"
+    "effect2_ENG": "<div>A - (Folded) If you begin your activation phase overlapping an asteroid/debris, gain 1 stress token.</div>",
+    "effect3_ENG": "<div>B - (Unfolded) Skip Planification Phase. Ignore the asteroid/debris you overlap. When you activate, you may remove a stress token and you may also rotate 90°. Moves cannot change your position.</div>"
 },
 {
     "name":"Pinpoint Tractor Array",
