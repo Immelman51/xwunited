@@ -1095,9 +1095,9 @@
                 "chassis": [68],
                 "actions": [
                     [0,"Fo W"],
-                    [0,"Lo W"],
-                    [0,"Sl W"],
-                    [0,"Un R"]
+                    [0,"Lo W","Un R"],
+                    [1,"Sl W","Un R"]
+                   
                     
                 ],
                 "maneuvers": [

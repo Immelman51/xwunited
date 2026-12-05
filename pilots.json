@@ -7599,7 +7599,7 @@
             "max_per_squad": 1,
             "modify": false,
 		    "faction": "ISB",
-            "ship": "Alpha Class Starwing",
+            "ship": "Alpha-Class Star wing",
             "charge":[0],
             "force": 0,
             "titleID": 0,
