@@ -2806,12 +2806,12 @@
             "add_Data": [0],
             "force": 0,
             "charge": [1,"yellow","0"],
-            "points": 2,
-            "attack": ["F", 3],
+            "points": 1,
+            "attack": ["F", 2],
             "range": [2,3],
             "faction": ["Trade_Federation","Agents_of_Chaos","Separatist_Government"],
-            "effect_FRA": " Attaque <img class='inline-img' src='img/Cc W.png'> : 3<img class='inline-img' src='img/attackF.png'> Portée 2-3 : dépensez 1 <img class='inline-img' src='img/charge.png'>. Tant que vous effectuez cette attaque, vous pouvez dépenser 1 marqueur de calcul pour changer 1 résultat <img class='inline-img' src='img/Fo W.png'> en un résultat <img class='inline-img' src='img/crit.png'>.<br>Action : récupérez la <img class='inline-img' src='img/charge.png'>.",
-            "effect_ENG": " Attack <img class='inline-img' src='img/Cc W.png'> : 3<img class='inline-img' src='img/attackF.png'> Range 2-3 : spend 1<img class='inline-img' src='img/charge.png'>. During this attack, you may spend 1 calculate token to modify 1 <img class='inline-img' src='img/Fo W.png'> result into a <img class='inline-img' src='img/crit.png'> result.<br>ACTION : recover the <img class='inline-img' src='img/charge.png'>."
+            "effect_FRA": " Attaque <img class='inline-img' src='img/Cc W.png'> : 2<img class='inline-img' src='img/attackF.png'> Portée 2-3 : dépensez 1 <img class='inline-img' src='img/charge.png'>. Tant que vous effectuez cette attaque, vous pouvez dépenser 1 marqueur de calcul pour changer 1 résultat <img class='inline-img' src='img/Fo W.png'> en un résultat <img class='inline-img' src='img/crit.png'>.<br>ACTION : récupérez la <img class='inline-img' src='img/charge.png'>.",
+            "effect_ENG": " Attack <img class='inline-img' src='img/Cc W.png'> : 2<img class='inline-img' src='img/attackF.png'> Range 2-3 : spend 1<img class='inline-img' src='img/charge.png'>. During this attack, you may spend 1 calculate token to modify 1 <img class='inline-img' src='img/Fo W.png'> result into a <img class='inline-img' src='img/crit.png'> result.<br>ACTION : recover the <img class='inline-img' src='img/charge.png'>."
         },
         {
             "name_FRA": "Calculs Indépendants",
@@ -3329,7 +3329,7 @@
             "effect_FRA": "Mise en place : Assignez la condition 'Proie' à un vaisseau. A la fin de la phase d'activation, si vous êtes à portée 0-1 du vaisseau avec la condition 'Proie', il gagne 1 jeton épuisement et 1 jeton contrainte.",
             "effect_ENG": "SETUP : assign the 'Prey' condition to a ship. At the end of activation phase, if you are at range 0-1 of the ship with the prey condition, it gains 1 deplete and 1 strain token.",
             "modifier_func": [
-                ["add_slot","Condition"],
+                ["add_slots","Condition"],
                 ["auto_equip","Condition",370],
                 ["may_remove_slots","Condition"]
             ]
