@@ -1546,6 +1546,7 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
     newpara.appendChild(newdiv);
     newpara.appendChild(newzone)
     newdiv.appendChild(newremote);
+    newdiv.appendChild(newremotequantity);
     newdiv.appendChild(newinitiative);
     newdiv.appendChild(newremovebutton);
     newdiv.appendChild(newpoints);
