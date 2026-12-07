@@ -149,11 +149,11 @@ function select_remote_list() { //permet de remplir la liste des remotes disponi
             };
     }
 
-function select_remoteQuantity_List(yy) { //permet de remettre à Rz=0 le menu remQuantity
-const menuquantity = document.getElementById('menu_remQuantity_'+Ry);
-let quantityList = ['<Select Quantity>',1,2,3,4,5,6,7,8];
-menuquantity.selectedIndex = 0;
-                                             
+function select_remoteQuantity_List() { //permet de remettre à Rz=0 le menu remQuantity
+    const menuquantity = document.getElementById('menu_remQuantity_'+Ry);
+    const quantityList = ['<Select Quantity>',1,2,3,4,5,6,7,8];
+    populateMenu(menuquantity,quantityList);
+    menuquantity.selectedIndex = 0;
 }
 
 function removeElementsByClass(classname) {//permet de supprimer tous les éléments qui possèdent la class "new". Utile lorsqu'on change de leader
@@ -1558,8 +1558,9 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
     newremote.addEventListener('input', function(event) {     //ajout de l'écoute d'un input sur le nouveau menu newremote
         identifyElement(event);
         remoteSelected_Objects[Ry] = [remoteObject_available[Rz],0];
-        displayDescriptionRemote(event);
         select_remoteQuantity_List(); //on remplit le menu remQuantity, et on le remet sur l'index 0
+        console.log(remoteSelected_Objects[Ry][0]['charge']);
+        displayDescriptionRemote(event);
                
     }) ;
     
@@ -1787,6 +1788,10 @@ function displayDescriptionUpgrade(event){ //permet d'afficher l'effet de l'amé
 function displayDescriptionRemote(event) {
     description_upg_pil_Field=document.getElementById("descript_upg");
     description_upg_pil_Field.innerHTML="";
+    
+    if (Rz===0){
+        return;
+    }
     
     if (remoteSelected_Objects[Ry][0]["charge"][0] > 0) {
         for (k=0;k<remoteSelected_Objects[Ry][0]["charge"][0];k++){
