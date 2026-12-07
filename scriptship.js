@@ -140,7 +140,7 @@ function select_remote_list() { //permet de remplir la liste des remotes disponi
     }
 
 function select_remoteQuantity_List(yy) { //permet de remettre à Rz=0 le menu remQuantity
-const menuquantity = document.getElementById('menu_remQuantity_'+Ry');
+const menuquantity = document.getElementById('menu_remQuantity_'+Ry);
 let quantityList = ['<Select Quantity>',1,2,3,4,5,6,7,8];
 menuquantity.selectedIndex = 0;
                                              
