@@ -420,7 +420,7 @@ function updateTotalCost() { //update total cost by adding all the selected pilo
     totalcostvalue = 0 ;
     for (j=0; j<8; j++){
         totalcostvalue = totalcostvalue + pilot_list[j]["points"];
-        totalcostvalue = totalcostvalue + remoteSelected_Objects[j][1]["points"]*remoteSelected_Objects[j][2] ; //take the remote cost and multiply it by its quantity
+        totalcostvalue = totalcostvalue + remoteSelected_Objects[j][0]["points"]*remoteSelected_Objects[j][1] ; //take the remote cost and multiply it by its quantity
     }
     totalcount= document.getElementById("totalcost");
     totalcount.innerHTML = "TOT<br>"+(50-totalcostvalue);
@@ -1216,7 +1216,7 @@ function leaderSelection(){
     z=0;
     Ry=0;
     Rx=0;
-    Rz-0;
+    Rz=0;
     //pilot_selected_list=[];
     upgrades_Type = [[],[],[],[],[],[],[],[]];
     upgrades_Objects= [[],[],[],[],[],[],[],[]];
@@ -1565,8 +1565,8 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
     
     newremotequantity.addEventListener('input', function(event) {
         identifyElement(event);
-        remoteSelected_Objects[Ry][2] = newremotequantity.selectedIndex;
-        updateTotalCost;
+        remoteSelected_Objects[Ry][1] = newremotequantity.selectedIndex;
+        updateTotalCost();
     }) ;
 
     newremote.addEventListener('mouseover', function(event){
@@ -1596,16 +1596,16 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
         
         for (w=yB ; w<(rQ) ; w++) {
             
-            remoteSelected_Objects[w]=pilot_objects[w+1];
+            remoteSelected_Objects[w]=remoteSelected_Objects[w+1];
             
             
             div_pxB1 = document.getElementById("remP"+(w+1));
             div_pxB1.setAttribute('class', 'newremote '+w);
             div_pxB1.setAttribute('id', 'remP'+w);
-            div_remoteMenuxB1 = document.getElementById("menu_remote"+(w+1));
-            div_remoteMenuxB1.setAttribute('id','menu_remote'+w);
-            div_remQuantityMenuxB1 = document.getElementById("menu_remQuantity"+(w+1));
-            div_remQuantityMenuxB1.setAttribute('id','menu_remQuantity'+w);
+            div_remoteMenuxB1 = document.getElementById("menu_remote_"+(w+1));
+            div_remoteMenuxB1.setAttribute('id','menu_remote_'+w);
+            div_remQuantityMenuxB1 = document.getElementById("menu_remQuantity_"+(w+1));
+            div_remQuantityMenuxB1.setAttribute('id','menu_remQuantity_'+w);
             
             div_zonexB1 = document.getElementById('zoneRemote'+(w+1));
             div_zonexB1.setAttribute('id', 'zoneRemote'+w);
@@ -1637,7 +1637,7 @@ function remove_remote(yy){
     
     remoteSelected_Objects[yy]=[[],0];
     if (remotequantity>-1){
-        shipquantity--;
+        remotequantity--;
     }
 }
 
@@ -1763,6 +1763,7 @@ function displayDescriptionUpgrade(event){ //permet d'afficher l'effet de l'amé
                         break;
                     case 'red':
                         description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestatRed.png">';
+                        break;
                     default :
                         break;
                 }
@@ -1788,33 +1789,34 @@ function displayDescriptionRemote(event) {
     description_upg_pil_Field.innerHTML="";
     
     if (remoteSelected_Objects[Ry][1]["charge"][0] > 0) {
-            for (k=0;k<remoteSelected_Objects[Ry][1]["charge"][0];k++){
-                switch (remoteSelected_Objects[Ry][1]["charge"][1]) {
-                    case 'yellow':
-                        description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestat.png">';
-                        break;
-                    case 'red':
-                        description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestatRed.png">';
-                    default :
-                        break;
-                }
-            }
-            switch (remoteSelected_Objects[Ry][1]["charge"][2]){
-                case '+':
-                    description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargeplus.png">';
+        for (k=0;k<remoteSelected_Objects[Ry][1]["charge"][0];k++){
+            switch (remoteSelected_Objects[Ry][1]["charge"][1]) {
+                case 'yellow':
+                    description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestat.png">';
                     break;
-                case '-':
-                    description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargeminus.png">';
+                case 'red':
+                    description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestatRed.png">';
                     break;
-                default:
+                default :
                     break;
             }
-
-    description_upg_pil_Field.innerHTML = remoteSelected_Objects[Ry][1]["effect_"+language];
-    
-    
+        }
+        switch (remoteSelected_Objects[Ry][1]["charge"][2]){
+            case '+':
+                description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargeplus.png">';
+                break;
+            case '-':
+                description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargeminus.png">';
+                break;
+            default:
+                break;
+        }
+        
+        description_upg_pil_Field.innerHTML += remoteSelected_Objects[Ry][1]["effect_"+language];
+        
+        
+    }
 }
-
 
 function display_chassis_title_window(event) { //allows to display the chassis window when the user clicks on the chassis name
     chassistarget = event.target.id;
