@@ -229,7 +229,7 @@
     "effect3_ENG": "" 
 },
 {
-    "name": "Weapon Hardpoint (not used, upgrade slot weapon hardpoint is enough",
+    "name": "Weapon Hardpoint (not used, upgrade slot 'weapon' is enough",
     "id":21,
     "nbrOfEffects": 1,
     "effect1_FRA":"<div>(Emplacement d’Arme) : Vous pouvez vous équiper de 1 amélioration <img class='inline-img' src='img/Cannon.png'>, <img class='inline-img' src='img/Torpedo.png'>, ou <img class='inline-img' src='img/Missile.png'>.</div>",
@@ -310,10 +310,10 @@
     "id":28,
     "nbrOfEffects": 2,
     "effect1_FRA":"(S-Foils Intégrés) En Phase Système, vous pouvez changer de configuration :",
-    "effect2_FRA": "<div>A - (Repliés) Tant que vous effectuez une attaque principale, si le défenseur n’est pas dans votre <img class='inline-img' src='img/bulls.png'>, lancez 1 dé d’attaque en moins. Ajoute <img class='inline-img' src='img/Br W.png'> , <img class='inline-img' src='img/Fo W.png'> <img class='inline-img' src='img/fleche.png'> <img class='inline-img' src='img/Br W.png'>Rouge</div>",
+    "effect2_FRA": "<div>A - (Repliés) Tant que vous effectuez une attaque principale, si le défenseur n’est pas dans votre <img class='inline-img' src='img/bulls.png'>, lancez 1 dé d’attaque en moins. Ajoute <img class='inline-img' src='img/Fo W.png'> <img class='inline-img' src='img/fleche.png'> <img class='inline-img' src='img/Br W.png'></div>",
     "effect3_FRA": "<div>B - (Dépliés)</div>" ,
     "effect1_ENG":"(Integrated S-Foils) : During System Phase, you may change your configuration :",
-    "effect2_ENG": "<div>A - (Closed) While you perform a primary attack, if the defender is not in your <img class='inline-img' src='img/bulls.png'>, roll 1 fewer attack die.Add <img class='inline-img' src='img/Br W.png'> , <img class='inline-img' src='img/Fo W.png'><img class='inline-img' src='img/fleche.png'>Red<img class='inline-img' src='img/Br W.png'></div>",
+    "effect2_ENG": "<div>A - (Closed) While you perform a primary attack, if the defender is not in your <img class='inline-img' src='img/bulls.png'>, roll 1 fewer attack die. Add <img class='inline-img' src='img/Fo W.png'><img class='inline-img' src='img/fleche.png'><img class='inline-img' src='img/Br W.png'></div>",
     "effect3_ENG": "<div>B - (Opened)</div>"
 
 },
@@ -387,10 +387,10 @@
     "name":"Pinpoint Tractor Array",
     "id":35,
     "nbrOfEffects": 1,
-    "effect1_FRA":"<div>(Dispositif Tracteur De Précision) : vous ne pouvez pas faire pivoter votre <img class='inline-img' src='img/Tarc.png'> vers votre <img class='inline-img' src='img/Barc.png'>. Après avoir entièrement exécuté une manœuvre, vous pouvez gagner 1 jeton tractage pour effectuer une action <img class='inline-img' src='img/Ra W.png'>.<br>Lorsque vous vous engagez, vous pouvez choisir un vaisseau dans votre <img class='inline-img' src='img/Tarc.png'> à portée 0-1. Dans ce cas, vous pouvez lui transférer 1 jeton tractage.</div>",
+    "effect1_FRA":"<div>(Dispositif Tracteur De Précision) : vous ne pouvez pas faire pivoter votre <img class='inline-img' src='img/Tarc.png'> vers votre <img class='inline-img' src='img/Barc.png'>. Après avoir entièrement exécuté une manœuvre, vous pouvez gagner 1 jeton tractage pour effectuer une action <img class='inline-img' src='img/Ra W.png'>. Lorsque vous vous engagez, vous pouvez choisir un vaisseau dans votre <img class='inline-img' src='img/Tarc.png'> à portée 0-1. Dans ce cas, vous pouvez lui transférer 1 jeton tractage.</div>",
     "effect2_FRA": "",
     "effect3_FRA": "",
-    "effect1_ENG": "<div>(Pinpoint Tractor Array) : You cannot rotate your <img class='inline-img' src='img/Tarc.png'> toward your <img class='inline-img' src='img/Barc.png'>. After you fully execute a maneuver, you may gain 1 tractor token to perform a <img class='inline-img' src='img/Ra W.png'> action.<br>When you engage, you may choose a ship in your <img class='inline-img' src='img/Tarc.png'> at range 0-1. If you do, you may transfer 1 tractor token to it.</div>",
+    "effect1_ENG": "<div>(Pinpoint Tractor Array) : You cannot rotate your <img class='inline-img' src='img/Tarc.png'> toward your <img class='inline-img' src='img/Barc.png'>. After you fully execute a maneuver, you may gain 1 tractor token to perform a <img class='inline-img' src='img/Ra W.png'> action. When you engage, you may choose a ship in your <img class='inline-img' src='img/Tarc.png'> at range 0-1. If you do, you may transfer 1 tractor token to it.</div>",
     "effect2_ENG": "",
     "effect3_ENG": ""
 },

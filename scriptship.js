@@ -42,7 +42,9 @@ async function fetchData(url) {
 
 
 let shipquantity = -1; //compteur qui ne sert pas à compter mais à numéroter les id des menus
+let remotequantity = -1; //compteur qui ne sert pas à compter mais à numéroter les id des menus remote
  let ship_available = [];
+let remote_available = [0];
  let listValidity = true;
  let ship_selected_list = ["","","","","","","",""]; // Dans ce tableau, on va stocker la valeur sélectée de chaque menu_ship
  let pilot_id_available =[];
@@ -63,13 +65,18 @@ let shipquantity = -1; //compteur qui ne sert pas à compter mais à numéroter 
  let upgrades_Objects_Val= [[],[],[],[],[],[],[],[]]; // va contenir la liste des contenus des menus slots après validation mais sous forme d'objet
  //let upgradesSelected = [[],[],[],[],[],[],[],[]]; //va contenir les nom des upgrades sélectionnées
  let upgradesSelected_Objects = [[],[],[],[],[],[],[],[]]; //va contenir les objets des upgrades sélectionnées (si rien n'est sélectionné, alors la valeur est -1)
- let y= "0"; //valeur qui indique l'index du pilote podifié
+let remoteSelected_Objects = [[{},0],[{},0],[{},0],[{},0],[{},0],[{},0],[{},0],[{},0]] ; // va contenir les objets des remotes sélectionnées
+ let y= "0"; //valeur qui indique l'index du pilote modifié
  let z= "0"; //valeur qui indique l'index dans le menu de l'élément sélectionné
 let x= "0"; //valeur qui indique l'index du menu d'amélioration sélectionné (sloty_x)
+let Ry= "0"; //valeur qui indique l'index de la remote modifiée
+let Rx= "0"; //valeur qui indique l'index du menu sélectionné : "1" pour le type de remote, "2" pour le nombre de remote
+let Rz= "0"; // valeur qui indique l'index dans le menu de l'élément sélectionné
  let restrict = false;
 let restricted_List = [[0],[1],[2],[3],[4],[5],[6],[7],[8],[9]]; //va contenir les noms des upgrades (8 premiers sous tableaux) et pilotes uniques (9eme sous tableau), la 10 ème table contiendra des éléments soumis à certaines fonctions comme solitary.
 let chassis_selected = [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]; //va contenir les chassis du pilote (2 chassis max)
 let shipObject_available = []; //comme ship_available, mais contient les objets au lieu des noms
+let remoteObject_available = []; //va contenir tous les objets remotes disponibles
 let hash = "";
 let faction_hash = "";
 const logisticCounter = document.getElementById("logisticCounter");
@@ -117,6 +124,26 @@ function select_ship_list() {//permet de remplir la liste des vaisseaux disponib
        
         };
         
+}
+function select_remote_list() { //permet de remplir la liste des remotes disponibles (remotes_available)
+    factionnameget();
+    
+    remote_available = ["<Select Remote>"];
+    remoteObject_available = [0]; //We initialize it with a value at index 0 to match the remote_available table which has a <Select Remote> at index 0
+    for (let i = 0; i< remotes.length; i++) {
+        if (remotes[i]["factions"].includes(factionno1) || remotes[i]["factions"].includes(factionno2) || remotes[i]["factions"].includes(factionno3)) {
+            remote_available.push(remotes[i]["name_"+language]) ;
+            remoteObject_available.push(remotes[i]);
+            }
+           
+            };
+    }
+
+function select_remoteQuantity_List(yy) { //permet de remettre à Rz=0 le menu remQuantity
+const menuquantity = document.getElementById('menu_remQuantity_'+Ry');
+let quantityList = ['<Select Quantity>',1,2,3,4,5,6,7,8];
+menuquantity.selectedIndex = 0;
+                                             
 }
 
 function removeElementsByClass(classname) {//permet de supprimer tous les éléments qui possèdent la class "new". Utile lorsqu'on change de leader
@@ -321,40 +348,69 @@ function fillUpgradesSelected(yy){ //fills the array upgradesSelected_Objects (u
     }
 }
 
-function identifyElement(event){ //sloty_x & index z de l'élément sélectionné, ou pilote dans ce cas x=-1
+function identifyElement(event){ //sloty_x & index z de l'élément sélectionné, ou pilote dans ce cas x=-1. Les Rx/Ry/Rz sont utilisés si un engin distant/remote est sélectionné.
     let slotMe = event.target.id;
     if (slotMe.indexOf("pilot")>0){ //si l'id contient la chaine "pilot"
         z = event.target.selectedIndex;
         y = Number(slotMe.slice(-1));
         x = -1;
+        Rz = -1;
+        Ry = -1;
+        Rx = -1;
     }else if (slotMe.indexOf("menu_ship")===0){ //si l'id contient la chaine "menu_ship"
         z = event.target.selectedIndex;
         y = Number(slotMe.slice(-1));
         x = -2;
+        Rz = -1;
+        Ry = -1;
+        Rx = -1;
     }else if (slotMe.indexOf("slot")===0){ //si l'id contient la chaine "slot"
         z = event.target.selectedIndex;
          // Récupération des coordonnées dans l'id "slotY_X"
         let coordinates = slotMe.substring(4).split("_");
         y = Number(coordinates[0]);
         x = Number(coordinates[1]);
+        Rz = -1;
+        Ry = -1;
+        Rx = -1;
     }else if (slotMe.indexOf("chassis")===0){ //if the id contains the string "chassis"
         z = 0;
         y = Number(slotMe.slice(-1));
         x = -3;
-        
+        Rz = -1;
+        Ry = -1;
+        Rx = -1;
     }else if (slotMe.indexOf("title")===0){ //if the id contains the string "title"
         z = 0;
         y = Number(slotMe.slice(-1));
         x = -4;
+        Rz = -1;
+        Ry = -1;
+        Rx = -1;
+    }else if (slotMe.indexOf("remote")===0){ //if the id contains the string "remote"
+        z = -1
+        y = -1
+        x = 0;
+        Rz = event.target.selectedIndex;
+        Ry = Number(slotMe.slice(-1));
+        Rx = 1;
+    }else if (slotMe.indexOf("remQuantity")===0){ // if the id contains the string "remQuantity"
+        z = -1
+        y = -1
+        x = 0;
+        Rz = event.target.selectedIndex;
+        Ry = Number(slotMe.slice(-1));
+        Rx = 2;
     }
    
 }
 
-function updateTotalCost() { //update total cost
+function updateTotalCost() { //update total cost by adding all the selected pilots pilots points and all the remote selected points.
     
     totalcostvalue = 0 ;
     for (j=0; j<8; j++){
         totalcostvalue = totalcostvalue + pilot_list[j]["points"];
+        totalcostvalue = totalcostvalue + remoteSelected_Objects[j][1]["points"]*remoteSelected_Objects[j][2] ; //take the remote cost and multiply it by its quantity
     }
     totalcount= document.getElementById("totalcost");
     totalcount.innerHTML = "TOT<br>"+(50-totalcostvalue);
@@ -1148,6 +1204,9 @@ function leaderSelection(){
     y= 0;
     x=0;
     z=0;
+    Ry=0;
+    Rx=0;
+    Rz-0;
     //pilot_selected_list=[];
     upgrades_Type = [[],[],[],[],[],[],[],[]];
     upgrades_Objects= [[],[],[],[],[],[],[],[]];
@@ -1162,6 +1221,7 @@ function leaderSelection(){
     restrict = false ;
 
     select_ship_list();
+    select_remote_list();
     
     
     updateTotalCost();
@@ -1435,8 +1495,139 @@ function remove_ship(n) { //fonction qui permet de retirer un vaisseau. S'active
     if (shipquantity>-1){
         shipquantity--;
     }
+}
 
+function add_remote(){ //fonction qui permet de rajouter un engin distant/remote tels que les Logistic Supply
+    remotequantity++;
+    let numero = String(remotequantity);
+    const squad = document.getElementById("squad");
     
+    let newpara = document.createElement('div');
+    let newdiv = document.createElement('div');
+    let newremote = document.createElement('select');
+    let newremotequantity = document.createElement('select');
+    let newzone = document.createElement('div');
+    let newpoints = document.createElement('div');
+    let newinitiative = document.createElement('div');
+    let newremovebutton = document.createElement('button');
+    let newchassis = document.createElement('div');
+    
+    newpara.setAttribute('id','remP'+remotequantity);
+    newpara.setAttribute('class','newremote '+remotequantity);
+    newdiv.setAttribute('id','remote'+numero);
+    newdiv.setAttribute('class','ship');
+    newremote.setAttribute('id','menu_remote_'+numero );
+    newremote.setAttribute('class','menu shipmenu' );
+    newremotequantity.setAttribute('id','menu_remQuantity_'+numero);
+    newremotequantity.setAttribute('class','menu shipmenu');
+    newinitiative.setAttribute('id','initiativeRemote'+numero);
+    newinitiative.setAttribute('class','initiative');
+    newremovebutton.setAttribute('id','removeBRemote'+numero);
+    newremovebutton.setAttribute('class','bouton removeB');
+    newpoints.setAttribute('id','pointsRemote'+numero);
+    newpoints.setAttribute('class','points');
+    
+    newzone.setAttribute('id','zoneRemote'+numero);
+    newzone.setAttribute('class','zone');
+    newchassis.setAttribute('id','chassisRemote'+numero);
+    newchassis.setAttribute('class','chassis');
+ 
+    squad.appendChild(newpara);
+    newpara.appendChild(newdiv);
+    newpara.appendChild(newzone)
+    newdiv.appendChild(newremote);
+    newdiv.appendChild(newinitiative);
+    newdiv.appendChild(newremovebutton);
+    newdiv.appendChild(newpoints);
+    newzone.appendChild(newchassis);
+    
+
+    populateMenu("menu_remote_"+numero, remote_available);
+    
+    newremote.addEventListener('input', function(event) {     //ajout de l'écoute d'un input sur le nouveau menu newremote
+        identifyElement(event);
+        remoteSelected_Objects[Ry] = [remoteObject_available[Rz],0];
+        displayDescriptionRemote(event);
+        select_remoteQuantity_List(); //on remplit le menu remQuantity, et on le remet sur l'index 0
+               
+    }) ;
+    
+    newremotequantity.addEventListener('input', function(event) {
+        identifyElement(event);
+        remoteSelected_Objects[Ry][2] = newremotequantity.selectedIndex;
+        updateTotalCost;
+    }) ;
+
+    newremote.addEventListener('mouseover', function(event){
+        identifyElement(event);
+        displayDescriptionRemote(event);
+        
+    })
+    
+    
+    newchassis.addEventListener('click', function(event){
+        identifyElement(event);
+        display_chassis_title_window(event);
+    })
+    
+    
+    
+    
+    newremovebutton.textContent = 'Del';
+    
+    newremovebutton.addEventListener('click', function(event){ //we code the remove button located on the same line as the pilot and ship
+        let buttonID = event.target.id;
+        xB = buttonID.slice(-1);
+        yB = Number(xB);
+        rQ = remotequantity;
+        
+        remove_remote(xB);
+        
+        for (w=yB ; w<(rQ) ; w++) {
+            
+            remoteSelected_Objects[w]=pilot_objects[w+1];
+            
+            
+            div_pxB1 = document.getElementById("remP"+(w+1));
+            div_pxB1.setAttribute('class', 'newremote '+w);
+            div_pxB1.setAttribute('id', 'remP'+w);
+            div_remoteMenuxB1 = document.getElementById("menu_remote"+(w+1));
+            div_remoteMenuxB1.setAttribute('id','menu_remote'+w);
+            div_remQuantityMenuxB1 = document.getElementById("menu_remQuantity"+(w+1));
+            div_remQuantityMenuxB1.setAttribute('id','menu_remQuantity'+w);
+            
+            div_zonexB1 = document.getElementById('zoneRemote'+(w+1));
+            div_zonexB1.setAttribute('id', 'zoneRemote'+w);
+            div_chassisxB1 = document.getElementById('chassisRemote'+(w+1));
+            div_chassisxB1.setAttribute('id', 'chassisRemote'+w);
+           
+           
+            div_pointsxB1 = document.getElementById('pointsRemote'+(w+1));
+            div_pointsxB1.setAttribute('id', 'pointsRemote'+w);
+            div_removeButtonxB1 = document.getElementById('removeBRemote'+(w+1));
+            div_removeButtonxB1.setAttribute('id', 'removeBRemote'+w);
+        
+            
+            initiativexB1 =document.getElementById('initiativeRemote'+(w+1));
+            initiativexB1.setAttribute('id','initiativeRemote'+w);
+            
+        }
+        //If the ship that was removed was not the last one, we have to delete the 'last ship in the list' datas that are still present in its former place number (which is now the actual shipquantity. For example, we have ship0 ship1 and ship2, so sQ=3. we remove ship2. the remove_ship(1) executes, and then sQ=2. The 'for' loop above excutes from 1, to sQ=2 excluded. So we have now ship0, newship1=oldship2, AND we haven't erased the data of oldship2. We just have copied them)
+        remoteSelected_Objects[rQ]= [[],0];
+        rQ--;
+        updateTotalCost();
+        
+    })
+    
+}
+
+function remove_remote(yy){
+    removeElementsByClass("newremote "+yy); //retire la balise <p> qui contient tous les éléments
+    
+    remoteSelected_Objects[yy]=[[],0];
+    if (remotequantity>-1){
+        shipquantity--;
+    }
 }
 
 function displayDescriptionPilot(i) { //permet d'afficher la capacité du pilote en bas de page
@@ -1581,6 +1772,14 @@ function displayDescriptionUpgrade(event){ //permet d'afficher l'effet de l'amé
     }
 }
 
+function displayDescriptionRemote(event) {
+    description_upg_pil_Field=document.getElementById("descript_upg");
+    description_upg_pil_Field.innerHTML="";
+    
+    description_upg_pil_Field.innerHTML = remoteSelected_Objects[Ry][1]["effect_"+language];
+    
+}
+
 
 function display_chassis_title_window(event) { //allows to display the chassis window when the user clicks on the chassis name
     chassistarget = event.target.id;
@@ -1643,6 +1842,11 @@ leaderselect.addEventListener("input", function() {
 //permet d'associer la fonction add_ship au bouton addship
 const addMenuButton = document.getElementById("addshipbutton");
 addMenuButton.addEventListener('click', add_ship);
+
+//permet d'associer la fonction add_remote au bouton addremote
+const addMenuRemoteButton = document.getElementById("addremotebutton");
+addMenuRemoteButton.addEventListener('click', add_remote);
+
 
 
 
