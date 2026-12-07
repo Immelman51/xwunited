@@ -3,6 +3,8 @@ let requestURLships = "https://raw.githubusercontent.com/Immelman51/xwunited/mai
 let requestURLchassis = "https://raw.githubusercontent.com/Immelman51/xwunited/main/chassis.json";
 let requestURLpilots = "https://raw.githubusercontent.com/Immelman51/xwunited/main/pilots.json";
 let requestURLupgrades = "https://raw.githubusercontent.com/Immelman51/xwunited/main/upgrades.json";
+let requestURLremotes = "https://raw.githubusercontent.com/Immelman51/xwunited/main/remotes.json";
+
 
 let ships, chassis, pilots, upgrades;
 
@@ -29,6 +31,7 @@ async function fetchData(url) {
         console.log(chassis);
         console.log(pilots);
         console.log(upgrades);
+        console.log(remotes);
 
         // Vous pouvez maintenant utiliser les variables ships, chassis, pilots, et upgrades ici ou dans d'autres fonctions
     } catch (error) {
