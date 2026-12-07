@@ -1786,7 +1786,31 @@ function displayDescriptionRemote(event) {
     description_upg_pil_Field=document.getElementById("descript_upg");
     description_upg_pil_Field.innerHTML="";
     
+    if (remoteSelected_Objects[Ry][1]["charge"][0] > 0) {
+            for (k=0;k<remoteSelected_Objects[Ry][1]["charge"][0];k++){
+                switch (remoteSelected_Objects[Ry][1]["charge"][1]) {
+                    case 'yellow':
+                        description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestat.png">';
+                        break;
+                    case 'red':
+                        description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestatRed.png">';
+                    default :
+                        break;
+                }
+            }
+            switch (remoteSelected_Objects[Ry][1]["charge"][2]){
+                case '+':
+                    description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargeplus.png">';
+                    break;
+                case '-':
+                    description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargeminus.png">';
+                    break;
+                default:
+                    break;
+            }
+
     description_upg_pil_Field.innerHTML = remoteSelected_Objects[Ry][1]["effect_"+language];
+    
     
 }
 
