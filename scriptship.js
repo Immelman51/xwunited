@@ -6,7 +6,7 @@ let requestURLupgrades = "https://raw.githubusercontent.com/Immelman51/xwunited/
 let requestURLremotes = "https://raw.githubusercontent.com/Immelman51/xwunited/main/remotes.json";
 
 
-let ships, chassis, pilots, upgrades;
+let ships, chassis, pilots, upgrades, remotes;
 
 async function fetchData(url) {
     console.log("Tentative de chargement depuis :", url); // 👈 ajoute ça
@@ -26,6 +26,7 @@ async function fetchData(url) {
         chassis = await fetchData(requestURLchassis);
         pilots = await fetchData(requestURLpilots);
         upgrades = await fetchData(requestURLupgrades);
+        remotes = await fetchData(requestURLremotes);
         
         console.log(ships);
         console.log(chassis);
