@@ -6691,7 +6691,25 @@
             "effect_FRA": "",
             "effect_ENG": "",
             "faction": ["Agents_of_Chaos","Jedi_Order"]
-        }
+        },
+        {
+          "name_FRA": "Canon Blaster",
+          "name_ENG": "Blaster Cannon",
+          "id": 381,
+          "max_per_squad": 8,
+          "available": true,
+          "modify": false,
+          "slot": "Weapon",
+          "add_Data": [0],
+          "force": 0,
+          "charge": [0],
+          "points": 2,
+          "attack": ["F",2],
+          "range": [1,3],
+          "effect_FRA": "2<img class='inline-img' src='img/attackF.png'> portée 1-3",
+          "effect_ENG": "2<img class='inline-img' src='img/attackF.png'> Range 1-3",
+          "faction": ""
+      },
         
 
 

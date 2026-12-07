@@ -167,7 +167,7 @@
     "ability_FRA": "<div class='text'>+4 Logistic. Lorsqu'un vaisseau allié à portée 0-1 attaque, vous dépensez 1 charge. Dans ce cas, ce vaisseau peut modifier un résultat <img class='inline-img' src='img/hit.png'> en résultat <img class='inline-img' src='img/crit.png'>.</div>",
     "ability_ENG": "<div class='text'>+4 Logistic. When a friendly ship at range 0-1 performs an attack, you may spend 1 charge. If you do, this ship may modify a <img class='inline-img' src='img/hit.png'> result into a <img class='inline-img' src='img/crit.png'> result.</div>",
     "modifier_func": [
-        ["add_logistic_points",4],
+        ["add_logistic_points",4]
     ]
 },
 {
