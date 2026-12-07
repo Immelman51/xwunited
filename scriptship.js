@@ -397,16 +397,14 @@ function identifyElement(event){ //sloty_x & index z de l'élément sélectionn�
         Rz = -1;
         Ry = -1;
         Rx = -1;
-    }else if (slotMe.indexOf("remote")===0){ //if the id contains the string "remote"
-        console.log(slotMe+"_looking for remote_Ry="+Ry);
+    }else if (slotMe.indexOf("menu_remote")===0){ //if the id contains the string "remote"
         z = -1
         y = -1
         x = 0;
         Rz = event.target.selectedIndex;
         Ry = Number(slotMe.slice(-1));
         Rx = 1;
-    }else if (slotMe.indexOf("remQuantity")===0){ // if the id contains the string "remQuantity"
-        console.log(slotMe+"_looking for remQuantity_Ry="+Ry);
+    }else if (slotMe.indexOf("menu_remQuantity")===0){ // if the id contains the string "remQuantity"
         z = -1
         y = -1
         x = 0;
