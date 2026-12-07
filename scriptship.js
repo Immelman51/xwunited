@@ -398,6 +398,7 @@ function identifyElement(event){ //sloty_x & index z de l'élément sélectionn�
         Ry = -1;
         Rx = -1;
     }else if (slotMe.indexOf("remote")===0){ //if the id contains the string "remote"
+        console.log(slotMe+"_looking for remote_Ry="+Ry);
         z = -1
         y = -1
         x = 0;
@@ -405,6 +406,7 @@ function identifyElement(event){ //sloty_x & index z de l'élément sélectionn�
         Ry = Number(slotMe.slice(-1));
         Rx = 1;
     }else if (slotMe.indexOf("remQuantity")===0){ // if the id contains the string "remQuantity"
+        console.log(slotMe+"_looking for remQuantity_Ry="+Ry);
         z = -1
         y = -1
         x = 0;
