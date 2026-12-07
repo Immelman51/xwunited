@@ -9,15 +9,21 @@ let requestURLremotes = "https://raw.githubusercontent.com/Immelman51/xwunited/m
 let ships, chassis, pilots, upgrades, remotes;
 
 async function fetchData(url) {
-    console.log("Tentative de chargement depuis :", url); // 👈 ajoute ça
+    console.log("Tentative de chargement depuis :", url);
     let response = await fetch(url);
     if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        throw new Error(`HTTP error! status: ${response.status} (${url})`);
     }
-    return await response.json();
-
-
-}
+    
+    const text = await response.text();
+    try {
+            return JSON.parse(text);
+        } catch (e) {
+            console.error(`JSON invalide dans ${url} :`, e.message);
+            console.log("Début de la réponse :", text.slice(0, 300));
+            throw e;
+        }
+    }
 
 (async () => {
     try {
@@ -32,7 +38,7 @@ async function fetchData(url) {
         console.log(chassis);
         console.log(pilots);
         console.log(upgrades);
-        console.log(remotes);
+        console.log(remotes)
 
         // Vous pouvez maintenant utiliser les variables ships, chassis, pilots, et upgrades ici ou dans d'autres fonctions
     } catch (error) {
