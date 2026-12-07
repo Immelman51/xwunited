@@ -75,7 +75,7 @@ let remote_available = [0];
  let upgrades_Objects_Val= [[],[],[],[],[],[],[],[]]; // va contenir la liste des contenus des menus slots après validation mais sous forme d'objet
  //let upgradesSelected = [[],[],[],[],[],[],[],[]]; //va contenir les nom des upgrades sélectionnées
  let upgradesSelected_Objects = [[],[],[],[],[],[],[],[]]; //va contenir les objets des upgrades sélectionnées (si rien n'est sélectionné, alors la valeur est -1)
-let remoteSelected_Objects = [[{},0],[{},0],[{},0],[{},0],[{},0],[{},0],[{},0],[{},0]] ; // va contenir les objets des remotes sélectionnées
+let remoteSelected_Objects = [[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0]] ; // va contenir les objets des remotes sélectionnées
  let y= "0"; //valeur qui indique l'index du pilote modifié
  let z= "0"; //valeur qui indique l'index dans le menu de l'élément sélectionné
 let x= "0"; //valeur qui indique l'index du menu d'amélioration sélectionné (sloty_x)
@@ -1210,7 +1210,7 @@ function leaderSelection(){
     
     document.getElementById("descript_upg").innerHTML="";
     shipquantity = -1;
-
+    remotequantity = -1;
     y= 0;
     x=0;
     z=0;
@@ -1225,6 +1225,7 @@ function leaderSelection(){
     upgradesSelected_Objects = [[],[],[],[],[],[],[],[]];
     pilot_objects = [[],[],[],[],[],[],[],[]];
     restricted_List = [[0],[1],[2],[3],[4],[5],[6],[7],[8],[9]];
+    remoteSelected_Objects = [[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0]] ;
     logisticEquipped = [0,0,0,0,0,0,0,0];
     pilot_list = [{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0}];
     chassis_selected = [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]];
@@ -1523,7 +1524,7 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
     let newchassis = document.createElement('div');
     
     newpara.setAttribute('id','remP'+remotequantity);
-    newpara.setAttribute('class','newremote '+remotequantity);
+    newpara.setAttribute('class','new remote '+remotequantity);
     newdiv.setAttribute('id','remote'+numero);
     newdiv.setAttribute('class','ship');
     newremote.setAttribute('id','menu_remote_'+numero );
@@ -1625,7 +1626,7 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
             
         }
         //If the ship that was removed was not the last one, we have to delete the 'last ship in the list' datas that are still present in its former place number (which is now the actual shipquantity. For example, we have ship0 ship1 and ship2, so sQ=3. we remove ship2. the remove_ship(1) executes, and then sQ=2. The 'for' loop above excutes from 1, to sQ=2 excluded. So we have now ship0, newship1=oldship2, AND we haven't erased the data of oldship2. We just have copied them)
-        remoteSelected_Objects[rQ]= [[],0];
+        remoteSelected_Objects[rQ]= [{"points":0},0];
         rQ--;
         updateTotalCost();
         
@@ -1636,7 +1637,7 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
 function remove_remote(yy){
     removeElementsByClass("newremote "+yy); //retire la balise <p> qui contient tous les éléments
     
-    remoteSelected_Objects[yy]=[[],0];
+    remoteSelected_Objects[yy]=[{"points":0},0];
     if (remotequantity>-1){
         remotequantity--;
     }
@@ -1817,7 +1818,7 @@ function displayDescriptionRemote(event) {
                 break;
         }
         
-        description_upg_pil_Field.innerHTML += remoteSelected_Objects[Ry][0]["effect_"+language];
+        description_upg_pil_Field.innerHTML += remoteSelected_Objects[Ry][0]["ability_"+language];
         
         
     }
