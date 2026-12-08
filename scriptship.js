@@ -1950,7 +1950,7 @@ function display_chassis_title_window(event) { //allows to display the chassis w
         case 'chassis2' :  //it's a pilot chassis
         chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+chassis[chSel[1]]['effect1_'+language]+ '</div><div id="effect2" class="effect2">' + chassis[chSel[1]]['effect2_'+language] + '</div><div id="effect3" class="effect3">' + chassis[chSel[1]]['effect3_'+language] +'</div>';
         break;
-        case 'chassis' : //it's a remote chassis
+        case 'remoteChassis' : //it's a remote chassis
             chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+chassis[remoteSelected_Objects[Ry][0]["chassis"][0]]['effect1_'+language]+ '</div><div id="effect2" class="effect2">' + chassis[remoteSelected_Objects[Ry][0]["chassis"][0]]['effect2_'+language] + '</div><div id="effect3" class="effect3">' + chassis[remoteSelected_Objects[Ry][0]["chassis"][0]]['effect3_'+language] +'</div>';
             break;
         case 'title' :
