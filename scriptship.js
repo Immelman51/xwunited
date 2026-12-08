@@ -782,7 +782,7 @@ pointszone.textContent = pilot_list[y]['points'];
 
 function display_remote_Chassis_Points() { //affiche les infos de chassis du remote et son cout (points)
 
-        
+    console.log("DISPLAY REMOTE");
     let chassiszone = document.getElementById("remoteChassis"+Ry);
     let pointszone = document.getElementById("remotePoints"+Ry);
     console.log("display Rz="+Rz+" Rx="+Rx+" Ry="+Ry);
@@ -1628,7 +1628,7 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
     newremote.setAttribute('id','menu_remote_'+numero );
     newremote.setAttribute('class','menu shipmenu' );
     newremotequantity.setAttribute('id','menu_remQuantity_'+numero);
-    newremotequantity.setAttribute('class','menu shipmenu');
+    newremotequantity.setAttribute('class','menu shipmenu pilotmenu');
     newinitiative.setAttribute('id','initiativeRemote'+numero);
     newinitiative.setAttribute('class','initiative');
     newremovebutton.setAttribute('id','removeBRemote'+numero);
