@@ -360,21 +360,21 @@ function fillUpgradesSelected(yy){ //fills the array upgradesSelected_Objects (u
 
 function identifyElement(event){ //sloty_x & index z de l'élément sélectionné, ou pilote dans ce cas x=-1. Les Rx/Ry/Rz sont utilisés si un engin distant/remote est sélectionné.
     let slotMe = event.target.id;
-    if (slotMe.indexOf("pilot")>0){ //si l'id contient la chaine "pilot"
+    if (slotMe.indexOf("pilot")>0){ //si l'id begins with la chaine "pilot"
         z = event.target.selectedIndex;
         y = Number(slotMe.slice(-1));
         x = -1;
         Rz = -1;
         Ry = -1;
         Rx = -1;
-    }else if (slotMe.indexOf("menu_ship")===0){ //si l'id contient la chaine "menu_ship"
+    }else if (slotMe.indexOf("menu_ship")===0){ //si l'id begins with la chaine "menu_ship"
         z = event.target.selectedIndex;
         y = Number(slotMe.slice(-1));
         x = -2;
         Rz = -1;
         Ry = -1;
         Rx = -1;
-    }else if (slotMe.indexOf("slot")===0){ //si l'id contient la chaine "slot"
+    }else if (slotMe.indexOf("slot")===0){ //si l'id begins with la chaine "slot"
         z = event.target.selectedIndex;
          // Récupération des coordonnées dans l'id "slotY_X"
         let coordinates = slotMe.substring(4).split("_");
@@ -383,34 +383,42 @@ function identifyElement(event){ //sloty_x & index z de l'élément sélectionn�
         Rz = -1;
         Ry = -1;
         Rx = -1;
-    }else if (slotMe.indexOf("chassis")===0){ //if the id contains the string "chassis"
+    }else if (slotMe.indexOf("chassis")===0){ //if the id begins with the string "chassis"
         z = 0;
         y = Number(slotMe.slice(-1));
         x = -3;
         Rz = -1;
         Ry = -1;
         Rx = -1;
-    }else if (slotMe.indexOf("title")===0){ //if the id contains the string "title"
+    }else if (slotMe.indexOf("title")===0){ //if the id begins with the string "title"
         z = 0;
         y = Number(slotMe.slice(-1));
         x = -4;
         Rz = -1;
         Ry = -1;
         Rx = -1;
-    }else if (slotMe.indexOf("menu_remote")===0){ //if the id contains the string "remote"
+    }else if (slotMe.indexOf("menu_remote")===0){ //if the id begins with the string "remote"
         z = -1
         y = -1
         x = 0;
         Rz = event.target.selectedIndex;
         Ry = Number(slotMe.slice(-1));
         Rx = 1;
-    }else if (slotMe.indexOf("menu_remQuantity")===0){ // if the id contains the string "remQuantity"
+    }else if (slotMe.indexOf("menu_remQuantity")===0){ // if the id begins with the string "remQuantity"
         z = -1
         y = -1
         x = 0;
         Rz = event.target.selectedIndex;
         Ry = Number(slotMe.slice(-1));
         Rx = 2;
+    }else if{
+        (slotMe.indexOf("remoteChassis")===0){ // if the id begins with the string "remQuantity"
+            z = -1
+            y = -1
+            x = 0;
+            Rz = 0;
+            Ry = Number(slotMe.slice(-1));
+            Rx = -3;
     }
    
 }
@@ -776,8 +784,8 @@ pointszone.textContent = pilot_list[y]['points'];
 function display_remote_Chassis_Points() { //affiche les infos de chassis du remote et son cout (points)
 
         
-    let chassiszone = document.getElementById("chassisRemote"+Ry);
-    let pointszone = document.getElementById("pointsRemote"+Ry);
+    let chassiszone = document.getElementById("remoteChassis"+Ry);
+    let pointszone = document.getElementById("remotePoints"+Ry);
         
     if (Rz===0){ //if no remote is selected
         chassiszone.textContent = "";
@@ -785,7 +793,7 @@ function display_remote_Chassis_Points() { //affiche les infos de chassis du rem
         return;
     };
     
-    const chassisID = remoteSelected_Objects[Ry][0]["chassis"];
+    const chassisID = remoteSelected_Objects[Ry][0]["chassis"][0];
     chassiszone.textcontent = chassis[chassisID]["name"]; //then a remote is selected, we display the name of the chassis ability
 
     pointszone.textContent = remoteSelected_Objects[Ry][0]['points'] + "*" + remoteSelected_Objects[Ry][1];
@@ -1365,7 +1373,7 @@ function pilotSelection(numero){
 }
 
 function remoteSelection(numero){ //PLOP
-    logisticEquipped[numero] = 0 ;
+    logisticEquipped[8+numero] = 0 ;
     
     display_remote_Chassis_Points();
 
@@ -1626,12 +1634,12 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
     newinitiative.setAttribute('class','initiative');
     newremovebutton.setAttribute('id','removeBRemote'+numero);
     newremovebutton.setAttribute('class','bouton removeB');
-    newpoints.setAttribute('id','pointsRemote'+numero);
+    newpoints.setAttribute('id','remotePoints'+numero);
     newpoints.setAttribute('class','points');
     
     newzone.setAttribute('id','zoneRemote'+numero);
     newzone.setAttribute('class','zone');
-    newchassis.setAttribute('id','chassisRemote'+numero);
+    newchassis.setAttribute('id','remoteChassis'+numero);
     newchassis.setAttribute('class','chassis');
  
     
@@ -1705,12 +1713,12 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
             
             div_zonexB1 = document.getElementById('zoneRemote'+(w+1));
             div_zonexB1.setAttribute('id', 'zoneRemote'+w);
-            div_chassisxB1 = document.getElementById('chassisRemote'+(w+1));
-            div_chassisxB1.setAttribute('id', 'chassisRemote'+w);
+            div_chassisxB1 = document.getElementById('remoteChassis'+(w+1));
+            div_chassisxB1.setAttribute('id', 'remoteChassis'+w);
            
            
-            div_pointsxB1 = document.getElementById('pointsRemote'+(w+1));
-            div_pointsxB1.setAttribute('id', 'pointsRemote'+w);
+            div_pointsxB1 = document.getElementById('remotePoints'+(w+1));
+            div_pointsxB1.setAttribute('id', 'remotePoints'+w);
             div_removeButtonxB1 = document.getElementById('removeBRemote'+(w+1));
             div_removeButtonxB1.setAttribute('id', 'removeBRemote'+w);
         
@@ -1727,6 +1735,7 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
         logisticEquipped[8+rQ]=0;
         rQ--;
         updateTotalCost();
+        updateLogisticCount();
         
     })
     
@@ -1936,12 +1945,15 @@ function display_chassis_title_window(event) { //allows to display the chassis w
     
     let chSel = chassis_selected[y];
     switch (targettype) {
-        case 'chassis1' :
-        chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+chassis[chSel[0]]['effect1_'+language]+ '</div><div id="effect2" class="effect2">' + chassis[chSel[0]]['effect2_'+language] + '</div><div id="effect3" class="effect3">' + chassis[chSel[0]]['effect3_'+language] +'</div>';  
+        case 'chassis1' : //it's a pilot chassis
+        chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+chassis[chSel[0]]['effect1_'+language]+ '</div><div id="effect2" class="effect2">' + chassis[chSel[0]]['effect2_'+language] + '</div><div id="effect3" class="effect3">' + chassis[chSel[0]]['effect3_'+language] +'</div>';
         break;
-        case 'chassis2' : 
-        chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+chassis[chSel[1]]['effect1_'+language]+ '</div><div id="effect2" class="effect2">' + chassis[chSel[1]]['effect2_'+language] + '</div><div id="effect3" class="effect3">' + chassis[chSel[1]]['effect3_'+language] +'</div>';    
+        case 'chassis2' :  //it's a pilot chassis
+        chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+chassis[chSel[1]]['effect1_'+language]+ '</div><div id="effect2" class="effect2">' + chassis[chSel[1]]['effect2_'+language] + '</div><div id="effect3" class="effect3">' + chassis[chSel[1]]['effect3_'+language] +'</div>';
         break;
+        case 'chassis' : //it's a remote chassis
+            chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+chassis[remoteSelected_Objects[Ry][0]["chassis"][0]]['effect1_'+language]+ '</div><div id="effect2" class="effect2">' + chassis[remoteSelected_Objects[Ry][0]["chassis"][0]]['effect2_'+language] + '</div><div id="effect3" class="effect3">' + chassis[remoteSelected_Objects[Ry][0]["chassis"][0]]['effect3_'+language] +'</div>';
+            break;
         case 'title' :
         chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+upgrades[pilot_list[y]['titleID']]['name_'+language]+ '</div><div id="effect2" class="effect2">' + upgrades[pilot_list[y]['titleID']]['effect_'+language] +'</div>';  
         break;
