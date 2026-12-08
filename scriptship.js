@@ -686,10 +686,10 @@ function checkRemoteModifier() { //va checker s'il existe des fonctions dans mod
     }
     
     
-    if (remoteSelected_Objects[Ry]['modify'] === true){
+    if (remoteSelected_Objects[Ry][0]['modify'] === true){
         console.log("checkremotemodifier "+remoteSelected_Objects[Ry]);
-        for (let m = 0; m<remoteSelected_Objects[Ry]['modifier_func'].length ; m++){
-            switch (remoteSelected_Objects[Ry]['modifier_func'][m][0]) { //on va vérifier le numéro à l'index 0 de chaque table dans modifier_func. Ce numéro indique une fonction à exectuer
+        for (let m = 0; m<remoteSelected_Objects[Ry][0]['modifier_func'].length ; m++){
+            switch (remoteSelected_Objects[Ry][0]['modifier_func'][m][0]) { //on va vérifier le numéro à l'index 0 de chaque table dans modifier_func. Ce numéro indique une fonction à exectuer
                 case 0 :
                     break;
                /* case "auto_equip" :
@@ -719,10 +719,11 @@ function checkRemoteModifier() { //va checker s'il existe des fonctions dans mod
                     may_remove_slots(pilot_list[y]['modifier_func'][m][1]);
                     break*/
                 case "add_logistic_points" :
-                    add_logistic_points(pilot_list[y]['modifier_func'][m][1]);
+                    add_logistic_points(remoteSelected_Objects[Ry][0]['modifier_func'][m][1]);
+                    updateLogisticCount();
                     break;
                 default :
-                    alert(remoteSelected_Objects[Ry]['modifier_func'][m][0]+" is not coded in scriptship.");
+                    alert(remoteSelected_Objects[Ry]['modifier_func'][0][m][0]+" is not coded in scriptship.");
                     break;
                    
             }
@@ -771,6 +772,25 @@ titlezone.textContent = upgrades[tID]['name_'+language];
 
 pointszone.textContent = pilot_list[y]['points'];
 }
+
+function display_remote_Chassis_Points() { //affiche les infos de chassis du remote et son cout (points)
+
+        
+    let chassiszone = document.getElementById("chassisRemote"+Ry);
+    let pointszone = document.getElementById("pointsRemote"+Ry);
+        
+    if (Rz===0){ //if no remote is selected
+        chassiszone.textContent = "";
+        pointszone.textContent = '';
+        return;
+    };
+    
+    const chassisID = remoteSelected_Objects[Ry][0]["chassis"];
+    chassiszone.textcontent = chassis[chassisID]["name"]; //then a remote is selected, we display the name of the chassis ability
+
+    pointszone.textContent = remoteSelected_Objects[Ry][0]['points'] + "*" + remoteSelected_Objects[Ry][1];
+}
+
 
 function checkUpgradeModifier() { //va checker s'il existe une fonction modify liée à l'upgrade, et va lancer les modifs éventuelles type add_slots ou change_stat
    fillUpgradesSelected(y);
@@ -1344,6 +1364,14 @@ function pilotSelection(numero){
         updateTotalCost();
 }
 
+function remoteSelection(numero){ //PLOP
+    logisticEquipped[numero] = 0 ;
+    
+    display_remote_Chassis_Points();
+
+    updateTotalCost();
+}
+
 function add_ship() {//fonction qui permet d'ajouter un nouveau vaisseau. S'active via le bouton Addship
     shipquantity++;
     let numero = String(shipquantity);
@@ -1606,7 +1634,7 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
     newchassis.setAttribute('id','chassisRemote'+numero);
     newchassis.setAttribute('class','chassis');
  
-    squad.appendChild(newpara);
+    
     newpara.appendChild(newdiv);
     newpara.appendChild(newzone)
     newdiv.appendChild(newremote);
@@ -1615,6 +1643,7 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
     newdiv.appendChild(newremovebutton);
     newdiv.appendChild(newpoints);
     newzone.appendChild(newchassis);
+    squad.appendChild(newpara);
     
 
     populateMenu("menu_remote_"+numero, remote_available);
@@ -1624,14 +1653,15 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
         remoteSelected_Objects[Ry] = [remoteObject_available[Rz],0];
         select_remoteQuantity_List(); //on remplit le menu remQuantity, et on le remet sur l'index 0
         displayDescriptionRemote(event);
-        checkRemoteModifier();
-        updateLogisticCount();
+        
                
     }) ;
     
     newremotequantity.addEventListener('input', function(event) {
         identifyElement(event);
         remoteSelected_Objects[Ry][1] = newremotequantity.selectedIndex;
+        remoteSelection(Ry);
+        checkRemoteModifier();
         updateTotalCost();
     }) ;
 
