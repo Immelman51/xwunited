@@ -785,7 +785,7 @@ function display_remote_Chassis_Points() { //affiche les infos de chassis du rem
         
     let chassiszone = document.getElementById("remoteChassis"+Ry);
     let pointszone = document.getElementById("remotePoints"+Ry);
-        
+    console.log("display Rz="+Rz+" Rx="+Rx+" Ry="+Ry);
     if (Rz===0){ //if no remote is selected
         chassiszone.textContent = "";
         pointszone.textContent = '';
@@ -794,7 +794,7 @@ function display_remote_Chassis_Points() { //affiche les infos de chassis du rem
     
     const chassisID = remoteSelected_Objects[Ry][0]["chassis"][0];
     chassiszone.textcontent = chassis[chassisID]["name"]; //then a remote is selected, we display the name of the chassis ability
-
+    console.log(chassisID+" "+chassis[chassisID]["name"]);
     pointszone.textContent = remoteSelected_Objects[Ry][0]['points'] + "*" + remoteSelected_Objects[Ry][1];
 }
 
