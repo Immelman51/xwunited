@@ -497,7 +497,8 @@ function updateLogisticCount() {
     for (j=0; j<16; j++){
         sumLogisticEquipped = sumLogisticEquipped + logisticEquipped[j];
     }
-    
+    console.log("updateLogisticCount");
+    console.log(logisticEquipped);
     let logisticLeaderValue = leaders[leaderObjectSelected['leaderid']]["logistic"];
     logisticCounter.innerHTML = 'LOG<br>'+(logisticLeaderValue-sumLogisticEquipped);
     //We test the list Validity, and if it's not valid, we paint the logistic in red
@@ -678,13 +679,15 @@ function checkPilotModifier() { //va checker s'il existe des fonctions dans modi
 }
 
 function checkRemoteModifier() { //va checker s'il existe des fonctions dans modifier_func du remote sélectionné et va les executer
-
+    
     if (Rz===0) { //if a remote is not selected
-    return;
+    console.log("checkremoteModifier Rz=0 so return");
+        return;
     }
     
     
     if (remoteSelected_Objects[Ry]['modify'] === true){
+        console.log("checkremotemodifier "+remoteSelected_Objects[Ry]);
         for (let m = 0; m<remoteSelected_Objects[Ry]['modifier_func'].length ; m++){
             switch (remoteSelected_Objects[Ry]['modifier_func'][m][0]) { //on va vérifier le numéro à l'index 0 de chaque table dans modifier_func. Ce numéro indique une fonction à exectuer
                 case 0 :
