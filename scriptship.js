@@ -504,8 +504,6 @@ function updateLogisticCount() {
     for (j=0; j<16; j++){
         sumLogisticEquipped = sumLogisticEquipped + logisticEquipped[j];
     }
-    console.log("updateLogisticCount");
-    console.log(logisticEquipped);
     let logisticLeaderValue = leaders[leaderObjectSelected['leaderid']]["logistic"];
     logisticCounter.innerHTML = 'LOG<br>'+(logisticLeaderValue-sumLogisticEquipped);
     //We test the list Validity, and if it's not valid, we paint the logistic in red
@@ -668,7 +666,6 @@ function checkPilotModifier() { //va checker s'il existe des fonctions dans modi
                     break;
                 case "reduce_logistic_cost" : //This function is for J-Type Star Skiff chassis ability 'Luxury Cruiser'. It reduces the logistic cost of upgrade parameter by 1.
                     reduce_logistic_cost(pilot_list[y]['modifier_func'][m][1]);
-                    console.log('checkPilotModifier : modifier_func n°'+5 );
                     break;
                 case "may_remove_slots" :
                     may_remove_slots(pilot_list[y]['modifier_func'][m][1]);
@@ -688,13 +685,11 @@ function checkPilotModifier() { //va checker s'il existe des fonctions dans modi
 function checkRemoteModifier() { //va checker s'il existe des fonctions dans modifier_func du remote sélectionné et va les executer
     
     if (Rz===0) { //if a remote is not selected
-    console.log("checkremoteModifier Rz=0 so return");
         return;
     }
     
     
     if (remoteSelected_Objects[Ry][0]['modify'] === true){
-        console.log("checkremotemodifier "+remoteSelected_Objects[Ry]);
         for (let m = 0; m<remoteSelected_Objects[Ry][0]['modifier_func'].length ; m++){
             switch (remoteSelected_Objects[Ry][0]['modifier_func'][m][0]) { //on va vérifier le numéro à l'index 0 de chaque table dans modifier_func. Ce numéro indique une fonction à exectuer
                 case 0 :
@@ -782,10 +777,8 @@ pointszone.textContent = pilot_list[y]['points'];
 
 function display_remote_Chassis_Points() { //affiche les infos de chassis du remote et son cout (points)
 
-    console.log("DISPLAY REMOTE");
     let chassiszone = document.getElementById("remoteChassis"+Ry);
     let pointszone = document.getElementById("remotePoints"+Ry);
-    console.log("display Rz="+Rz+" Rx="+Rx+" Ry="+Ry);
     if (Rz===0){ //if no remote is selected
         chassiszone.textContent = "";
         pointszone.textContent = '';
@@ -793,8 +786,7 @@ function display_remote_Chassis_Points() { //affiche les infos de chassis du rem
     };
     
     const chassisID = remoteSelected_Objects[Ry][0]["chassis"][0];
-    chassiszone.textcontent = chassis[chassisID]["name"]; //then a remote is selected, we display the name of the chassis ability
-    console.log(chassisID+" "+chassis[chassisID]["name"]);
+    chassiszone.textContent = chassis[chassisID]["name"]; //then a remote is selected, we display the name of the chassis ability
     pointszone.textContent = remoteSelected_Objects[Ry][0]['points'] + "*" + remoteSelected_Objects[Ry][1];
 }
 
