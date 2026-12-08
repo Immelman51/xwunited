@@ -1187,7 +1187,7 @@ function add_logistic_points(val){ //When you select a logistic_supply, logistic
     if (y>-1) { // if a remote is selected, y should be equal to -1, Cf identifyElement()
         logisticEquipped[y]=-val;
     }else{ //a remote is selected if y === -1
-        logisticEquipped[8+Ry]=-val; // first pilots, then remotes in this table
+        logisticEquipped[8+Ry]=-(val * remoteSelected_Objects[Ry][1]); // first pilots, then remotes in this table.
     }
 }
 
@@ -1718,9 +1718,13 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
             initiativexB1 =document.getElementById('initiativeRemote'+(w+1));
             initiativexB1.setAttribute('id','initiativeRemote'+w);
             
+            logisticEquipped[8+w]=logisticEquipped[8+w+1];
+            
+            
         }
         //If the remote that was removed was not the last one, we have to delete the 'last remote in the list' datas that are still present in its former place number (which is now the actual shipquantity. For example, we have remote0 remote1 and remote2, so rQ=3. we remove remote1. the remove_remote(1) executes, and then rQ=2. The 'for' loop above excutes from 1, to rQ=2 excluded. So we have now remote0, newremote1=oldremote2, AND we haven't erased the data of oldremote2. We just have copied them)
         remoteSelected_Objects[rQ]= [{"points":0},0];
+        logisticEquipped[8+rQ]=0;
         rQ--;
         updateTotalCost();
         
