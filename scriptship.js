@@ -62,7 +62,7 @@ let remote_available = [0];
  let factionno2 = "";
  let factionno3 = "";
  let totalcostvalue = 0;
- let logisticEquipped = [0,0,0,0,0,0,0,0];
+ let logisticEquipped = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
  let talentEquipped = [0,0,0,0,0,0,0,0];
  let sumLogisticEquipped = 0;
  
@@ -449,9 +449,8 @@ function updateUpgradeCount(yy) { //update the table logistic_Equipped and talen
     }
     
     }
-    for (j=0; j<8; j++){
-        sumLogisticEquipped = sumLogisticEquipped + logisticEquipped[j];
-    }
+    
+    updateLogisticCount();
     
     
     //for (j=0; j<shipquantity+1 ; j++){
@@ -490,6 +489,15 @@ function updateUpgradeCount(yy) { //update the table logistic_Equipped and talen
                     break;
         }
     }
+   
+
+}
+
+function updateLogisticCount() {
+    for (j=0; j<16; j++){
+        sumLogisticEquipped = sumLogisticEquipped + logisticEquipped[j];
+    }
+    
     let logisticLeaderValue = leaders[leaderObjectSelected['leaderid']]["logistic"];
     logisticCounter.innerHTML = 'LOG<br>'+(logisticLeaderValue-sumLogisticEquipped);
     //We test the list Validity, and if it's not valid, we paint the logistic in red
@@ -499,7 +507,6 @@ function updateUpgradeCount(yy) { //update the table logistic_Equipped and talen
     }else{
         logisticCounter.setAttribute("class","logistic total");
     }
-
 }
 
 function testRestriction (yy,tableRestrictions){//va vérifier si les restrictions sont true, et renvoie la valeur restrict=true si c'est bon
@@ -663,6 +670,56 @@ function checkPilotModifier() { //va checker s'il existe des fonctions dans modi
                     break;
                 default :
                     alert(pilot_list[y]['modifier_func'][m][0]+" is not coded in scriptship.");
+                    break;
+                   
+            }
+        }
+    }
+}
+
+function checkRemoteModifier() { //va checker s'il existe des fonctions dans modifier_func du remote sélectionné et va les executer
+
+    if (Rz===0) { //if a remote is not selected
+    return;
+    }
+    
+    
+    if (remoteSelected_Objects[Ry]['modify'] === true){
+        for (let m = 0; m<remoteSelected_Objects[Ry]['modifier_func'].length ; m++){
+            switch (remoteSelected_Objects[Ry]['modifier_func'][m][0]) { //on va vérifier le numéro à l'index 0 de chaque table dans modifier_func. Ce numéro indique une fonction à exectuer
+                case 0 :
+                    break;
+               /* case "auto_equip" :
+                   auto_equip(pilot_list[y]['modifier_func'][m][1], pilot_list[y]['modifier_func'][m][2]);
+                    
+                    break;
+                case "add_slots" :
+                    add_slots(pilot_list[y]['modifier_func'][m][1]);
+                
+
+                    break;
+                case "remove" :
+                    also_Occupies(pilot_list[y]['modifier_func'][m][1]); //, pilot_list[y]['modifier_func'][m][2]);
+                    break;
+                case "also_Occupies" :
+                    also_Occupies(pilot_list[y]['modifier_func'][m][1]); //, pilot_list[y]['modifier_func'][m][2]);
+                    break;
+                case "change_chassis" : //on va ajouter une fonction qui permet de changer le chassis du pilote
+                    change_chassis(pilot_list[y]['modifier_func'][m][1],pilot_list[y]['modifier_func'][m][2]);
+                    
+                    break;
+                case "reduce_logistic_cost" : //This function is for J-Type Star Skiff chassis ability 'Luxury Cruiser'. It reduces the logistic cost of upgrade parameter by 1.
+                    reduce_logistic_cost(pilot_list[y]['modifier_func'][m][1]);
+                    console.log('checkPilotModifier : modifier_func n°'+5 );
+                    break;
+                case "may_remove_slots" :
+                    may_remove_slots(pilot_list[y]['modifier_func'][m][1]);
+                    break*/
+                case "add_logistic_points" :
+                    add_logistic_points(pilot_list[y]['modifier_func'][m][1]);
+                    break;
+                default :
+                    alert(remoteSelected_Objects[Ry]['modifier_func'][m][0]+" is not coded in scriptship.");
                     break;
                    
             }
@@ -1103,10 +1160,13 @@ function may_remove_slots(slot){ //Action n°10 : permet de retirer des slots
         
 }
 
-function add_logistic_points(val){ //When you select a logistic_supply, logisticEquipped should be updated immediately, and I don't think it should change anymore
-    logisticEquipped[y]=-val;
+function add_logistic_points(val){ //When you select a logistic_supply, logisticEquipped should be updated immediately, and I don't think it should change anymore. update : had to change the code to include the remotes.
+    if (y>-1) { // if a remote is selected, y should be equal to -1, Cf identifyElement()
+        logisticEquipped[y]=-val;
+    }else{ //a remote is selected if y === -1
+        logisticEquipped[8+Ry]=-val; // first pilots, then remotes in this table
+    }
 }
-
 
 function solitary() {
 
@@ -1226,7 +1286,7 @@ function leaderSelection(){
     pilot_objects = [[],[],[],[],[],[],[],[]];
     restricted_List = [[0],[1],[2],[3],[4],[5],[6],[7],[8],[9]];
     remoteSelected_Objects = [[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0]] ;
-    logisticEquipped = [0,0,0,0,0,0,0,0];
+    logisticEquipped = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
     pilot_list = [{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0}];
     chassis_selected = [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]];
     restrict = false ;
@@ -1560,8 +1620,9 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
         identifyElement(event);
         remoteSelected_Objects[Ry] = [remoteObject_available[Rz],0];
         select_remoteQuantity_List(); //on remplit le menu remQuantity, et on le remet sur l'index 0
-        console.log(remoteSelected_Objects[Ry][0]['charge']);
         displayDescriptionRemote(event);
+        checkRemoteModifier();
+        updateLogisticCount();
                
     }) ;
     
@@ -1625,7 +1686,7 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
             initiativexB1.setAttribute('id','initiativeRemote'+w);
             
         }
-        //If the ship that was removed was not the last one, we have to delete the 'last ship in the list' datas that are still present in its former place number (which is now the actual shipquantity. For example, we have ship0 ship1 and ship2, so sQ=3. we remove ship2. the remove_ship(1) executes, and then sQ=2. The 'for' loop above excutes from 1, to sQ=2 excluded. So we have now ship0, newship1=oldship2, AND we haven't erased the data of oldship2. We just have copied them)
+        //If the remote that was removed was not the last one, we have to delete the 'last remote in the list' datas that are still present in its former place number (which is now the actual shipquantity. For example, we have remote0 remote1 and remote2, so rQ=3. we remove remote1. the remove_remote(1) executes, and then rQ=2. The 'for' loop above excutes from 1, to rQ=2 excluded. So we have now remote0, newremote1=oldremote2, AND we haven't erased the data of oldremote2. We just have copied them)
         remoteSelected_Objects[rQ]= [{"points":0},0];
         rQ--;
         updateTotalCost();
@@ -1635,7 +1696,7 @@ function add_remote(){ //fonction qui permet de rajouter un engin distant/remote
 }
 
 function remove_remote(yy){
-    removeElementsByClass("newremote "+yy); //retire la balise <p> qui contient tous les éléments
+    removeElementsByClass("new remote "+yy); //retire la balise <p> qui contient tous les éléments
     
     remoteSelected_Objects[yy]=[{"points":0},0];
     if (remotequantity>-1){
