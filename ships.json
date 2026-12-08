@@ -2635,7 +2635,7 @@
             	"name": "Oubliette Class Transport",
                 "factions": [ "First_Order_Specialists" ],
                 "id": 94,
-                "attack": [["T",3]],
+                "attack": [["DT",2]],
                 "agility": 0,
                 "base": "large",
                 "hull": 12,
@@ -2644,8 +2644,7 @@
                 "actions": [
                     [1,"Fo W","Ra R"],
                     [0,"Re W"],
-                    [0,"Lo W","Ra R"],
-                    [0,"Ja F"]
+                    [1,"Lo W","Ra R"]
                     
                 ],
                 "maneuvers": [
@@ -2656,7 +2655,7 @@
                     [ 0, 0, 0, 0, 0]
                     
                 ],
-                "slots": ["Crew","Gunner","Gunner","Cannon","Modification"]
+                "slots": ["Title","Crew","Gunner","Cannon","Modification","Tech"]
             },
             {
             	"name": "Omicron Class Shuttle",
