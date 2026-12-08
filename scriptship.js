@@ -411,8 +411,7 @@ function identifyElement(event){ //sloty_x & index z de l'élément sélectionn�
         Rz = event.target.selectedIndex;
         Ry = Number(slotMe.slice(-1));
         Rx = 2;
-    }else if{
-        (slotMe.indexOf("remoteChassis")===0){ // if the id begins with the string "remQuantity"
+    }else if (slotMe.indexOf("remoteChassis")===0){ // if the id begins with the string "remQuantity"
             z = -1
             y = -1
             x = 0;
