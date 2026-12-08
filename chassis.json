@@ -628,13 +628,13 @@
     "effect3_ENG": "<div>B - (Unfolded Wing) After you perform a <img class='inline-img' src='img/Sl W.png'> action, you may flip your <img class='inline-img' src='img/charge.png'> to remove a disarm token.</div>"
 },
 {
-    "name":"Night Buzzard",
+    "name":"Coordinated Crew",
     "id":57,
     "nbrOfEffects": 1,
-    "effect1_FRA":"<div>(Night Buzzard) : Lorsque vous effectuez une manoeuvre, vous pouvez augmenter sa difficulté. Dans ce cas, vous pouvez récupérer 1 <img class='inline-img' src='img/charge.png'> de votre capacité de pilote.</div>",
+    "effect1_FRA":"<div>(Equipage Coordonné) : Vous devez remplir vos emplacements 'Crew' <img class='inline-img' src='img/Crew.png'> et 'Gunner' <img class='inline-img' src='img/Gunner.png'>. </div>",
     "effect2_FRA": "",
     "effect3_FRA": "",
-    "effect1_ENG":"<div>(Night Buzzard) : When you perform a maneuver, you may increase its difficulty. If you do, you may recover 1 <img class='inline-img' src='img/charge.png'> from your pilot ability.</div>",
+    "effect1_ENG":"<div>(Coordinated Crew) : You must fill your 'Crew' <img class='inline-img' src='img/Crew.png'> and 'Gunner' <img class='inline-img' src='img/Gunner.png'> slots.</div>",
     "effect2_ENG": "",
     "effect3_ENG": "" 
 },
