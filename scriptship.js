@@ -2013,16 +2013,16 @@ function hasher(){ //on va transformer tous les ids du ship pilote et upgrades s
             }
         }
         
-    hash = hash.slice(0,-1); //on retire le u final
-    hash = hash + "," ; // la virgule correspond à un changement de vaisseau
+        hash = hash.slice(0,-1); //on retire le u final
+        hash = hash + "," ; // la virgule correspond à un changement de vaisseau
     }
     hash += ";"; //before introducing remotes, we mark it with ';'
     for(i=0;i<remotequantity+1;i++){ // On rajoute les remotes
         hash = hash + remoteSelected_Objects[i][0]["id"] + "r" + remoteSelected_Objects[i][1] ; // ;remote1ID'r'remote1quantity'r'...;
-
-hash = hash + ";" + language; //on ajoute la langue à la fin du code
+        
+        hash = hash + ";" + language; //on ajoute la langue à la fin du code
+    }
 }
-
 
 
 // we code the code function to display a popupwindow to get the squad code.
