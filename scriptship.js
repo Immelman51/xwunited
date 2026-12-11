@@ -2002,10 +2002,10 @@ function hasher(){ //on va transformer tous les ids du ship pilote et upgrades s
     
     
     
-    for(i = 0; i<shipquantity+1; i++) { 
+    for(i = 0; i<shipquantity+1; i++) {
         
         let string_pilot_ID = String(pilot_list[i]['id']);
-        hash = hash + string_pilot_ID +"u"; // 
+        hash = hash + string_pilot_ID +"u"; //
         
         for (let j = 0; j < upgradesSelected_Objects[i].length; j++){
             if (typeof upgradesSelected_Objects[i][j] === "object"){ //If it's not an object, it's a number equal to -1
@@ -2016,6 +2016,7 @@ function hasher(){ //on va transformer tous les ids du ship pilote et upgrades s
         hash = hash.slice(0,-1); //on retire le u final
         hash = hash + "," ; // la virgule correspond à un changement de vaisseau
     }
+    hash = hash.slice(0,-1); // on retire la , en trop
     hash += ";"; //before introducing remotes, we mark it with ';'
     for(i=0;i<remotequantity+1;i++){ // On rajoute les remotes
         hash = hash + remoteSelected_Objects[i][0]["id"] + "r" + remoteSelected_Objects[i][1] ; // ;remote1ID'r'remote1quantity'r'...;
