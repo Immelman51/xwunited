@@ -1997,8 +1997,8 @@ addMenuRemoteButton.addEventListener('click', add_remote);
 
 
 
-function hasher(){ //on inscrit dans hash le nombre de vaisseaux (shipquantity+1) on va transformer tous les ids du ship pilote et upgrades séparés par la lettre "z", chaque info différente (pilot, upgrades, modifiers) est séparée par des x, puis chaque vaisseaux différents séparés par ",".
-    hash = String(leaderObjectSelected['leaderid']) + ',';
+function hasher(){ //on va transformer tous les ids du ship pilote et upgrades séparés par la lettre "u", chaque info différente (pilot, upgrades, modifiers) est séparée par des x, puis chaque vaisseaux différents séparés par ",".
+    hash = String(leaderObjectSelected['leaderid']) + ';';
     
     
     
@@ -2010,14 +2010,17 @@ function hasher(){ //on inscrit dans hash le nombre de vaisseaux (shipquantity+1
         for (let j = 0; j < upgradesSelected_Objects[i].length; j++){
             if (typeof upgradesSelected_Objects[i][j] === "object"){ //If it's not an object, it's a number equal to -1
                 hash = hash + upgradesSelected_Objects[i][j]["id"] + "u"; // les u correspondent à un changement d'upgrade
-            } }
-    
+            }
+        }
+        
     hash = hash.slice(0,-1); //on retire le u final
     hash = hash + "," ; // la virgule correspond à un changement de vaisseau
     }
-    
+    hash += ";"; //before introducing remotes, we mark it with ';'
+    for(i=0, i<remotequantity+1;i++){ // On rajoute les remotes
+        hash = hash + remoteSelected_Objects[i][0]["id"] + "r" + remoteSelected_Objects[i][1] ; // ;remote1ID'r'remote1quantity'r'...;
 
-hash = hash+language; //on ajoute la langue à la fin du code
+hash = hash + ";" + language; //on ajoute la langue à la fin du code
 }
 
 
@@ -2037,10 +2040,11 @@ function loadSquadwithCode(e) {
     loadingCode = document.getElementById('loadingCode');
     //we get the code and we turn it into an array (indexes)
     hash = loadingCode.value;
-    indexes = hash.split(',');
-    for (k=0 ; k<indexes.length ; k++){
-        if(indexes[k]==='undefined'){
-            indexes.splice(k, 1);
+    indexes = hash.split(';'); //indexes = [leaderID,pilotsAndUpgradesString,RemotesString,language]
+    pilotsAndUpgrades = indexes[1].split(','); // pilotsAndUpgrades=[pid1uuid1,pid2uuid1uuid2,...]
+    for (k=0 ; k<pilotsAndUpgrades.length ; k++){
+        if(pilotsAndUpgrades[k]==='undefined'){
+            pilotsAndUpgrades.splice(k, 1);
         }
     }
     
@@ -2067,11 +2071,11 @@ function loadSquadwithCode(e) {
     
     //then we take each entry in indexes which correspond to pilot ID and the upgrades equipped ID.
     //First We select the ship
-    for(l=1 ; l<indexes.length ; l++){
-        y=l-1;
-        const pilotL = indexes[l].split('u');
+    for(l=0 ; l<pilotsAndUpgrades.length ; l++){
+        y=l;
+        const pilotL = pilotsAndUpgrades[l].split('u'); //pilotL = [pilotID,upgrade1ID,upgrade2ID...]
         const shipSelected = pilots[pilotL[0]]['ship'];
-        let shipMenu = document.getElementById('menu_ship_'+(l-1));
+        let shipMenu = document.getElementById('menu_ship_'+l);
         for (m=1 ; m<shipMenu.length ; m++){
             if(shipSelected === shipMenu.options[m].value){
                 shipMenu.selectedIndex = m;
@@ -2079,47 +2083,68 @@ function loadSquadwithCode(e) {
                 break;
             }  
         }
-        if(l<indexes.length-1){ //We have to add a new ship if it's not the last of the list
+        if(l<pilotsAndUpgrades.length){ //We have to add a new ship if it's not the last of the list
             add_ship();
         }
         select_pilot_list();
         //shipSelection(l-1);
 
         //then we select the pilot 
-        let pilotMenu = document.getElementById('menu_pilot_'+(l-1));
-        for (m=0 ; m<pilot_objects[l-1].length ; m++){
-                if(parseInt(pilotL[0]) === pilot_objects[l-1][m]['id']){
+        let pilotMenu = document.getElementById('menu_pilot_'+l);
+        for (m=0 ; m<pilot_objects[l].length ; m++){
+                if(parseInt(pilotL[0]) === pilot_objects[l][m]['id']){
                 pilotMenu.selectedIndex = m+1;
                 z=m+1; //we simulate the click by selecting x/y/z values. they are used in most of the functions
                 x=-1;
                 break;
             }
         }
-        pilotSelection(l-1);
+        pilotSelection(l);
         
         //then we select the upgrades
         for (m=1 ; m<pilotL.length ; m++){
             
             //We'll look for the upgrade id in upgrade_ObjectsVal
-            for (n=0 ; n<upgrades_Objects_Val[l-1].length ; n++){
+            for (n=0 ; n<upgrades_Objects_Val[l].length ; n++){
                 x=n;
-                for(p=0 ; p<upgrades_Objects_Val[l-1][n].length ; p++){
-                    if (parseInt(pilotL[m]) === upgrades_Objects_Val[l-1][n][p]['id']){
-                        const menuToModify = document.getElementById('slot'+(l-1)+'_'+n);
+                for(p=0 ; p<upgrades_Objects_Val[l][n].length ; p++){
+                    if (parseInt(pilotL[m]) === upgrades_Objects_Val[l][n][p]['id']){
+                        const menuToModify = document.getElementById('slot'+l+'_'+n);
                         menuToModify.selectedIndex = p+1;
                         z=p+1;
-                        upgradesSelected_Objects[l-1][n] = upgrades_Objects_Val[l-1][n][p];
+                        upgradesSelected_Objects[l][n] = upgrades_Objects_Val[l][n][p];
                         break;
                     }
                 }
                 
             }
-        updateUpgradeCount(l-1);
-        update_restricted_List(l-1);
+        updateUpgradeCount(l);
+        update_restricted_List(l);
         getLeaderObject();
             }
         
         }
+    
+    //we add the eventual remotes
+    remotesString = indexes[2].split("r"); // remotesString=[remote1ID,remote1Qty,remote2ID,remote2Qty...]
+    select_remote_list(); //fills remoteObject_available table
+    for (l=0;l<remotesString.length;l++){
+        add_remote();
+        remoteSelected_Objects[l][0]=remotesString[l];
+        remoteSelected_Objects[l][1]=remotesString[l+1];
+        remoteMenu = document.getElementById("menu_remote_"+l);
+        quantityMenu = document.getElementById("menu_remQuantity_"+l);
+        for (m=0 ; m<remoteObject_available.length ; m++) {
+            if(remotesString[l] === remoteObject_available[m]) {
+                remoteMenu.selectedIndex = m+1;
+                break;
+            }
+            
+        }
+        quantityMenu.selectedIndex = remotesString[l+1];
+        l++; //incrementing l once more on purpose because the next remote ID is 2 (0,2,4,6...)
+        
+    
     }
 
 linkToDisplayCode.addEventListener('click', (e) => {
