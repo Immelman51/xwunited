@@ -327,6 +327,11 @@ function displayPilotActions(x){
 
 function displayPilot(x){
     const imgPilot = document.getElementById('pilot'+(x)); //x because the pilots begins after indexes 2. Example indexes 2, we have pilot number 1 (in the html page)
+    if (!imgPilot) {
+        console.error(`#pilot${x} introuvable. pilotx =`, pilotx);
+        console.log("IDs présents :", [...document.querySelectorAll('[id^="pilot"]')].map(e => e.id));
+        return;
+    }
     const pilotSkill = document.getElementById('pskill'+(x));
     const pilotFaction = document.getElementById('plogo'+(x));
     const pilotName = document.getElementById('name'+(x));
