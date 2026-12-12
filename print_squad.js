@@ -126,8 +126,10 @@ async function getIndexesFromHash() { // Function to get the indexes from the UR
 
 async function getPilotData(x){ //we take indexes[x], and we are going to extract all datas from pilot x
     
-    
-    pilotdata[x] = pilotx[x].split('u');
+    console.log("x="+x);
+    console.log("pilotx[x]="+pilotx[x]);
+    stringpx = pilotx[x];
+    pilotdata[x] = stringpx.split('u');
 }
 
 async function getRemoteData(x) {
