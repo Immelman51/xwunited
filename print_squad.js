@@ -759,6 +759,8 @@ async function executeFunctions(){ //on crée une fonction asynchrone pour que t
         pilots = await fetchData(requestURLpilots);
         upgrades = await fetchData(requestURLupgrades);
         leaders = await fetchData(requestURLleaders);
+        remotes = await fetchData(requestURLremotes);
+        
            
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
