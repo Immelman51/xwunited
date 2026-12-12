@@ -671,7 +671,7 @@ async function displayRemote(x) {
     newimage.setAttribute('class','pilotImg');
     newimage.setAttribute('style', "background-image: url('img/remotes/"+rid+".png');");
     cheminsImagesPilot.push(`img/remotes/${rid}.png`);
-    imgPilot.appendChild(newimage);
+    imgRemote.appendChild(newimage);
 
 
     remoteSkill.textContent = remotes[rid]['skill'];
