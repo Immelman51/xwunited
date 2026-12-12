@@ -92,8 +92,9 @@ let requestURLchassis = "https://raw.githubusercontent.com/Immelman51/xwunited/m
 let requestURLpilots = "https://raw.githubusercontent.com/Immelman51/xwunited/main/pilots.json";
 let requestURLupgrades = "https://raw.githubusercontent.com/Immelman51/xwunited/main/upgrades.json";
 let requestURLleaders = "https://raw.githubusercontent.com/Immelman51/xwunited/main/leaders.json";
+let requestURLremotes = "https://raw.githubusercontent.com/Immelman51/xwunited/main/remotes.json";
 
-let ships, chassis, pilots, upgrades, leaders;
+let ships, chassis, pilots, upgrades, leaders, remotes;
 
 async function fetchData(url) {
     let response = await fetch(url);
