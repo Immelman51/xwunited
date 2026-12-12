@@ -578,9 +578,9 @@
             "range": [2,3],
             "add_Data": [0],
             "force": 0,
-            "charge": [3,"yellow","0"],
-            "effect_FRA": "Attaque (<img class='inline-img' src='img/Fo W.png'>): 3<img class='inline-img' src='img/attackF.png'> Portée 2-3 : Dépensez 1 <img class='inline-img' src='img/charge.png'>. Si le défenseur est dans votre <img class='inline-img' src='img/bulls.png'>, vous pouvez dépenser 1 ou plusieurs <img class='inline-img' src='img/charge.png'> pour relancer autant de dés d’attaque.",
-            "effect_ENG": "Attack (<img class='inline-img' src='img/Fo W.png'>): 3<img class='inline-img' src='img/attackF.png'> range 2-3 : Spend 1 <img class='inline-img' src='img/charge.png'>. If the defender is in your <img class='inline-img' src='img/bulls.png'>, you may spend 1 or several <img class='inline-img' src='img/charge.png'> to reroll as many attack dice.",
+            "charge": [2,"yellow","0"],
+            "effect_FRA": "Attaque (<img class='inline-img' src='img/Fo W.png'>): 3<img class='inline-img' src='img/attackF.png'> Portée 2-3 : Dépensez 1 <img class='inline-img' src='img/charge.png'>. Le défenseur reçoit un jeton épuisement.",
+            "effect_ENG": "Attack (<img class='inline-img' src='img/Fo W.png'>): 3<img class='inline-img' src='img/attackF.png'> range 2-3 : Spend 1 <img class='inline-img' src='img/charge.png'>. The defender receives 1 deplete token.",
             "restrictions": [1,"upgrade", "Torpedo",""],
             "faction": "",
             "modifier_func": [
@@ -1477,7 +1477,7 @@
             "slot": "Calculator",
             "add_Data": [0],
             "force": 0,
-            "charge": [3,"yellow","-"],
+            "charge": [2,"yellow","-"],
             "points": 3,
             "max_per_squad": 1,
             "effect_FRA": "Mise en place : vous commencez en réserve. Vous pouvez dépenser entre 0 et 2 <img class='inline-img' src='img/charge.png'>.<br>Au début de la phase de planification, s’il n’y a plus de <img class='inline-img' src='img/charge.png'> active, placez votre vaisseau intégralement à portée 1 d’un bord de l’aire de jeu.",
@@ -1529,9 +1529,9 @@
             "points": 5,
             "add_Data": [0],
             "force": 0,
-            "charge": [3,"yellow","0"],
-            "effect_FRA": "   Action : dépensez 1 <img class='inline-img' src='img/charge.png'> pour réparer 1 carte de dégât face cachée.<br>Action : réparez 1 carte de dégât Vaisseau face visible.",
-            "effect_ENG": "   ACTION : Spend 1 <img class='inline-img' src='img/charge.png'> to repair 1 facedown damage card.<br>ACTION : repair 1 faceup ship damage card.",
+            "charge": [2,"yellow","0"],
+            "effect_FRA": "Action : dépensez 1 <img class='inline-img' src='img/charge.png'> pour réparer 1 carte de dégât face cachée.<br>Action : réparez 1 carte de dégât Vaisseau face visible.",
+            "effect_ENG": "ACTION : Spend 1 <img class='inline-img' src='img/charge.png'> to repair 1 facedown damage card.<br>ACTION : repair 1 faceup ship damage card.",
             "faction": ["Rebel_Alliance"]
         },
          {
@@ -1581,9 +1581,9 @@
             "faction": ["Rebel_Alliance"],
             "add_Data": [0],
             "force": 0,
-            "charge": [3,"yellow","+"],
-            "effect_FRA": "   <img class='inline-img' src='img/chargeplus.png'> Au début de la phase de fin, vous pouvez dépenser 3 <img class='inline-img' src='img/charge.png'>. Chaque vaisseau allié peut retirer 1 marqueur de stress.",
-            "effect_ENG": "   <img class='inline-img' src='img/chargeplus.png'> At the beginning of End Phase, you may spend 3 <img class='inline-img' src='img/charge.png'>. Each friendly ship may remove 1 stress token."
+            "charge": [2,"yellow","+"],
+            "effect_FRA": "Au début de Planification, vous pouvez dépenser 2 <img class='inline-img' src='img/charge.png'>. Durant ce tour, chaque vaisseau allié ignore ses marqueurs de stress.",
+            "effect_ENG": "At the beginning of Planning Phase, you may spend 2 <img class='inline-img' src='img/charge.png'>. During this turn friendly ships ignore stress tokens."
         },
         {
             "name_FRA": "R2-D2",
@@ -4529,7 +4529,7 @@
              "slot": "Astromech",
              "add_Data": [0],
              "force": 0,
-             "charge": [3,"yellow","0"],
+             "charge": [2,"yellow","0"],
              "points":3,
              "effect_FRA": "Tant que vous effectuez une attaque, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour changer 1 résultat <img class='inline-img' src='img/hit.png'> en un résultat <img class='inline-img' src='img/crit.png'>.",
              "effect_ENG": "While you perform an attack, you may spend 1 <img class='inline-img' src='img/charge.png'> to change 1 <img class='inline-img' src='img/hit.png'> result to a <img class='inline-img' src='img/crit.png'> result.",

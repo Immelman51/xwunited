@@ -121,8 +121,6 @@ async function getIndexesFromHash() { // Function to get the indexes from the UR
 
 async function getPilotData(x){ //we take indexes[x], and we are going to extract all datas from pilot x
     
-    console.log("x="+x);
-    console.log("pilotx[x]="+pilotx[x]);
     stringpx = pilotx[x];
     pilotdata[x] = stringpx.split('u');
 }
@@ -221,7 +219,6 @@ for(i=0; i<3; i++){
 
 leaderAbility.innerHTML = leaders[lID]['leaderability_'+language];
 const nbrOfLeaderCharges = leaders[lID]['charge'][0];
-console.log(nbrOfLeaderCharges);
 
     switch (leaders[lID]['charge'][1]) {
     case "red" : cheminsImagesLeader.push("img/chargestatRed.png");
@@ -327,11 +324,7 @@ function displayPilotActions(x){
 
 function displayPilot(x){
     const imgPilot = document.getElementById('pilot'+(x)); //x because the pilots begins after indexes 2. Example indexes 2, we have pilot number 1 (in the html page)
-    if (!imgPilot) {
-        console.error(`#pilot${x} introuvable. pilotx =`, pilotx);
-        console.log("IDs présents :", [...document.querySelectorAll('[id^="pilot"]')].map(e => e.id));
-        return;
-    }
+   
     const pilotSkill = document.getElementById('pskill'+(x));
     const pilotFaction = document.getElementById('plogo'+(x));
     const pilotName = document.getElementById('name'+(x));
@@ -742,10 +735,15 @@ async function executeFunctions(){ //on crée une fonction asynchrone pour que t
     for(k=0; k<pilotx.length; k++){
             await displayPilot(k);
         }
-    
+    for(k=0; k<remotex.length; k++){
+        await displayRemote(k);
+    }
     // On supprime seulement les blocs de pilotes inutilisés, APRÈS l'affichage
     for (k=pilotx.length ; k<8 ; k++ ){ //on va supprimer les éléments des pilotes qui n'ont pas été sélectionnés
         removeElementsByClass(k);
+    }
+    for (k=remotex.length; k<8 ; k++) {
+        removeElementsByClass('r'+k);
     }
     addBaseAndDialsToPrint();
     
