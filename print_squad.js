@@ -116,11 +116,11 @@ async function getIndexesFromHash() { // Function to get the indexes from the UR
             indexes.splice(k, 1);
         }
     */
-    }
+    
 
     pilotx = indexes[1].split(','); //pilotx=["pilotID+u+upgrade1ID+u+upgrade2ID","pilotID",....];
     remotex = indexes [2].split('r');
-    return indexes; // The array 'indexes' contains ! ["leaderID","pilotID+u+upgrade1ID+u+upgrade2ID,pilotID"....,"remote1ID+r+remote1Qty+...";language]
+    indexes; // The array 'indexes' contains ! ["leaderID","pilotID+u+upgrade1ID+u+upgrade2ID,pilotID"....,"remote1ID+r+remote1Qty+...";language]
 }
 
 async function getPilotData(x){ //we take indexes[x], and we are going to extract all datas from pilot x
