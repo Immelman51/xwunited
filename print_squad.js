@@ -1,4 +1,7 @@
+let pilotx = [];
+let remotex = [];
 let pilotdata = [[],[],[],[],[],[],[],[]];
+let remotedata = [[],[],[],[],[],[],[],[]];
 let indexes = [];
 let hash2 = '';
 let hash = "";
@@ -105,25 +108,32 @@ async function getIndexesFromHash() { // Function to get the indexes from the UR
     hash = window.location.hash.substring(1);
 
     // Split the hash into an array
-    indexes = hash.split(',');
+    indexes = hash.split(';');
 
     //If there are any undefined values (for example no Pilot ID), we'll extract the value undefined from the array indexes
-    for (k=0 ; k<indexes.length-1 ; k++){
+   /* for (k=0 ; k<indexes.length-1 ; k++){
         if(indexes[k]==='undefined'){
             indexes.splice(k, 1);
         }
+    */
     }
 
-    return indexes; // The array 'indexes' contains ! ["leaderID","pilotID+u+upgrade1ID+u+upgrade2ID","pilotID"....,language]
+    pilotx = indexes[1].split(','); //pilotx=["pilotID+u+upgrade1ID+u+upgrade2ID","pilotID",....];
+    remotex = indexes [2].split('r');
+    return indexes; // The array 'indexes' contains ! ["leaderID","pilotID+u+upgrade1ID+u+upgrade2ID,pilotID"....,"remote1ID+r+remote1Qty+...";language]
 }
 
 async function getPilotData(x){ //we take indexes[x], and we are going to extract all datas from pilot x
-    const pilotx = indexes[x].split('u');
     
-    pilotdata[x] = pilotx;
+    
+    pilotdata[x] = pilotx[x].split('u');
 }
 
-
+async function getRemoteData(x) {
+    const xr = 2 * x;
+    remotedata[x]= [remotex[xr],remotex[xr+1]];
+}
+    
 
 
 
@@ -131,9 +141,9 @@ async function getPilotData(x){ //we take indexes[x], and we are going to extrac
 async function testListValidity() {
     //Test if the pilots talent slots exceed the skill of the pilot (TAL)
     let totalcostvalue = 0;
-    for (k=1;k<indexes.length-1;k++){ //we don't take in account the leader (index 0) and the language (last index)
+    let logisticTotalValue = 0;
+    for (k=1;k<pilotx.length;k++){
         let talentTotalValue = 0;
-        let logisticTotalValue = 0;
         getPilotData(k);
         //Test if the cost of all ships exceed 30, the limit for a squad
         const pid = pilotdata[k][0];
@@ -158,17 +168,27 @@ async function testListValidity() {
                 break;
         }
 
-        if (logisticTotalValue > leaders[indexes[0]]["logistic"]){
-            listValidity=false;
-            return;
-        }
+        
         if (talentTotalValue > pilots[pid]["skill"]){
             listValidity=false;
             return;
         }
+        }
     }
+    
+    for (k=0;k<remotex.length;k++) {
+        const rid = remotex[k];
+        const rqty = remotex[k+1];
+        totalcostvalue += remotes[rid]["points"] * rqty ;
+        logisticTotalValue = logisticTotalValue + remotes[rid]["logistic"] * rqty ;
+
     }
-     if(totalcostvalue>50){
+    
+    if (logisticTotalValue > leaders[indexes[0]]["logistic"]){
+        listValidity=false;
+        return;
+    }
+    if(totalcostvalue>50){
         listValidity=false;
         return;
         }
@@ -392,7 +412,7 @@ function displayPilot(x){
       }
         
        
-        switch(pilots[pid]['charge'][1]){
+        switch(pilots[pid]['charge'][2]){
             case "+" :
                 newchargeEvolution = document.createElement('img'); // the index 1 of the charge tables indicates if it's recurring or not. We have to display it, and there's a png for every case.
                 newchargeEvolution.setAttribute("class","recurring");
@@ -413,14 +433,6 @@ function displayPilot(x){
             break;
         }
         
-        
-       
-
-    
-   
-    
-   
-    
      
     for(f=0 ; f<pilots[pid]['force'] ; f++){ //We are going to display as many force pictures as the charge value of the pilot
         
@@ -637,6 +649,80 @@ function displayPilot(x){
     for(i=pilotdata[x].length; i<10 ; i++){ //we remove the upgrade divs that are empty
         removeElementById("upgrade"+(x)+"_"+i);
     }
+}
+
+async function displayRemote(x) {
+    const imgRemote = document.getElementById('remote'+(x));
+    const remoteSkill = document.getElementById('rskill'+(x));
+    const remoteName = document.getElementById('nameremote'+(x));
+    const remoteCost = document.getElementById('costr'+(x));
+    const remoteStat = document.getElementById('statr'+(x));
+    const remoteAbility = document.getElementById('abilityr'+(x));
+    const remoteChassis = document.getElementById('chassis_r'+x);
+    
+    getRemoteData(x);
+    const rid = remotedata[x][0]; //We store the PilotID we got from indexes and stored into pilotdata thanks with pilotdata()
+    const rqty = remotedata[x][1];
+    //let's display the remote png
+    newimage = document.createElement('div');
+    newimage.setAttribute('class','pilotImg');
+    newimage.setAttribute('style', "background-image: url('img/remotes/"+rid+".png');");
+    cheminsImagesPilot.push(`img/remotes/${rid}.png`);
+    imgPilot.appendChild(newimage);
+
+
+    remoteSkill.textContent = remotes[rid]['skill'];
+    remoteAbility.textContent = remotes[rid]['ability_'+language];
+    remoteCost.textContent = remotes[rid]['points'] + '*' + rqty;
+    remoteName.textContent = remotes[rid]['name_'+language];
+    remoteChassis.textContent = chassis[remotes[rid]['chassis']]['effect1_'+language];
+    
+    for(j=0; j<remotes[rid]['charge'][0];j++){ //remote charges : We are going to display as many charge pictures as needed
+        
+        newcharge = document.createElement('img');
+        newcharge.setAttribute("class","chargeforceimg");
+        switch (remotes[rid]['charge'][1]) {
+            case "yellow" :
+                newcharge.setAttribute("src","img/chargestat.png");
+                break;
+            case "red" :
+                newcharge.setAttribute("src","img/chargestatRed.png");
+                break;
+            default :
+                break;
+        }
+        remoteAbility.appendChild(newcharge);
+      }
+        
+       
+        switch(remotes[rid]['charge'][2]){
+            case "+" :
+                newchargeEvolution = document.createElement('img'); // the index 1 of the charge tables indicates if it's recurring or not. We have to display it, and there's a png for every case.
+                newchargeEvolution.setAttribute("class","recurring");
+                newchargeEvolution.setAttribute("src","img/chargeplus.png");
+                
+
+                remoteAbility.appendChild(newchargeEvolution);
+                break;
+            case "-" :
+                newchargeEvolution = document.createElement('img'); // the index 1 of the charge tables indicates if it's recurring or not. We have to display it, and there's a png for every case.
+                newchargeEvolution.setAttribute("class","recurring");
+                newchargeEvolution.setAttribute("src","img/chargeminus.png");
+            
+
+                remoteAbility.appendChild(newchargeEvolution);
+                break;
+            default :
+            break;
+        }
+    
+    //Agility
+    remoteStat.innerHTML = remoteStat.innerHTML + '<div><span class="agility">' + remotes[rid]["agility"] + '</span> <img src="img/agility.png" class="logo"/></div>' ;
+    
+
+    //Hull
+    remoteStat.innerHTML = remoteStat.innerHTML + '<div><span class="hull">' + remotes[rid]["hull"] + '</span> <img src="img/hull.png" class="logo"/></div>' ;
+    
 }
 
 async function executeFunctions(){ //on crée une fonction asynchrone pour que tout se lance dans l'ordre

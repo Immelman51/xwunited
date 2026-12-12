@@ -2043,12 +2043,12 @@ let codeText = document.getElementById('codeText');
         hash = loadingCode.value;
         indexes = hash.split(';'); //indexes = [leaderID,pilotsAndUpgradesString,RemotesString,language]
         pilotsAndUpgrades = indexes[1].split(','); // pilotsAndUpgrades=[pid1uuid1,pid2uuid1uuid2,...]
-        for (k=0 ; k<pilotsAndUpgrades.length ; k++){
+        /*for (k=0 ; k<pilotsAndUpgrades.length ; k++){
             if(pilotsAndUpgrades[k]==='undefined'){
                 pilotsAndUpgrades.splice(k, 1);
             }
         }
-        
+        */
         //we select the leader in the menu, then we add the first ship
         leaderselect = document.getElementById("menu_leader");
         leaderselect.selectedIndex = indexes[0] ;
