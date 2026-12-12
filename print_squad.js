@@ -744,7 +744,7 @@ async function executeFunctions(){ //on crée une fonction asynchrone pour que t
         }
     
     // On supprime seulement les blocs de pilotes inutilisés, APRÈS l'affichage
-    for (k=pilotx.length ; k<9 ; k++ ){ //on va supprimer les éléments des pilotes qui n'ont pas été sélectionnés
+    for (k=pilotx.length ; k<8 ; k++ ){ //on va supprimer les éléments des pilotes qui n'ont pas été sélectionnés
         removeElementsByClass(k);
     }
     addBaseAndDialsToPrint();
