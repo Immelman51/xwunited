@@ -111,12 +111,7 @@ async function getIndexesFromHash() { // Function to get the indexes from the UR
     // Split the hash into an array
     indexes = hash.split(';');
 
-    //If there are any undefined values (for example no Pilot ID), we'll extract the value undefined from the array indexes
-   /* for (k=0 ; k<indexes.length-1 ; k++){
-        if(indexes[k]==='undefined'){
-            indexes.splice(k, 1);
-        }
-    */
+  
     
 
     pilotx = indexes[1].split(','); //pilotx=["pilotID+u+upgrade1ID+u+upgrade2ID","pilotID",....];
@@ -741,9 +736,12 @@ async function executeFunctions(){ //on crée une fonction asynchrone pour que t
     
     for(k=0; k<pilotx.length; k++){
             await displayPilot(k);
-         
-        
         }
+    
+    // On supprime seulement les blocs de pilotes inutilisés, APRÈS l'affichage
+    for (k=pilotx.length ; k<9 ; k++ ){ //on va supprimer les éléments des pilotes qui n'ont pas été sélectionnés
+        removeElementsByClass(k);
+    }
     addBaseAndDialsToPrint();
     
     }
@@ -769,10 +767,8 @@ async function executeFunctions(){ //on crée une fonction asynchrone pour que t
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////////
     
-        executeFunctions(); // on execute la fonction ultime!!!!!!!!!
-        for (k=indexes.length-1 ; k<9 ; k++ ){ //on va supprimer les éléments des pilotes qui n'ont pas été sélectionnés
-            removeElementsByClass(k);
-        }
+        await executeFunctions(); // on execute la fonction ultime!!!!!!!!!
+        
         
         
     } catch (error) {
@@ -797,7 +793,7 @@ const printform = document.getElementById('printform');
 function addBaseAndDialsToPrint() {
     
     console.log('function addBaseAndDialsToPrint');
-    for (i=1 ; i<indexes.length-1 ; i++) {
+    for (i=0 ; i<pilotx.length ; i++) {
         let divInput = document.createElement('div');
         let baseInput = document.createElement('input');
         baseInput.setAttribute('id','baseInput'+i);
@@ -813,7 +809,7 @@ function addBaseAndDialsToPrint() {
     }
 
 
-    for (i=1 ; i<indexes.length-1 ; i++) {
+    for (i=0 ; i<pilotx.length ; i++) {
         let divInput = document.createElement('div');
         let dialInput = document.createElement('input');
         dialInput.setAttribute('id','dialInput'+i);
@@ -855,7 +851,7 @@ printBtn.addEventListener('click', () => {
         elementsToPrintArray[1]=true;
     }else{elementsToPrintArray[1]=false;}
     
-    for (i=2 ; i<indexes.length-1 ; i++){
+    for (i=0 ; i<pilotx.length ; i++){
         const base = document.getElementById('baseInput'+i);
         if (base.checked) {
             elementsToPrintArray[2][i-1].push(base.value) //the value of the checkbox is equal to the ID of the pilot. Objective, elementsToPrintArray[3] will be : [[shipId1,"large"],[shipId2,"small"],[shipId3,"medium"],[],[],[],[],[]]
@@ -903,8 +899,8 @@ function addHTMLandCSSforDialsAndBases() {
     const upgradeContainer = document.getElementById('upgrade-container');
     upgradeContainer.innerHTML = ""; //we re-initialize this div in case you click several time on print. (without this it's going to write again the upgrades descriptions.
     if (elementsToPrintArray[1]===true){
-        for (j=1 ; j<indexes.length-1 ; j++){
-            if(indexes[j].length > 2){ //if the length is >2, it means that there's at least 1 upgrade equipped (pilotID + u + upgradeID = min length 3)
+        for (j=0 ; j<pilotx.length; j++){
+            if(pilotx[j].length > 2){ //if the length is >2, it means that there's at least 1 upgrade equipped (pilotID + u + upgradeID = min length 3)
                 newpilot = document.createElement('div');
                 newpilot.setAttribute('class','pilot');
                 newpilot.innerHTML = "<font size='13'>"+pilots[pilotdata[j][0]]['name_'+language]+"</font><br>";
