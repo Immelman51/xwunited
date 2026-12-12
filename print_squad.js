@@ -143,7 +143,7 @@ async function testListValidity() {
     //Test if the pilots talent slots exceed the skill of the pilot (TAL)
     let totalcostvalue = 0;
     let logisticTotalValue = 0;
-    for (k=1;k<pilotx.length;k++){
+    for (k=0;k<pilotx.length;k++){
         let talentTotalValue = 0;
         getPilotData(k);
         //Test if the cost of all ships exceed 30, the limit for a squad
@@ -737,7 +737,7 @@ async function executeFunctions(){ //on crée une fonction asynchrone pour que t
     language = indexes[indexes.length - 1]; //the language is the last element of indexes array
     await displayLeader();
     
-    for(k=1; k<indexes.length-1; k++){
+    for(k=0; k<pilotx.length; k++){
             await displayPilot(k);
          
         
