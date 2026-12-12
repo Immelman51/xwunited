@@ -668,10 +668,10 @@ async function displayRemote(x) {
 
 
     remoteSkill.textContent = remotes[rid]['skill'];
-    remoteAbility.textContent = remotes[rid]['ability_'+language];
+    remoteAbility.innerHTML = remotes[rid]['ability_'+language];
     remoteCost.textContent = remotes[rid]['points'] + '*' + rqty;
     remoteName.textContent = remotes[rid]['name_'+language];
-    remoteChassis.textContent = chassis[remotes[rid]['chassis']]['effect1_'+language];
+    remoteChassis.innerHTML = chassis[remotes[rid]['chassis']]['effect1_'+language];
     
     for(j=0; j<remotes[rid]['charge'][0];j++){ //remote charges : We are going to display as many charge pictures as needed
         
@@ -712,12 +712,25 @@ async function displayRemote(x) {
             break;
         }
     
-    //Agility
-    remoteStat.innerHTML = remoteStat.innerHTML + '<div><span class="agility">' + remotes[rid]["agility"] + '</span> <img src="img/agility.png" class="logo"/></div>' ;
-    
-
-    //Hull
-    remoteStat.innerHTML = remoteStat.innerHTML + '<div><span class="hull">' + remotes[rid]["hull"] + '</span> <img src="img/hull.png" class="logo"/></div>' ;
+    //remote stats
+    for (j=0;j<remotes[rid]["stats"].length;j++){
+        switch(remotes[rid]["stats"][j][0]){
+                case "At" :
+                remoteStat.innerHTML += '<div><span class="attack">' + remotes[rid]["stats"][j][1] + '</span> <img src="img/attackF.png" class="logo"/></div>' ;
+                break;
+                case "Ag" :
+                remoteStat.innerHTML += '<div><span class="agility">' + remotes[rid]["stats"][j][1] + '</span> <img src="img/agility.png" class="logo"/></div>' ;
+                break;
+                case "Hu" :
+                remoteStat.innerHTML += '<div><span class="hull">' + remotes[rid]["stats"][j][1] + '</span> <img src="img/hull.png" class="logo"/></div>' ;
+                break;
+                case "Sh" :
+                remoteStat.innerHTML += '<div><span class="shield">' + remotes[rid]["stats"][j][1] + '</span> <img src="img/shield.png" class="logo"/></div>' ;
+                break;
+                default :
+                break;
+        }
+    }
     
 }
 
@@ -740,10 +753,10 @@ async function executeFunctions(){ //on crée une fonction asynchrone pour que t
     }
     // On supprime seulement les blocs de pilotes inutilisés, APRÈS l'affichage
     for (k=pilotx.length ; k<8 ; k++ ){ //on va supprimer les éléments des pilotes qui n'ont pas été sélectionnés
-        removeElementsByClass(k);
+       await removeElementsByClass(k);
     }
-    for (k=remotex.length; k<8 ; k++) {
-        removeElementsByClass('r'+k);
+    for (k=remotex.length/2; k<8 ; k++) {
+       await removeElementsByClass('r'+k);
     }
     addBaseAndDialsToPrint();
     
