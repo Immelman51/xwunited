@@ -177,6 +177,7 @@ async function testListValidity() {
         const rqty = remotex[k+1];
         totalcostvalue += remotes[rid]["points"] * rqty ;
         logisticTotalValue = logisticTotalValue + remotes[rid]["logistic"] * rqty ;
+        k++;
 
     }
     
@@ -656,6 +657,7 @@ async function displayRemote(x) {
     const remoteAbility = document.getElementById('abilityr'+(x));
     const remoteChassis = document.getElementById('chassis_r'+x);
     
+    
     getRemoteData(x);
     const rid = remotedata[x][0]; //We store the PilotID we got from indexes and stored into pilotdata thanks with pilotdata()
     const rqty = remotedata[x][1];
@@ -748,7 +750,7 @@ async function executeFunctions(){ //on crée une fonction asynchrone pour que t
     for(k=0; k<pilotx.length; k++){
             await displayPilot(k);
         }
-    for(k=0; k<remotex.length; k++){
+    for(k=0; k<remotex.length/2; k++){
         await displayRemote(k);
     }
     // On supprime seulement les blocs de pilotes inutilisés, APRÈS l'affichage
