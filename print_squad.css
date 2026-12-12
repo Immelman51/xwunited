@@ -154,6 +154,16 @@ span {
     margin: auto;
     
  }
+
+.costr{
+    grid-area: 1 / 7 / 2 / 9;
+    font-size: larger;
+    font-weight: bolder;
+    color: rgb(12, 85, 73);
+    text-align: center;
+    margin: auto;
+}
+
  .stat{
     grid-area: 2 / 1 / 7 / 3;
     display:flex;
@@ -202,10 +212,17 @@ span {
     background-color: rgba(255, 255, 255, 0.5);
     border: 1px solid black;
     font-size: small;
+}
 
-
-
-
+.abilityr{
+    grid-area: 3 / 3 / 4 / 9;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid black;
+    font-size: small;
 }
 .actions{
     grid-area: 2 / 7 / 7 / 9;

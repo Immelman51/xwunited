@@ -49,10 +49,10 @@ function buildLeaderTable() {
   const nbrOfLeaderCharges = leaders[lID]['charge'][0];
   let chargeImgPath = null;
   switch (leaders[lID]['charge'][1]) {
-    case 'Red':
+    case 'red':
       chargeImgPath = 'img/chargestatRed.png';
       break;
-    case 'Yellow':
+    case 'yellow':
       chargeImgPath = 'img/chargestat.png';
       break;
     case '0':
@@ -438,7 +438,7 @@ function estimerHauteurTexte(html, largeurCm, taillePt) {
  * libre est réduite d'autant. Les upgrades qui ne tiennent pas dans la zone
  * centrale partent dans les lignes du bas (3 par ligne).
  */
-function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells) {
+function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells, largeurCm = 16) {
   const upgradesValides = upgradeCells.filter(Boolean);
   const BLOC = HAUTEUR_ZONE_CENTRALE() / 2;
   const MARGE_TEXTE = 0.05; // cm, au-dessus et en dessous de chaque texte
@@ -448,7 +448,7 @@ function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells) {
   /** Bloc de hauteur fixe BLOC (s'agrandit si le texte est plus long). */
   const blocFixe = (contenu, hauteurTexteEstimee) => {
     hauteurUtilisee += Math.max(BLOC, hauteurTexteEstimee + 2 * MARGE_TEXTE);
-    return celluleLargeurFixe(contenu, 16, BLOC);
+    return celluleLargeurFixe(contenu, largeurCm, BLOC);
   };
 
   if (texteNonVide(abilityHtml)) {
@@ -460,7 +460,7 @@ function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells) {
           alignment: 'center',
           margin: [cm(0.1), cm(MARGE_TEXTE), cm(0.1), cm(MARGE_TEXTE)], // évite que le texte touche les bordures
         },
-        estimerHauteurTexte(abilityHtml, 15.8, 8)
+        estimerHauteurTexte(abilityHtml, largeurCm - 0.2, 8)
       )
     );
   }
@@ -472,7 +472,7 @@ function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells) {
     margin: [cm(0.1), cm(MARGE_TEXTE), cm(0.1), cm(MARGE_TEXTE)],
   });
   if (texteNonVide(chassisTexts.chs1)) {
-    blocs.push(blocFixe(chassisItem(chassisTexts.chs1), estimerHauteurTexte(chassisTexts.chs1, 15.8, 8)));
+    blocs.push(blocFixe(chassisItem(chassisTexts.chs1), estimerHauteurTexte(chassisTexts.chs1, largeurCm - 0.2, 8)));
   } else if (texteNonVide(chassisTexts.chs2) || texteNonVide(chassisTexts.chs3)) {
     blocs.push(
       blocFixe(
@@ -629,10 +629,7 @@ function buildPilotTable(x) {
     image: 'img/forcestat.png',
     width: cm(MEP.ICONE_CHARGE_FORCE),
   }));
-  const pilotChargeIcons = Array.from({ length: pilots[pid]['charge'][0] }, () => ({
-    image: 'img/chargestat.png',
-    width: cm(MEP.ICONE_CHARGE_FORCE),
-  }));
+  const pilotChargeIcons = buildChargeIcons(pilots[pid]['charge']);
   let pilotChargeEvolutionIcon = null;
   if (pilots[pid]['charge'][1] === '+') pilotChargeEvolutionIcon = { image: 'img/chargeplus.png', width: cm(0.3) };
   if (pilots[pid]['charge'][1] === '-') pilotChargeEvolutionIcon = { image: 'img/chargeminus.png', width: cm(0.3) };
@@ -651,7 +648,6 @@ function buildPilotTable(x) {
       },
       { text: '', width: '*' },
       ...pilotChargeIcons,
-      ...(pilotChargeEvolutionIcon ? [pilotChargeEvolutionIcon] : []),
       ...pilotForceIcons,
     ],
     verticalAlignment: 'center',
@@ -727,6 +723,125 @@ function buildPilotTable(x) {
   };
 }
 
+// =====================================================================
+// REMOTES — à coller dans print_squad_pdfmake.js, juste APRÈS la fonction
+// buildPilotTable(x) (et avant la section "8. LISTE DES UPGRADES").
+// =====================================================================
+
+/**
+ * Nombre de remotes de l'escadron.
+ * remotex = ["id", "qté", "id", "qté", ...] ; vaut [""] ou [] quand le hash
+ * ne contient aucun remote (dans ce cas il y a 0 remote, pas 0,5 !).
+ */
+function nbRemotes() {
+  return remotex.length >= 2 ? Math.floor(remotex.length / 2) : 0;
+}
+
+/**
+ * Icônes de charge (jaune ou rouge) suivies de l'icône + / - si la charge
+ * évolue. `charge` = [nombre, couleur, évolution], comme dans les JSON
+ * (pilots.json, upgrades.json, remotes.json).
+ */
+function buildChargeIcons(charge) {
+  if (!charge) return [];
+  const nb = Number(charge[0]) || 0;
+  const chemin =
+    charge[1] === 'red' ? 'img/chargestatRed.png' : charge[1] === 'yellow' ? 'img/chargestat.png' : null;
+  if (nb === 0 || !chemin) return [];
+
+  const icones = Array.from({ length: nb }, () => ({ image: chemin, width: cm(MEP.ICONE_CHARGE_FORCE) }));
+  if (charge[2] === '+') icones.push({ image: 'img/chargeplus.png', width: cm(0.3) });
+  if (charge[2] === '-') icones.push({ image: 'img/chargeminus.png', width: cm(0.3) });
+  return icones;
+}
+
+/** Code de stat dans remotes.json -> icône + style (mêmes images que displayRemote). */
+const STATS_REMOTE = {
+  At: { chemin: 'img/attackF.png', style: 'attackText' },
+  Ag: { chemin: 'img/agility.png', style: 'agilityText' },
+  Hu: { chemin: 'img/hull.png', style: 'hullText' },
+  Sh: { chemin: 'img/shield.png', style: 'shieldText' },
+};
+
+/** Liste des stats d'un remote, au format attendu par buildSingleStatCell(). */
+function buildRemoteStatsList(rid) {
+  return (remotes[rid]['stats'] || [])
+    .filter(([code]) => STATS_REMOTE[code])
+    .map(([code, valeur]) => ({ valeur, ...STATS_REMOTE[code] }));
+}
+
+/**
+ * Tableau PDF d'un remote (même grille de 18 colonnes que les pilotes, donc
+ * même largeur et mêmes bordures).
+ *   ligne 1 : initiative | nom + charges (16 col.) | coût x quantité
+ *   ligne 2 : colonne de stats | zone centrale (17 col.) : capacité puis chassis
+ * Pas de faction, pas d'actions, pas d'upgrades : la zone centrale occupe
+ * donc toute la largeur restante (18cm).
+ */
+function buildRemoteTable(x) {
+  getRemoteData(x);
+  const rid = remotedata[x][0];
+  const rqty = remotedata[x][1];
+  const remote = remotes[rid];
+
+  // Texte de chassis : un remote n'a qu'un seul effet (effect1), comme dans displayRemote()
+  const chassisRemote = chassis[remote['chassis']];
+  const chassisTexts = {
+    chs1: chassisRemote ? chassisRemote['effect1_' + language] || '' : '',
+    chs2: '',
+    chs3: '',
+  };
+
+  const nomEtCharges = {
+    columns: [
+      { text: remote['name_' + language], style: 'pilotName', width: 'auto' },
+      { text: '', width: '*' },
+      ...buildChargeIcons(remote['charge']),
+    ],
+    verticalAlignment: 'center',
+  };
+
+  // Colonne de stats (1cm), MEP.NB_CASES cases empilées
+  const statsList = buildRemoteStatsList(rid);
+  const sansBordure = { haut: false, bas: false, gauche: false, droite: false }; // bordures dessinées par LAYOUT_BORDURE_PILOTE
+  const indicesCases = Array.from({ length: MEP.NB_CASES }, (_, i) => i);
+  const statBlock = celluleEmpileeLargeurFixe(
+    indicesCases.map((i) => buildSingleStatCell(statsList[i])),
+    1,
+    MEP.CASE_STAT,
+    sansBordure
+  );
+
+  // Zone centrale sur 18cm (colonnes 1 à 17 : 16 x 1cm + 2cm), sans upgrades
+  const { blocsCentraux } = buildZoneCentrale(remote['ability_' + language], chassisTexts, [], 18);
+
+  const widths = [...Array(17).fill(cm(1)), cm(2)];
+  const body = [
+    [
+      { text: String(remote['skill'] ?? ''), alignment: 'center', verticalAlignment: 'center', style: 'pskill' },
+      { ...nomEtCharges, colSpan: 16 },
+      ...Array(15).fill({}),
+      { text: `${remote['points']}×${rqty}`, alignment: 'center', verticalAlignment: 'center', style: 'cost' },
+    ],
+    [
+      statBlock,
+      blocsCentraux.length > 0 ? { stack: blocsCentraux, colSpan: 17 } : { text: '', colSpan: 17 },
+      ...Array(16).fill({}),
+    ],
+  ];
+
+  return {
+    stack: [
+      {
+        table: { widths, heights: [cm(MEP.ENTETE), cm(HAUTEUR_ZONE_CENTRALE())], body },
+        layout: LAYOUT_BORDURE_PILOTE,
+      },
+    ],
+    unbreakable: true,
+    margin: [0, 0, 0, cm(MEP.ESPACE_TABLES)],
+  };
+}
+
 // ---------------------------------------------------------------------
 // 8. LISTE DES UPGRADES ET LEUR EFFET (page supplémentaire après l'escadron)
 // ---------------------------------------------------------------------
@@ -740,7 +855,7 @@ function buildPilotTable(x) {
 function buildUpgradeDescriptionsContent() {
   const blocs = [];
 
-  for (let j = 1; j < indexes.length - 1; j++) {
+    for (let j = 0; j < pilotx.length; j++){
     const pid = pilotdata[j][0];
     const lignesUpgrades = [];
 
@@ -871,10 +986,13 @@ async function buildFullDocDefinitionFromApp() {
   lID = indexes[0];
   testListValidity();
 
-  const content = [buildLeaderTable()];
-  for (let k = 1; k < indexes.length - 1; k++) {
-    content.push(buildPilotTable(k));
-  }
+    const content = [buildLeaderTable()];
+    for (let k = 0; k < pilotx.length; k++) {
+      content.push(buildPilotTable(k));
+    }
+    for (let k = 0; k < nbRemotes(); k++) {
+      content.push(buildRemoteTable(k));
+    }
 
   // Page(s) "liste des upgrades" : uniquement si la case correspondante est
   // cochée dans la popup d'impression (elementsToPrintArray[1], variable

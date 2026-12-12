@@ -115,7 +115,7 @@ async function getIndexesFromHash() { // Function to get the indexes from the UR
     
 
     pilotx = indexes[1].split(','); //pilotx=["pilotID+u+upgrade1ID+u+upgrade2ID","pilotID",....];
-    remotex = indexes [2].split('r');
+    remotex = indexes[2] ? indexes[2].split('r') : [];
     indexes; // The array 'indexes' contains ! ["leaderID","pilotID+u+upgrade1ID+u+upgrade2ID,pilotID"....,"remote1ID+r+remote1Qty+...";language]
 }
 
@@ -872,8 +872,8 @@ printBtn.addEventListener('click', () => {
     for (i=0 ; i<pilotx.length ; i++){
         const base = document.getElementById('baseInput'+i);
         if (base.checked) {
-            elementsToPrintArray[2][i-1].push(base.value) //the value of the checkbox is equal to the ID of the pilot. Objective, elementsToPrintArray[3] will be : [[shipId1,"large"],[shipId2,"small"],[shipId3,"medium"],[],[],[],[],[]]
-            elementsToPrintArray[2][i-1].push(ships[pilots[pilotdata[i][0]]['shipId']]['base'])
+            elementsToPrintArray[2][i].push(base.value) //the value of the checkbox is equal to the ID of the pilot. Objective, elementsToPrintArray[3] will be : [[shipId1,"large"],[shipId2,"small"],[shipId3,"medium"],[],[],[],[],[]]
+            elementsToPrintArray[2][i].push(ships[pilots[pilotdata[i][0]]['shipId']]['base'])
         }
         
         
