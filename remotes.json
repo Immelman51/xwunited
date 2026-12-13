@@ -2,7 +2,7 @@
 {
     "name_FRA": "Sup.log. : Cache Rebelle",
     "name_ENG": "Log.sup. : Rebel Cache",
-    "id": 1,
+    "id": 0,
     "max_per_squad": 8,
     "factions": ["Rebel_Alliance","Partisans","Phoenix_Cell"],
     "modify": true,
@@ -21,7 +21,7 @@
 {
     "name_FRA": "Sup.log. : Sonde Impériale",
     "name_ENG": "Log.sup. : Imperial Probe",
-    "id": 2,
+    "id": 1,
     "max_per_squad": 8,
     "factions": ["Imperial_Academy","Imperial_Elite_Squadrons","ISB"],
     "modify": true,
@@ -40,7 +40,7 @@
 {
     "name_FRA": "Sup.log. : Butin Dérobé",
     "name_ENG": "Log.sup. : Stolen Cargo",
-    "id": 3,
+    "id": 2,
     "max_per_squad": 8,
     "factions": ["Bounty_Hunters_Guild","Hutt_Cartel","Pirates_and_Smugglers"],
     "modify": true,
@@ -59,7 +59,7 @@
 {
     "name_FRA": "Sup.log. : Balise de détection",
     "name_ENG": "Log.sup. : Sensor Buoy Suite",
-    "id": 4,
+    "id": 3,
     "max_per_squad": 8,
     "factions": ["First_Order_Vanguard","First_Order_Specialists","Imperial_Remnants"],
     "modify": true,
@@ -78,7 +78,7 @@
 {
     "name_FRA": "Sup.log. : Relais de communication",
     "name_ENG": "Log.sup. : Comms Relay",
-    "id": 5,
+    "id": 4,
     "max_per_squad": 8,
     "factions": ["Jedi_Order","Clone_Army","Naboo_Defense_Force"],
     "ship": "Logistic Supply",
@@ -98,7 +98,7 @@
 {
     "name_FRA": "Sup.log. : Leurre",
     "name_ENG": "Log.sup. : Decoy",
-    "id": 6,
+    "id": 5,
     "max_per_squad": 8,
     "factions": ["New_Republic_Patrol","Colossus","Heroes_of_the_Resistance"],
     "modify": true,
@@ -117,7 +117,7 @@
 {
     "name_FRA": "Sup.log. : Cellule énergétique",
     "name_ENG": "Log.sup. : Energy Cell",
-    "id": 7,
+    "id": 6,
     "max_per_squad": 8,
     "factions": ["Trade_Federation","Separatist_Government","Agents_of_Chaos"],
     "modify": true,
@@ -136,7 +136,7 @@
 {
     "name_FRA": "Sup.log. : Réserve de Beskar",
     "name_ENG": "Log.sup. : Beskar Supply",
-    "id": 8,
+    "id": 7,
     "max_per_squad": 8,
     "factions": ["Mandalorian_Clans"],
     "modify": true,
@@ -155,7 +155,7 @@
 {
     "name_FRA": "Sup.log. : Cargaison d'épices",
     "name_ENG": "Log.sup. : Spice Cargo",
-    "id": 9,
+    "id": 8,
     "max_per_squad": 8,
     "factions": ["Crime_Syndicates"],
     "modify": true,
@@ -174,7 +174,7 @@
 {
     "name_FRA": "Sup.log. : Cargaison d'armes",
     "name_ENG": "Log.sup. : Weapon Cargo",
-    "id": 10,
+    "id": 9,
     "max_per_squad": 8,
     "factions": ["Crime_Syndicates"],
     "modify": true,
@@ -193,7 +193,7 @@
 {
     "name_FRA": "Sup.log. : Coffre de crédits",
     "name_ENG": "Log.sup. : Credits Safe",
-    "id": 11,
+    "id": 10,
     "max_per_squad": 8,
     "factions": ["Black_Sun"],
     "modify": true,
