@@ -74,7 +74,10 @@ function buildLeaderTable() {
     ],
     verticalAlignment: 'center',
   };
-
+    
+    const abilityLeaderHtml = leaders[lID]['leaderability_' + language];
+    const mVLeader = cm(margeCentrageVertical(MEP.LEADER_LIGNE, estimerHauteurTexte(abilityLeaderHtml, 17.8, 8)));
+ 
   const widths = [...Array(17).fill(cm(1)), cm(2)];
 
   return {
@@ -92,12 +95,12 @@ function buildLeaderTable() {
         [
           {
             ...celluleLargeurFixe(
-              {
-                text: parseHtmlToPdfmakeText(leaders[lID]['leaderability_' + language]),
-                style: 'competenceText',
-                alignment: 'left',
-                verticalAlignment: 'center',
-              },
+                                  {
+                                    text: parseHtmlToPdfmakeText(abilityLeaderHtml),
+                                    style: 'competenceText',
+                                    alignment: 'center',
+                                    margin: [cm(0.1), mVLeader, cm(0.1), mVLeader],
+                                  },
               18,
               MEP.LEADER_LIGNE
             ),
@@ -438,6 +441,11 @@ function estimerHauteurTexte(html, largeurCm, taillePt) {
  * libre est réduite d'autant. Les upgrades qui ne tiennent pas dans la zone
  * centrale partent dans les lignes du bas (3 par ligne).
  */
+/** Marge (cm) à mettre en haut ET en bas d'un texte pour le centrer verticalement dans un bloc. */
+function margeCentrageVertical(hauteurBlocCm, hauteurTexteCm, mini = 0.05) {
+  return Math.max(mini, (hauteurBlocCm - hauteurTexteCm) / 2);
+}
+
 function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells, largeurCm = 16) {
   const upgradesValides = upgradeCells.filter(Boolean);
   const BLOC = HAUTEUR_ZONE_CENTRALE() / 2;
@@ -451,19 +459,21 @@ function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells, largeurCm = 
     return celluleLargeurFixe(contenu, largeurCm, BLOC);
   };
 
-  if (texteNonVide(abilityHtml)) {
-    blocs.push(
-      blocFixe(
-        {
-          text: parseHtmlToPdfmakeText(abilityHtml),
-          style: 'abilityDescription',
-          alignment: 'center',
-          margin: [cm(0.1), cm(MARGE_TEXTE), cm(0.1), cm(MARGE_TEXTE)], // évite que le texte touche les bordures
-        },
-        estimerHauteurTexte(abilityHtml, largeurCm - 0.2, 8)
-      )
-    );
-  }
+    if (texteNonVide(abilityHtml)) {
+      const hTexte = estimerHauteurTexte(abilityHtml, largeurCm - 0.2, 8);
+      const mV = cm(margeCentrageVertical(BLOC, hTexte, MARGE_TEXTE));
+      blocs.push(
+        blocFixe(
+          {
+            text: parseHtmlToPdfmakeText(abilityHtml),
+            style: 'abilityDescription',
+            alignment: 'center',
+            margin: [cm(0.1), mV, cm(0.1), mV],
+          },
+          hTexte
+        )
+      );
+    }
 
   const chassisItem = (texte) => ({
     text: parseHtmlToPdfmakeText(texte),
