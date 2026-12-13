@@ -535,8 +535,8 @@ const LAYOUT_BORDURE_EXTERIEURE = {
  *  - lignes verticales i=1 et i=17 : droite des stats, gauche des actions
  */
 const LAYOUT_BORDURE_PILOTE = {
-  hLineWidth: (i, node) => (i === 0 || i === 1 || i === 2 || i === node.table.body.length ? 1 : 0),
-  vLineWidth: (i, node) => (i === 0 || i === 1 || i === 17 || i === node.table.widths.length ? 1 : 0),
+    hLineWidth: (i, node) => (i === 0 || i === 1 || i === node.table.body.length ? 1 : 0),
+    vLineWidth: (i, node) => (i === 0 || i === 1 || i === 17 || i === node.table.widths.length ? 1 : 0),
   hLineColor: () => 'black',
   vLineColor: () => 'black',
   paddingLeft: () => 0,
@@ -697,16 +697,18 @@ function buildPilotTable(x) {
 
   const heights = [cm(MEP.ENTETE), cm(HAUTEUR_ZONE_CENTRALE())];
 
-  for (let i = 0; i < upgradesBas.length; i += 3) {
-    body.push([
-      {
-        ...ligneUpgrades(upgradesBas.slice(i, i + 3), [6, 6, 7], MEP.LIGNE_UPGRADE),
-        colSpan: 18,
-      },
-      ...Array(17).fill({}),
-    ]);
-    heights.push(cm(MEP.LIGNE_UPGRADE));
-  }
+    for (let i = 0; i < upgradesBas.length; i += 3) {
+      const ligne = ligneUpgrades(upgradesBas.slice(i, i + 3), [6, 6, 7], MEP.LIGNE_UPGRADE);
+      body.push([
+        {
+          // 1re ligne d'upgrades : on y ajoute les traits sous les boîtes stats et actions
+          stack: i === 0 ? [traitsSousBoitesStatsActions(), ligne] : [ligne],
+          colSpan: 18,
+        },
+        ...Array(17).fill({}),
+      ]);
+      heights.push(cm(MEP.LIGNE_UPGRADE));
+    }
 
   // `unbreakable` : pdfmake n'a pas le droit de couper ce bloc entre deux
   // pages ; s'il ne tient pas dans la place restante, il passe en entier
@@ -773,7 +775,7 @@ function buildRemoteStatsList(rid) {
 /**
  * Tableau PDF d'un remote (même grille de 18 colonnes que les pilotes, donc
  * même largeur et mêmes bordures).
- *   ligne 1 : initiative | nom + charges (16 col.) | coût x quantité
+ *   ligne 1 : (vide) | initiative | nom + charges (15 col.) | coût x quantité
  *   ligne 2 : colonne de stats | zone centrale (17 col.) : capacité puis chassis
  * Pas de faction, pas d'actions, pas d'upgrades : la zone centrale occupe
  * donc toute la largeur restante (18cm).
@@ -818,9 +820,10 @@ function buildRemoteTable(x) {
   const widths = [...Array(17).fill(cm(1)), cm(2)];
   const body = [
     [
+      { text: '' }, // colonne 0 vide : là où les pilotes ont l'icône de faction
       { text: String(remote['skill'] ?? ''), alignment: 'center', verticalAlignment: 'center', style: 'pskill' },
-      { ...nomEtCharges, colSpan: 16 },
-      ...Array(15).fill({}),
+      { ...nomEtCharges, colSpan: 15 },
+      ...Array(14).fill({}),
       { text: `${remote['points']}×${rqty}`, alignment: 'center', verticalAlignment: 'center', style: 'cost' },
     ],
     [
@@ -841,6 +844,24 @@ function buildRemoteTable(x) {
     margin: [0, 0, 0, cm(MEP.ESPACE_TABLES)],
   };
 }
+
+/**
+ * Deux traits horizontaux, uniquement sous la boîte stats (colonne 0) et sous
+ * la boîte actions (dernière colonne). À placer tout en haut de la 1re ligne
+ * d'upgrades du bas, dans buildPilotTable (voir les explications).
+ * Les +2 / +1.5 / +3 compensent l'épaisseur des traits verticaux que pdfmake
+ * ajoute à la largeur du tableau ; si un trait dépasse ou s'arrête d'un
+ * poil, ajuste ces petites valeurs.
+ */
+function traitsSousBoitesStatsActions() {
+  return {
+    canvas: [
+      { type: 'line', x1: 0, y1: 0, x2: cm(1) + 2, y2: 0, lineWidth: 1, lineColor: 'black' },
+      { type: 'line', x1: cm(17) + 1.5, y1: 0, x2: cm(19) + 3, y2: 0, lineWidth: 1, lineColor: 'black' },
+    ],
+  };
+}
+
 
 // ---------------------------------------------------------------------
 // 8. LISTE DES UPGRADES ET LEUR EFFET (page supplémentaire après l'escadron)
