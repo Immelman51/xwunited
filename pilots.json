@@ -13967,7 +13967,7 @@
                 "Talent-piloting"
             ]
         },
-        {
+        /*{ //no more logistic supply ships. they are now remotes.
             "name_FRA": "Cache Rebelle",
             "name_ENG": "Rebel Cache",
             "id": 610,
@@ -14524,10 +14524,11 @@
                 ["add_logistic_points",5]
             ]
         },
+        */
         {
             "name_FRA": "KRONOS-327",
             "name_ENG": "KRONOS-327",
-            "id": 635,
+            "id": 610,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "G9 Rigger Freighter",
@@ -14554,7 +14555,7 @@
         {
             "name_FRA": "Ziro Desilijic Tiure",
             "name_ENG": "Ziro Desilijic Tiure",
-            "id": 636,
+            "id": 611,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "G9 Rigger Freighter",
@@ -14576,7 +14577,7 @@
         {
             "name_FRA": "4-A7",
             "name_ENG": "4-A7",
-            "id": 637,
+            "id": 612,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "G9 Rigger Freighter",
@@ -14602,7 +14603,7 @@
         {
             "name_FRA": "Darts D'Nar",
             "name_ENG": "Darts D'Nar",
-            "id": 638,
+            "id": 613,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14623,7 +14624,7 @@
         {
             "name_FRA": "Agruss",
             "name_ENG": "Agruss",
-            "id": 639,
+            "id": 614,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14644,7 +14645,7 @@
         {
             "name_FRA": "Savage Opress",
             "name_ENG": "Savage Opress",
-            "id": 640,
+            "id": 615,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14666,7 +14667,7 @@
          {
             "name_FRA": "Raney",
             "name_ENG": "Raney",
-            "id": 641,
+            "id": 616,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14687,7 +14688,7 @@
          {
             "name_FRA": "Esclavagiste Zyggerien",
             "name_ENG": "Zyggerian Slaver",
-            "id": 642,
+            "id": 617,
             "max_per_squad": 8,
             "faction": "Agents_of_Chaos",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14708,7 +14709,7 @@
         {
             "name_FRA": "Anakin Skywalker",
             "name_ENG": "Anakin Skywalker",
-            "id": 643,
+            "id": 618,
             "max_per_squad": 1,
             "faction": "Jedi_Order",
             "ship": "G9 Rigger Freighter",
@@ -14735,7 +14736,7 @@
         {
             "name_FRA": "Ahsoka Tano",
             "name_ENG": "Ahsoka Tano",
-            "id": 644,
+            "id": 619,
             "max_per_squad": 1,
             "faction": "Jedi_Order",
             "ship": "G9 Rigger Freighter",
@@ -14758,7 +14759,7 @@
         {
             "name_FRA": "Beezer Fortuna",
             "name_ENG": "Beezer Fortuna",
-            "id": 645,
+            "id": 620,
             "max_per_squad": 8,
             "faction": "Partisans",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14780,7 +14781,7 @@
         {
             "name_FRA": "Arane Oreida",
             "name_ENG": "Arane Oreida",
-            "id": 646,
+            "id": 621,
             "max_per_squad": 8,
             "faction": "Partisans",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14801,7 +14802,7 @@
         {
             "name_FRA": "Eeth Koth",
             "name_ENG": "Eeth Koth",
-            "id": 647,
+            "id": 622,
             "max_per_squad":1,
             "modify": false,
             "faction": "Jedi_Order",
@@ -14819,10 +14820,11 @@
                 "Force-Base",
                 "Talent-shooting"   
             ]
-        },{
+        },
+        {
             "name_FRA": "Depa Billaba",
             "name_ENG": "Depa Billaba",
-            "id": 648,
+            "id": 623,
             "max_per_squad":1,
             "modify": false,
             "faction": "Jedi_Order",
@@ -14840,10 +14842,11 @@
                 "Force-base",
                 "Talent-piloting"   
             ]
-        },{
+        },
+        {
             "name_FRA": "Saesee Tiin",
             "name_ENG": "Saesee Tiin",
-            "id": 649,
+            "id": 624,
             "max_per_squad":1,
             "modify": false,
             "faction": "Jedi_Order",
@@ -14861,10 +14864,11 @@
                 "Force-base",
                 "Talent-leadership"   
             ]
-        },{
+        },
+        {
             "name_FRA": "Rana",
             "name_ENG": "Rana",
-            "id": 650,
+            "id": 625,
             "max_per_squad":1,
             "modify": false,
             "faction": "Jedi_Order",
