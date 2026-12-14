@@ -396,6 +396,16 @@ function texteNonVide(html) {
   return typeof html === 'string' && html.trim() !== '';
 }
 
+/**
+ * Variante alignée à gauche d'une case d'upgrade (lignes du bas) : on retire
+ * l'espaceur de gauche, le groupe (icône, nom, charges) démarre donc au début
+ * de la case, avec un petit retrait de 0,15cm.
+ */
+function alignerUpgradeAGauche(cellule) {
+  if (!cellule || !cellule.columns) return cellule;
+  return { ...cellule, columns: cellule.columns.slice(1), margin: [cm(0.15), 0, 0, 0] };
+}
+
 /** Une ligne de 3 upgrades, largeurs en cm (total = largeur de la zone). */
 function ligneUpgrades(cellules, largeursCm, hauteurCm) {
   const emptyCell = () => ({ text: '' });
@@ -436,7 +446,7 @@ function estimerHauteurTexte(html, largeurCm, taillePt) {
  * Les blocs sont empilés depuis le haut, sans bloc vide intercalé :
  *   1. la compétence, si elle n'est pas vide                (1 BLOC)
  *   2. le(s) texte(s) de chassis, s'il y en a               (1 BLOC)
- *   3. chaque BLOC resté libre reçoit des lignes de 3 upgrades
+ *   3. chaque BLOC resté libre reçoit des lignes de 2 upgrades (max)
  * Un texte trop long pour son BLOC l'agrandit (hauteur estimée), et la place
  * libre est réduite d'autant. Les upgrades qui ne tiennent pas dans la zone
  * centrale partent dans les lignes du bas (3 par ligne).
@@ -504,12 +514,14 @@ function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells, largeurCm = 
   // Place restante dans la zone centrale -> lignes d'upgrades
   const placeLibre = HAUTEUR_ZONE_CENTRALE() - hauteurUtilisee;
   const nbLignesPossibles = Math.max(0, Math.floor(placeLibre / MEP.LIGNE_UPGRADE + 1e-6));
-  const nbLignesHaut = Math.min(nbLignesPossibles, Math.ceil(upgradesValides.length / 3));
+  const PAR_LIGNE_HAUT = 2; // 2 upgrades maximum par ligne dans la zone centrale
+  const nbLignesHaut = Math.min(nbLignesPossibles, Math.ceil(upgradesValides.length / PAR_LIGNE_HAUT));
   for (let l = 0; l < nbLignesHaut; l++) {
-    blocs.push(ligneUpgrades(upgradesValides.slice(l * 3, l * 3 + 3), [5.3, 5.3, 5.4], MEP.LIGNE_UPGRADE));
+    const cellules = upgradesValides.slice(l * PAR_LIGNE_HAUT, (l + 1) * PAR_LIGNE_HAUT);
+    blocs.push(ligneLargeurFixe([cellules[0], cellules[1] || { text: '' }], [8, 8], MEP.LIGNE_UPGRADE));
   }
 
-  return { blocsCentraux: blocs, upgradesBas: upgradesValides.slice(nbLignesHaut * 3) };
+  return { blocsCentraux: blocs, upgradesBas: upgradesValides.slice(nbLignesHaut * PAR_LIGNE_HAUT) };
 }
 
 const LAYOUT_SANS_PADDING = {
@@ -708,7 +720,7 @@ function buildPilotTable(x) {
   const heights = [cm(MEP.ENTETE), cm(HAUTEUR_ZONE_CENTRALE())];
 
     for (let i = 0; i < upgradesBas.length; i += 3) {
-      const ligne = ligneUpgrades(upgradesBas.slice(i, i + 3), [6, 6, 7], MEP.LIGNE_UPGRADE);
+      const ligne = ligneUpgrades(upgradesBas.slice(i, i + 3).map(alignerUpgradeAGauche), [6.33, 6.33, 6.34], MEP.LIGNE_UPGRADE);
       body.push([
         {
           // 1re ligne d'upgrades : on y ajoute les traits sous les boîtes stats et actions
@@ -866,7 +878,7 @@ function buildRemoteTable(x) {
 function traitsSousBoitesStatsActions() {
   return {
     canvas: [
-      { type: 'line', x1: 0, y1: 0, x2: cm(1) + 2, y2: 0, lineWidth: 1, lineColor: 'black' },
+      { type: 'line', x1: 0, y1: 0, x2: cm(1) + 1, y2: 0, lineWidth: 1, lineColor: 'black' },
       { type: 'line', x1: cm(17) + 1.5, y1: 0, x2: cm(19) + 3, y2: 0, lineWidth: 1, lineColor: 'black' },
     ],
   };
