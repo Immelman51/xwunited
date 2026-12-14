@@ -1129,6 +1129,7 @@ function change_chassis(chassisID1,chassisID2) { //Action n°4 : permet de chang
     chassiszone2.textContent = chassis[chassisID2]['name'];
     chassis_selected[y][0] = chassisID1;
     chassis_selected[y][1] = chassisID2;
+  
 
 }
 

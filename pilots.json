@@ -1628,7 +1628,7 @@
             "force": 0,
             "titleID": 0,
             "shipId": 58,
-            "modify": false,
+            "modify": true,
 		    "skill": 3,
             "points": 9,
             
@@ -1637,7 +1637,13 @@
             "ability_ENG": "<div class='text'>Before you activate, you may perform a <img class='inline-img' src='img/Br W.png'> or <img class='inline-img' src='img/Bo W.png'> action.", 
             "slots": [
                 "Talent-piloting"
-            ]
+            ],
+             "modifier_func": [
+            	["auto_equip","Title",145],
+                ["remove","Astromech"],
+                ["remove","Torpedo"],
+                ["change_chassis",11,47]
+                    ]
         },
         {
             "name_FRA": "R5-D4",
