@@ -2382,7 +2382,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",130],
-                ["remove","Crew"]
+                ["remove","Modification"]
                 
                     ]
         },
@@ -2451,7 +2451,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",130],
-                ["remove","Crew"]
+                ["remove","Modification"]
                 
                     ]
         },
@@ -13147,7 +13147,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",130],
-                ["remove","Crew"]
+                ["remove","Modification"]
                 
                     ]
         },
@@ -13216,7 +13216,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",130],
-                ["remove","Crew"]
+                ["remove","Modification"]
                 
                     ]
         },
