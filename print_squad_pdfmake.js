@@ -393,7 +393,14 @@ function buildUpgradeCell(uid, x, context) {
 // ---------------------------------------------------------------------
 /** true si un texte (HTML) n'est pas vide / pas seulement des espaces. */
 function texteNonVide(html) {
-  return typeof html === 'string' && html.trim() !== '';
+  // Une balise vide (ex: "<div class='text'></div>") ne compte pas comme du
+  // texte ; une icône <img> si.
+  if (typeof html !== 'string') return false;
+  const visible = html
+    .replace(/<img[^>]*>/gi, 'X')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/gi, ' ');
+  return visible.trim() !== '';
 }
 
 /**
@@ -446,9 +453,10 @@ function estimerHauteurTexte(html, largeurCm, taillePt) {
  * Les blocs sont empilés depuis le haut, sans bloc vide intercalé :
  *   1. la compétence, si elle n'est pas vide                (1 BLOC)
  *   2. le(s) texte(s) de chassis, s'il y en a               (1 BLOC)
- *   3. chaque BLOC resté libre reçoit des lignes de 2 upgrades (max)
+ *   3. chaque BLOC resté libre reçoit UNE ligne de 2 upgrades (max), centrée
+ *      verticalement dans le BLOC -> 2 lignes d'upgrades maximum
  * Un texte trop long pour son BLOC l'agrandit (hauteur estimée), et la place
- * libre est réduite d'autant. Les upgrades qui ne tiennent pas dans la zone
+ * libre est réduite d'autant (un BLOC entamé n'est plus disponible). Les upgrades qui ne tiennent pas dans la zone
  * centrale partent dans les lignes du bas (3 par ligne).
  */
 /** Marge (cm) à mettre en haut ET en bas d'un texte pour le centrer verticalement dans un bloc. */
@@ -511,14 +519,16 @@ function buildZoneCentrale(abilityHtml, chassisTexts, upgradeCells, largeurCm = 
     );
   }
 
-  // Place restante dans la zone centrale -> lignes d'upgrades
+  // BLOCS restés libres dans la zone centrale -> une ligne d'upgrades par BLOC
   const placeLibre = HAUTEUR_ZONE_CENTRALE() - hauteurUtilisee;
-  const nbLignesPossibles = Math.max(0, Math.floor(placeLibre / MEP.LIGNE_UPGRADE + 1e-6));
+  const nbBlocsLibres = Math.max(0, Math.floor(placeLibre / BLOC + 1e-6));
   const PAR_LIGNE_HAUT = 2; // 2 upgrades maximum par ligne dans la zone centrale
-  const nbLignesHaut = Math.min(nbLignesPossibles, Math.ceil(upgradesValides.length / PAR_LIGNE_HAUT));
+  const nbLignesHaut = Math.min(nbBlocsLibres, Math.ceil(upgradesValides.length / PAR_LIGNE_HAUT));
+  const margeCentrage = cm((BLOC - MEP.LIGNE_UPGRADE) / 2); // centre la ligne de 0,8cm dans le BLOC de 1,5cm
   for (let l = 0; l < nbLignesHaut; l++) {
     const cellules = upgradesValides.slice(l * PAR_LIGNE_HAUT, (l + 1) * PAR_LIGNE_HAUT);
-    blocs.push(ligneLargeurFixe([cellules[0], cellules[1] || { text: '' }], [8, 8], MEP.LIGNE_UPGRADE));
+    const ligne = ligneLargeurFixe([cellules[0], cellules[1] || { text: '' }], [8, 8], MEP.LIGNE_UPGRADE);
+    blocs.push(celluleLargeurFixe({ ...ligne, margin: [0, margeCentrage, 0, 0] }, largeurCm, BLOC));
   }
 
   return { blocsCentraux: blocs, upgradesBas: upgradesValides.slice(nbLignesHaut * PAR_LIGNE_HAUT) };
