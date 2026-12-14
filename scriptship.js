@@ -2019,11 +2019,13 @@ function hasher(){ //on va transformer tous les ids du ship pilote et upgrades s
     }
     hash = hash.slice(0,-1); // on retire la , en trop
     hash += ";"; //before introducing remotes, we mark it with ';'
+    const remotesHash = []; // ;remote1ID'r'remote1quantity'r'remote2ID'r'remote2quantity...;
     for(i=0;i<remotequantity+1;i++){ // On rajoute les remotes
-        hash = hash + remoteSelected_Objects[i][0]["id"] + "r" + remoteSelected_Objects[i][1] ; // ;remote1ID'r'remote1quantity'r'...;
-        
-        hash = hash + ";" + language; //on ajoute la langue à la fin du code
+        if (remoteSelected_Objects[i][0]["id"] === undefined) continue; // menu remote sans remote choisi
+        remotesHash.push(remoteSelected_Objects[i][0]["id"] + "r" + remoteSelected_Objects[i][1]);
     }
+    hash = hash + remotesHash.join("r");
+    hash = hash + ";" + language; //on ajoute la langue à la fin du code (une seule fois, même sans remote)
 }
 
 
@@ -2128,25 +2130,28 @@ let codeText = document.getElementById('codeText');
         }
         
         //we add the eventual remotes
-        remotesString = indexes[2].split("r"); // remotesString=[remote1ID,remote1Qty,remote2ID,remote2Qty...]
+        remotesString = indexes[2] ? indexes[2].split("r") : []; // remotesString=[remote1ID,remote1Qty,remote2ID,remote2Qty...] ; [] si pas de remote
         select_remote_list(); //fills remoteObject_available table
-        for (l=0;l<remotesString.length;l++){
-            add_remote();
-            remoteSelected_Objects[l][0]=remotesString[l];
-            remoteSelected_Objects[l][1]=remotesString[l+1];
-            remoteMenu = document.getElementById("menu_remote_"+l);
-            quantityMenu = document.getElementById("menu_remQuantity_"+l);
-            for (m=0 ; m<remoteObject_available.length ; m++) {
-                if(remotesString[l] === remoteObject_available[m]) {
-                    remoteMenu.selectedIndex = m+1;
-                    break;
-                }
-                
+        for (let r = 0; r + 1 < remotesString.length; r += 2) { // on avance de 2 en 2 : un ID puis sa quantité
+            const remoteID = Number(remotesString[r]);
+            const remoteQty = Number(remotesString[r+1]);
+            // index du remote dans le menu (l'index 0 est <Select Remote>)
+            const indexMenu = remoteObject_available.findIndex((obj, idx) => idx > 0 && obj["id"] === remoteID);
+            if (indexMenu === -1) {
+                console.log("Remote " + remoteID + " introuvable ou non disponible pour cette faction : ignoré.");
+                continue;
             }
-            quantityMenu.selectedIndex = remotesString[l+1];
-            l++; //incrementing l once more on purpose because the next remote ID is 2 (0,2,4,6...)
-            
-            
+            add_remote(); // crée le menu remote n° remotequantity
+            // on reproduit ce que font les écouteurs 'input' des menus remote et quantité
+            Ry = remotequantity;
+            Rz = indexMenu;
+            document.getElementById("menu_remote_"+Ry).selectedIndex = indexMenu;
+            remoteSelected_Objects[Ry] = [remoteObject_available[indexMenu], 0];
+            select_remoteQuantity_List(); // remplit le menu quantité selon max_per_squad
+            document.getElementById("menu_remQuantity_"+Ry).selectedIndex = remoteQty;
+            remoteSelected_Objects[Ry][1] = remoteQty;
+            remoteSelection(Ry);
+            checkRemoteModifier();
         }
     }
     
