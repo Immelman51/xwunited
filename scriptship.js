@@ -2005,6 +2005,7 @@ function hasher(){ //on va transformer tous les ids du ship pilote et upgrades s
     
     for(i = 0; i<shipquantity+1; i++) {
         
+        if (pilot_list[i]['id'] === undefined) continue; // menu vaisseau sans pilote choisi
         let string_pilot_ID = String(pilot_list[i]['id']);
         hash = hash + string_pilot_ID +"u"; //
         
@@ -2017,7 +2018,7 @@ function hasher(){ //on va transformer tous les ids du ship pilote et upgrades s
         hash = hash.slice(0,-1); //on retire le u final
         hash = hash + "," ; // la virgule correspond à un changement de vaisseau
     }
-    hash = hash.slice(0,-1); // on retire la , en trop
+    if (hash.endsWith(",")) hash = hash.slice(0,-1); // on retire la , en trop
     hash += ";"; //before introducing remotes, we mark it with ';'
     const remotesHash = []; // ;remote1ID'r'remote1quantity'r'remote2ID'r'remote2quantity...;
     for(i=0;i<remotequantity+1;i++){ // On rajoute les remotes

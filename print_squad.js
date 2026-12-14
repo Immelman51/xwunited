@@ -114,7 +114,8 @@ async function getIndexesFromHash() { // Function to get the indexes from the UR
   
     
 
-    pilotx = indexes[1].split(','); //pilotx=["pilotID+u+upgrade1ID+u+upgrade2ID","pilotID",....];
+    pilotx = indexes[1].split(',').filter(px => pilots[px.split('u')[0]] !== undefined); // on ignore les pilotes vides/invalides (ex: "undefined")
+    //pilotx=["pilotID+u+upgrade1ID+u+upgrade2ID","pilotID",....];
     remotex = indexes[2] ? indexes[2].split('r') : [];
     indexes; // The array 'indexes' contains ! ["leaderID","pilotID+u+upgrade1ID+u+upgrade2ID,pilotID"....,"remote1ID+r+remote1Qty+...";language]
 }
