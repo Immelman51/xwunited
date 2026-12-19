@@ -6722,14 +6722,14 @@
           "force": 1,
           "charge": [0],
           "points": 4,
-          "effect_FRA": "Lorsque vous vous engagez, vous pouvez dépenser 1 <img class='inline-img' src='img/fo.png"> et recevoir 1 jeton stress. Dans ce cas, vous pouvez tourner votre <img class='inline-img' src='img/Tarc'>",
-          "effect_ENG": "When you engage, you may spend 1 <img class='inline-img' src='img/fo.png"> and receive 1 stress token. If you do, you may rotate your <img class='inline-img' src='img/Tarc'>.",
+          "effect_FRA": "Lorsque vous vous engagez, vous pouvez dépenser 1 <img class='inline-img' src='img/fo.png'> et recevoir 1 jeton stress. Dans ce cas, vous pouvez tourner votre <img class='inline-img' src='img/Tarc.png'>",
+          "effect_ENG": "When you engage, you may spend 1 <img class='inline-img' src='img/fo.png'> and receive 1 stress token. If you do, you may rotate your <img class='inline-img' src='img/Tarc.png'>.",
           "faction": ["First_Order_Specialists"]
       },
     {
           "name_FRA": "Cardo",
           "name_ENG": "Cardo",
-          "id": 382,
+          "id": 383,
           "max_per_squad": 1,
           "available": true,
           "modify": false,
@@ -6737,9 +6737,9 @@
           "add_Data": [0],
           "force": 1,
           "charge": [0],
-          "points": 2,
-          "effect_FRA": "",
-          "effect_ENG": "",
+          "points": 4,
+          "effect_FRA": "Lorsque vous défendez contre une attaque et si vous n'êtes pas contraint, vous pouvez dépenser 1 <img class='inline-img' src='img/fo.png'> et recevoir 1 jeton de contrainte. Dans ce cas, vous pouvez effectuer une action.",
+          "effect_ENG": "When you defend against an attack and if you are not strained, you may spend 1 <img class='inline-img' src='img/fo.png'> and receive 1 strain token. If you do, you may perform an action.",
           "faction": ["First_Order_Specialists"]
       }
         
