@@ -208,5 +208,23 @@
     "modifier_func": [
         ["add_logistic_points",6]
     ]
+},
+{
+    "name_FRA": "Anneau de Course",
+    "name_ENG": "Racing Ring",
+    "id": 11,
+    "max_per_squad": 8,
+    "factions": ["Colossus"],
+    "modify": false,
+    "charge":[0],
+    "stats": [],
+    "skill": 0,
+    "chassis": [71,72],
+    "points": 1,
+    "logistic": 0,
+    "ability_FRA": "<div class='text'>Un anneau passe sous votre controle si l'un de vos vaisseaux se déplace à travers. En fin de partie, si vous controlez tous les anneaux, gagnez autant de PO que d'anneaux controlés. Les anneaux que vous ne controlez pas passent sous le controle de votre adversaire.</div>",
+    "ability_ENG": "<div class='text'>A Ring is placed under your control when one of your ships moves through it. At the end of the game, if you control all the Rings, gains as many PO as the number of controlled Rings. Rings you don't control are under your opponent's control.</div>"
+    ]
 }
+
 ]

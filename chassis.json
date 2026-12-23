@@ -764,7 +764,7 @@
 "name":"Logistic Supply",
 "id":69,
 "nbrOfEffects":1,
-"effect1_FRA":"(Ravitaillement) : Vous êtes un engin distant. Vous ne pouvez pas être relocalisé sauf si le contraire est spécifié. En phase de mise en place, vous pouvez être placé sur toute la carte sans aucune restriction. Vous ne pouvez être la cible d'une attaque que si vous défendez à portée 1, ou si défendez à portée 2 et que l'attaquant possède un verrouillage sur vous.",
+"effect1_FRA":"(Ravitaillement) : Vous ne pouvez pas être relocalisé sauf si le contraire est spécifié. En phase de mise en place, vous pouvez être placé sur toute la carte sans aucune restriction. Vous ne pouvez être la cible d'une attaque que si vous défendez à portée 1, ou si défendez à portée 2 et que l'attaquant possède un verrouillage sur vous.",
 "effect2_FRA": "",
 "effect3_FRA": "",
 "effect1_ENG": "(Supply) : You are a remote. You can't be relocated except if the contrary is specified. During setup, you may be placed anywhere on the field without restrictions. You can only be targeted by range 1 attacks, or range 2 attacks if the attacker has a lock on you.",
@@ -781,12 +781,29 @@
 "effect1_ENG": "(Racing Ship) : After you perform an action, you may perform a <img class='inline-img' src='img/Sl W.png'> action, then receive a strain or deplete token. After you perform a <img class='inline-img' src='img/Sl W.png'> action, you may receive a strain or deplete token to remove the disarm token.",
    "effect2_ENG": "",
    "effect3_ENG": ""
+   },
+{
+"name":"Structure",
+"id":71,
+"nbrOfEffects":1,
+"effect1_FRA":"(Structure) : Vous ne pouvez pas être relocalisé. Vous ne pouvez pas être ciblé ou détruit. Le joueur qui vous controle en fin de partie remporte autant de PO que votre coût.",
+"effect2_FRA": "",
+"effect3_FRA": "",
+"effect1_ENG": "(Structure) : You can't be relocated. You can't be targeted or destroyed. The player who controls you at the end of the game gains as many PO as your cost.",
+   "effect2_ENG": "",
+   "effect3_ENG": ""
+   },
+{
+"name":"Challenge",
+"id":72,
+"nbrOfEffects":1,
+"effect1_FRA":"(Défi) : Durant la Mise en Place, c'est votre adversaire qui vous place sur l'aire de jeu à votre place.",
+"effect2_FRA": "",
+"effect3_FRA": "",
+"effect1_ENG": "(Challenge) : During Setup, your opponent places you on the playing area instead of you.",
+   "effect2_ENG": "",
+   "effect3_ENG": ""
    }
-
-  
-
-
-
 
 
 
