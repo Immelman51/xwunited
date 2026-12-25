@@ -753,17 +753,17 @@ shipObjectSelected = shipObject_available[shipSelectedIndex-1];
 titlezone.textContent = '';
 pointszone.textContent = '';
     if (chassis[shipObjectSelected['chassis']].length>1) {
-    chassiszone2.textContent = chassis[shipObjectSelected['chassis'][1]]['name'];
+    chassiszone2.textContent = chassis[shipObjectSelected['chassis'][1]]['name_'+language];
     }
 return;
 }
 
 //then if a pilot is selected
 let sID = pilot_list[y]['shipId'];
-chassiszone1.textContent = chassis[ships[sID]['chassis'][0]]['name'];
+chassiszone1.textContent = chassis[ships[sID]['chassis'][0]]['name_'+language];
 chassis_selected[y][0]=ships[sID]['chassis'][0];
 if (ships[sID]['chassis'].length>1) {
-    chassiszone2.textContent = chassis[ships[sID]['chassis'][1]]['name'];
+    chassiszone2.textContent = chassis[ships[sID]['chassis'][1]]['name_'+language];
     chassis_selected[y][1]=ships[sID]['chassis'][1];
 }
 
@@ -789,7 +789,7 @@ function display_remote_Chassis_Points() { //affiche les infos de chassis du rem
     };
     
     const chassisID = remoteSelected_Objects[Ry][0]["chassis"][0];
-    chassiszone.textContent = chassis[chassisID]["name_"+language]; //then a remote is selected, we display the name of the chassis ability
+    chassiszone.textContent = chassis[chassisID]['name_'+language]; //then a remote is selected, we display the name of the chassis ability
     pointszone.textContent = remoteSelected_Objects[Ry][0]['points'] + "*" + remoteSelected_Objects[Ry][1];
 }
 
