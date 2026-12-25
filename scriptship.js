@@ -789,7 +789,7 @@ function display_remote_Chassis_Points() { //affiche les infos de chassis du rem
     };
     
     const chassisID = remoteSelected_Objects[Ry][0]["chassis"][0];
-    chassiszone.textContent = chassis[chassisID]["name"]; //then a remote is selected, we display the name of the chassis ability
+    chassiszone.textContent = chassis[chassisID]["name_"+language]; //then a remote is selected, we display the name of the chassis ability
     pointszone.textContent = remoteSelected_Objects[Ry][0]['points'] + "*" + remoteSelected_Objects[Ry][1];
 }
 

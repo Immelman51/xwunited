@@ -459,33 +459,33 @@ function displayPilot(x){
             }
 
             if(chassis[cid[0]]["nbrOfEffects"]===1){
-            document.getElementById('chassis'+(x)+'_'+1).innerHTML = chassis[cid[0]]['effect1_'+language];
+            document.getElementById('chassis'+(x)+'_'+1).innerHTML = chassis[cid[0]]['name_'+language] + " : " + chassis[cid[0]]['effect1_'+language];
             document.getElementById('chassis'+(x)+'_'+1).setAttribute('class','chassis C'+cid[0]+' chs1'); //We change the class of this chassis, so we can remove it with functions contained in title such as Millenium Falcon.
             removeElementById("chassis"+(x)+"_2");
             removeElementById("chassis"+(x)+"_3");
             }
             
             if(chassis[cid[0]]["nbrOfEffects"]===2){
-            document.getElementById('chassis'+(x)+'_'+2).innerHTML = chassis[cid[0]]['effect2_'+language];
-            document.getElementById('chassis'+(x)+'_'+3).innerHTML = chassis[cid[0]]['effect3_'+language];
-            removeElementById("chassis"+(x)+"_1");
+            document.getElementById('chassis'+(x)+'_1').innerHTML = chassis[cid[0]]['name_'+language]
+            document.getElementById('chassis'+(x)+'_2').innerHTML = chassis[cid[0]]['effect2_'+language];
+            document.getElementById('chassis'+(x)+'_2').innerHTML = chassis[cid[0]]['effect3_'+language];
             }
             break;
         case 2 :
             if(chassis[cid[0]]["nbrOfEffects"]===2){ //rules to display several chassis on 1 ship. We have to take in account the case where we need more than 3 div to display thoses abilities. In that case, we display 2 chassis ability in chassis0
-                document.getElementById('chassis'+(x)+'_'+1).innerHTML = chassis[cid[1]]['effect1_'+language];
+                document.getElementById('chassis'+(x)+'_'+1).innerHTML = chassis[cid[1]]['name_'+language] + " : " + chassis[cid[1]]['effect1_'+language];
                 document.getElementById('chassis'+(x)+'_'+1).setAttribute('class','chassis C'+cid[1]+' chs1'); //We change the class of this chassis, so we can remove it with functions contained in title such as Millenium Falcon.
                 document.getElementById('chassis'+(x)+'_'+2).innerHTML = chassis[cid[0]]['effect2_'+language];
                 document.getElementById('chassis'+(x)+'_'+3).innerHTML = chassis[cid[0]]['effect3_'+language];
             }
             if(chassis[cid[1]]["nbrOfEffects"]===2){ //rules to display several chassis on 1 ship. We have to take in account the case where we need more than 3 div to display thoses abilities. In that case, we display 2 chassis ability in chassis0
-                document.getElementById('chassis'+(x)+'_'+1).innerHTML = chassis[cid[0]]['effect1_'+language];
+                document.getElementById('chassis'+(x)+'_'+1).innerHTML = chassis[cid[0]]['name_'+language] + " : " + chassis[cid[0]]['effect1_'+language];
                 document.getElementById('chassis'+(x)+'_'+2).innerHTML = chassis[cid[1]]['effect2_'+language];
                 document.getElementById('chassis'+(x)+'_'+3).innerHTML = chassis[cid[1]]['effect3_'+language];
             }
             if((chassis[cid[0]]["nbrOfEffects"]===1) && (chassis[cid[1]]["nbrOfEffects"]===1)){ //if the 2 chassis abilities has 1 effect, then we display then into chassis2 and chassis3 and we leave chassis1 blank
-                document.getElementById('chassis'+(x)+'_'+2).innerHTML = chassis[cid[0]]['effect1_'+language];
-                document.getElementById('chassis'+(x)+'_'+3).innerHTML = chassis[cid[1]]['effect1_'+language];
+                document.getElementById('chassis'+(x)+'_'+2).innerHTML = chassis[cid[0]]['name_'+language] + " : " + chassis[cid[0]]['effect1_'+language];
+                document.getElementById('chassis'+(x)+'_'+3).innerHTML = chassis[cid[1]]['name_'+language] + " : " + chassis[cid[1]]['effect1_'+language];
                 removeElementById("chassis"+(x)+"_1");
 
             }

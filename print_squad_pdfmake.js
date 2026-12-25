@@ -177,9 +177,10 @@ function computeChassisTexts(cid, language) {
   if (cid.length === 1) {
     const c0 = chassis[cid[0]];
     if (c0['nbrOfEffects'] === 1) {
-      texts.chs1 = c0['effect1_' + language];
+      texts.chs1 = c0['name_'+language] + ' : ' + c0['effect1_' + language];
       from.chs1 = cid[0];
     } else if (c0['nbrOfEffects'] === 2) {
+      texts.chs1 = c0['name_'+language] + ' : ';
       texts.chs2 = c0['effect2_' + language];
       texts.chs3 = c0['effect3_' + language];
       from.chs2 = cid[0];
@@ -189,7 +190,7 @@ function computeChassisTexts(cid, language) {
     const c0 = chassis[cid[0]];
     const c1 = chassis[cid[1]];
     if (c0['nbrOfEffects'] === 2) {
-      texts.chs1 = c1['effect1_' + language];
+      texts.chs1 = c1['name_'+language] + ' : ' +c1['effect1_' + language];
       texts.chs2 = c0['effect2_' + language];
       texts.chs3 = c0['effect3_' + language];
       from.chs1 = cid[1];
@@ -197,7 +198,7 @@ function computeChassisTexts(cid, language) {
       from.chs3 = cid[0];
     }
     if (c1['nbrOfEffects'] === 2) {
-      texts.chs1 = c0['effect1_' + language];
+      texts.chs1 = c0['name_'+language] + ' : ' +c0['effect1_' + language];
       texts.chs2 = c1['effect2_' + language];
       texts.chs3 = c1['effect3_' + language];
       from.chs1 = cid[0];
@@ -205,8 +206,8 @@ function computeChassisTexts(cid, language) {
       from.chs3 = cid[1];
     }
     if (c0['nbrOfEffects'] === 1 && c1['nbrOfEffects'] === 1) {
-      texts.chs2 = c0['effect1_' + language];
-      texts.chs3 = c1['effect1_' + language];
+      texts.chs2 = c0['name_'+language] + ' : ' +c0['effect1_' + language];
+      texts.chs3 = c1['name_'+language] + ' : ' +c1['effect1_' + language];
       from.chs2 = cid[0];
       from.chs3 = cid[1];
     }
@@ -821,7 +822,7 @@ function buildRemoteTable(x) {
   // Texte de chassis : un remote n'a qu'un seul effet (effect1), comme dans displayRemote()
   const chassisRemote = chassis[remote['chassis']];
   const chassisTexts = {
-    chs1: chassisRemote ? chassisRemote['effect1_' + language] || '' : '',
+    chs1: chassisRemote ? chassisRemote['name_'+language] + ' : '+chassisRemote['effect1_' + language] || '' : '',
     chs2: '',
     chs3: '',
   };
