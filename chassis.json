@@ -238,7 +238,7 @@
 },
 {
     "name_ENG": "Microthrusters",
-    "name_FRA": "Micropropulseurs"
+    "name_FRA": "Micropropulseurs",
     "id":20,
     "nbrOfEffects": 1,
     "effect1_FRA":"<div>Tant que vous effectuez un tonneau, vous devez utiliser le gabarit <img class='inline-img' src='img/manBl2.png'> ou <img class='inline-img' src='img/manBr2.png'> à la place du gabarit <img class='inline-img' src='img/manSt2.png'>.</div>",
