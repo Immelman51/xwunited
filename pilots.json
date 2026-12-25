@@ -3050,9 +3050,7 @@
 		    "modify": true,
             "skill": 4,
             "charge": [2,"yellow","+"],
-
             "points": 12,
-            
             "title": ["Xanadu Blood"],
             "ability_FRA": "<div class='text'>Après avoir effectué une attaque qui a touché, vous pouvez dépenser 2 <img class='inline-img' src='img/charge.png'> pour transférer 1 de vos jetons rouges non-verrouillage ou orange au défenseur.</div>",
             "ability_ENG": "<div class='text'>After you perform an attack that hits, you may spend 2 <img class='inline-img' src='img/charge.png'> to transfer 1 of your non lock red tokens or orange tokens to the defender.</div>",
@@ -3060,14 +3058,11 @@
                 "Title",
                 "Talent-elite",
                 "Talent-shooting",
-                "Payload",
-                "Crew"
+                "Payload"
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",137],
-                ["also_Occupies","Illicit"]
-                    ]
+            	["auto_equip","Title",137]
         },
 {
             "name_FRA": "Nom Lumb",
@@ -10895,13 +10890,11 @@
               "Title",
               "Talent-elite",
               "Talent-shooting",
-              "Payload",
-              "Crew"
+              "Payload"
                       
           ],
           "modifier_func": [
-                ["auto_equip","Title",137],
-                ["also_Occupies","Illicit"]                       
+                ["auto_equip","Title",137]                       
             ]  
           },
           {
