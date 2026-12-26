@@ -12361,7 +12361,7 @@
             "shipId": 0,
             "skill": 3,
             "points": 11,
-            "ability_FRA": "<div class='text'>Lorsquun vaisseau allié à portée 0-2 défend, l'attaquant ne peut pas relancer plus d'un seul dé d'attaque.</div>",
+            "ability_FRA": "<div class='text'>Lorsqu'un vaisseau allié à portée 0-2 défend, l'attaquant ne peut pas relancer plus d'un seul dé d'attaque.</div>",
             "ability_ENG": "<div class='text'>While a friendly ship at range 0-2 defends, the attacker cannot reroll more than 1 attack die.</div>",
             "slots": [   
                 "Talent-leadership"

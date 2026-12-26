@@ -2467,7 +2467,7 @@
                     [ 0, 0, 1, 0, 0, 3, 0, 0]
                 ],
                 "nbrmaneuvers": 17,
-                "clone" : "RZ2-Awing",
+                "clone" : "Dial:RZ2-Awing, Stats:Naboo N1ish",
                 "slots": ["Astromech","Modification"]
             },
             {
@@ -2479,7 +2479,7 @@
                 "base": "small",
                 "hull": 5,
                 "shields": 0,
-                "chassis": [38,70],
+                "chassis": [63,70],
                 "actions": [
                     [0,"Fo W"],               
                     [0,"Br W"],
@@ -2495,7 +2495,7 @@
                     [ 0, 0, 2, 0, 0, 3, 0, 0]
                 ],
                 "nbrmaneuvers": 19,
-                "clone": "Tie/ba Interceptor",
+                "clone": "Dial:Tie/ba Interceptor, Stats:Mankvim",
                 "slots": ["Astromech","Calculator"]
             },
             {
@@ -2523,7 +2523,7 @@
                     [ 0, 0, 2, 0, 0, 0, 0, 0 ]
                 ],
                 "nbrmaneuvers": 20,
-                "clone": "E-Wing",
+                "clone": "Dial:E-Wing, Stats:Weird Nantex",
                 "slots": ["Astromech","Sensor"]
             },
             {
@@ -2551,7 +2551,7 @@
                     [ 0, 0, 2, 0, 0, 3, 0, 0]
                 ],
                 "nbrmaneuvers": 16,
-                "clone": "Delta7",
+                "clone": "Dial:Delta7, Stats:Interceptorish",
                 "slots": ["Astromech","Illicit"]
             },
             {
@@ -2563,7 +2563,7 @@
                 "base": "small",
                 "hull": 4,
                 "shields": 0,
-                "chassis": [45,70],
+                "chassis": [14,70],
                 "actions": [
                     [0,"Fo W"],               
                     [0,"Br W"],
@@ -2578,7 +2578,7 @@
                     [ 0, 0, 2, 0, 0, 0, 0, 0]
                 ],
                 "nbrmaneuvers": 16,
-                "clone": "Starviper",
+                "clone": "Dial:Starviper, Stats:Striker",
                 "slots": ["Astromech","Tech"]
             },
             {
