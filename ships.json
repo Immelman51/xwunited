@@ -1341,7 +1341,7 @@
                 "hull": 3,
                 "shields": 3,
                 "base": "small",
-                "slots": ["Gunner","Tech","Missile","Missile","Tie mod"],
+                "slots": ["Gunner","Tech","Missile","Tie mod"],
                 "chassis": [30],
                 "actions": [
                     [1,"Fo W", "Ra W"],

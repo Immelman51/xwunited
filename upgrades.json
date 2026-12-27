@@ -6741,6 +6741,22 @@
           "effect_FRA": "Lorsque vous défendez contre une attaque et si vous n'êtes pas contraint, vous pouvez dépenser 1 <img class='inline-img' src='img/fo.png'> et recevoir 1 jeton de contrainte. Dans ce cas, vous pouvez effectuer une action.",
           "effect_ENG": "When you defend against an attack and if you are not strained, you may spend 1 <img class='inline-img' src='img/fo.png'> and receive 1 strain token. If you do, you may perform an action.",
           "faction": ["First_Order_Specialists"]
+      },
+      {
+          "name_FRA": "Module de Guidage",
+          "name_ENG": "Guidance Module",
+          "id": 384,
+          "max_per_squad": 8,
+          "available": true,
+          "modify": false,
+          "slot": "Tie mod",
+          "add_Data": [0],
+          "force": 0,
+          "charge": [0],
+          "points": 1,
+          "effect_FRA": "Lorsque vous effectuez une attaque <img class='inline-img' src='img/Missile.png'> ou <img class='inline-img' src='img/Torpedo.png'>, vous pouvez améliorer un résultat.",
+          "effect_ENG": "When you perform a <img class='inline-img' src='img/Missile.png'> or <img class='inline-img' src='img/Torpedo.png'> attack, you may upgrade one result.",
+          "faction": []
       }
         
 
