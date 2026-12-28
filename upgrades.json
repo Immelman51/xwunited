@@ -6560,8 +6560,8 @@
             "force": 0,
             "charge": [0],
             "points": 2,
-            "effect_FRA": "Au début de la phase de mise en place, vous devez choisir une amélioration <img class='inline-img' src='img/missile.png'>, <img class='inline-img' src='img/Torpedo.png'> ou <img class='inline-img' src='img/Payload.png'>, et placez 1 jeton munition dessus. En phase système, vous pouvez dépenser ce jeton munition et recevoir 1 jeton désarmement. Dans ce cas, récupérez 1 <img class='inline-img' src='img/charge.png'> sur cette munition.",
-            "effect_ENG": "",
+            "effect_FRA": "Au début de la phase de mise en place, vous devez choisir une de vos améliorations <img class='inline-img' src='img/Missile.png'>issile.png'>, <img class='inline-img' src='img/Torpedo.png'> ou <img class='inline-img' src='img/Payload.png'>, et placez 1 jeton munition dessus. En phase système, vous pouvez dépenser ce jeton munition et recevoir 1 jeton désarmement. Dans ce cas, récupérez 1 <img class='inline-img' src='img/charge.png'> sur cette amélioration.",
+            "effect_ENG": "At the start of Setup, you must choose 1 of your <img class='inline-img' src='img/Missile.png'>, <img class='inline-img' src='img/Torpedo.png'> or <img class='inline-img' src='img/Payload.png'> upgrade, and place 1 ammunition token on it. During System Phase, you may spend this ammunition token and gain 1 disarm token. If you do, recover 1 <img class='inline-img' src='img/charge.png'> on this upgrade.",
             "faction": ""
         },
           {
